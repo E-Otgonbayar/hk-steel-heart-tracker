@@ -19,6 +19,8 @@ Track everything you still need for **completion** and the **Steel Heart** achie
    | Windows | `%USERPROFILE%\AppData\LocalLow\Team Cherry\Hollow Knight` | Paste into the address bar |
    | Mac | `~/Library/Application Support/unity.Team Cherry.Hollow Knight` | Press **Cmd+Shift+G**, then paste |
 
+   **On a Mac**, Chrome and Edge refuse files in that folder ("contains system files"). The tracker then offers **Open live copy** (set up once with the Mac installer, updates while you play) or **Read once**. See **[Mac help](MAC.md)**.
+
 3. Start with **What to focus on next** at the top. It reads your save and shows:
    - the next step on a 25-step main route for a careful Steel Soul run,
    - the ability that would open the most items you're missing,
@@ -45,7 +47,7 @@ Your files never leave your computer: they are read inside the page and nothing 
     ```
     curl -fsSL https://raw.githubusercontent.com/E-Otgonbayar/hk-steel-heart-tracker/main/install/install-mac.sh | bash
     ```
-    This adds *HK Steel Heart Tracker* to `~/Applications`. To remove it, drag it to the Trash.
+    It asks before each step: the app in `~/Applications`, then **live updates**. Chrome and Edge never let a web page open files inside `~/Library`, where the game saves, so a small helper keeps a copy in `~/HK Steel Heart Saves` that the tracker can follow. **[Mac help](MAC.md)** explains every macOS and browser permission message and how to remove everything.
   - **Windows**: paste into PowerShell:
     ```
     irm https://raw.githubusercontent.com/E-Otgonbayar/hk-steel-heart-tracker/main/install/install-windows.ps1 | iex
