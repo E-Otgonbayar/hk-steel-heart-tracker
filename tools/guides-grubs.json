@@ -1,0 +1,738 @@
+{
+  "grubs:Crossroads_Acid": {
+    "area": "Forgotten Crossroads",
+    "how": "In the acid pool room in the west Crossroads, above the way down to Fog Canyon. Jump across the acid to the jar.",
+    "steps": [
+      "Drop down the well from Dirtmouth, go left into the tall shaft, then down into Cornifer's room below it.",
+      "Take Cornifer's lower-left exit and keep going west into the room with the acid pool.",
+      "Jump across the acid to the jar and break it."
+    ],
+    "needs": [],
+    "other": null,
+    "tip": "Falling in the acid only costs a mask and puts you back on the edge. With Isma's Tear you can swim it; the pool leads down to Fog Canyon.",
+    "when": "early",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "grubs:Crossroads_Center": {
+    "area": "Forgotten Crossroads",
+    "how": "Just east of the tall shaft below Dirtmouth's well, across a gap too wide to jump. Dash over it.",
+    "steps": [
+      "Drop down the well from Dirtmouth and go left into the tall shaft.",
+      "Take the other exit on the shaft's right side (not the one you came in by).",
+      "Dash across the wide gap with Mothwing Cloak and break the jar."
+    ],
+    "needs": ["mothwing_cloak"],
+    "other": null,
+    "tip": null,
+    "when": "early",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "grubs:Crossroads_Stag": {
+    "area": "Forgotten Crossroads",
+    "how": "Behind a breakable wall with two Aspid Hunters in front of it, in the big room just east of the Crossroads Stag Station.",
+    "steps": [
+      "From the Crossroads Stag Station bench, go east into the large room next door.",
+      "Find the cracked wall with two Aspid Hunters in front of it.",
+      "Deal with the Aspids, break the wall and break the jar."
+    ],
+    "needs": [],
+    "other": null,
+    "tip": "Aspid Hunters spit three shots in a spread; strike between volleys.",
+    "when": "early",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "grubs:Crossroads_Spike": {
+    "area": "Forgotten Crossroads",
+    "how": "In a dead-end spike room west of the room above Salubra's shop. Pogo off the spikes to reach the jar's platform.",
+    "steps": [
+      "Go to the room above Salubra's shop (its right exit leads to the tram station).",
+      "Take the left exit that leads into a dead-end room full of spikes.",
+      "Down-slash (pogo) off the spikes to bounce up to the platform with the jar."
+    ],
+    "needs": [],
+    "other": null,
+    "tip": "Each spike hit costs a mask; heal at full soul before trying the pogo.",
+    "when": "early",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "grubs:Crossroads_Guarded": {
+    "area": "Forgotten Crossroads",
+    "how": "In a dead-end room in the far north-east of the Crossroads, with a Husk Guard standing near the jar.",
+    "steps": [
+      "From the tall shaft below Dirtmouth's well, head east through the rooms along the top of the Crossroads.",
+      "Keep going to the far north-east; the jar is in a dead-end room off the right side.",
+      "Break the jar; you do not have to kill the Husk Guard."
+    ],
+    "needs": [],
+    "other": null,
+    "tip": "The Husk Guard is slow but tough. Hit it after a swing, or just slip past to the jar.",
+    "when": "early",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "grubs:Greenpath_Cornifer": {
+    "area": "Greenpath",
+    "how": "Above the spot where Cornifer sells the Greenpath map. Knock down a moss block to reach it.",
+    "steps": [
+      "Go to the Greenpath room where Cornifer sells the map (look for his paper scraps).",
+      "Hit the moss block so it drops, then use it to climb above Cornifer's spot.",
+      "Break the jar on the ledge above."
+    ],
+    "needs": [],
+    "other": null,
+    "tip": null,
+    "when": "early",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "grubs:Greenpath_Journal": {
+    "area": "Greenpath",
+    "how": "Across an acid lake in the room just west of the Hunter's hut. Knock down a moss block to get over.",
+    "steps": [
+      "From Cornifer's Greenpath room, drop into the room below (the Hunter's hut is off its right side).",
+      "Hit the moss block so it falls, and use it to get across the acid.",
+      "Break the jar on the far side."
+    ],
+    "needs": [],
+    "other": null,
+    "tip": "With Isma's Tear you can simply swim the acid.",
+    "when": "early",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "grubs:Greenpath_MMC": {
+    "area": "Greenpath",
+    "how": "In the big acid lake room west of Massive Moss Charger's room, on a ledge above the acid near the east entrance.",
+    "steps": [
+      "Go west through Massive Moss Charger's room and the room after it.",
+      "Enter the large acid lake room that leads on to Queen's Gardens.",
+      "The jar sits above the acid near where you come in; bounce off a Durandoo with a down-slash if a gap is too wide."
+    ],
+    "needs": [],
+    "other": null,
+    "tip": "The Greenpath Vessel Fragment and a Whispering Root are in the same room.",
+    "when": "early",
+    "risk": "Massive Moss Charger attacks in its room two screens east on your first visit. It only charges and burrows: jump over the charge and hit it as it surfaces.",
+    "safe": false,
+    "missable": null
+  },
+  "grubs:Greenpath_Stag": {
+    "area": "Greenpath",
+    "how": "In the room above the Greenpath Stag Station, guarded by a Moss Knight that you have to beat.",
+    "steps": [
+      "From the Greenpath Stag Station, go right one room, then up into the room above.",
+      "Beat the Moss Knight guarding the jar.",
+      "Break the jar. Hornet's arena is the room to the left."
+    ],
+    "needs": [],
+    "other": "Beat the Moss Knight.",
+    "tip": null,
+    "when": "early",
+    "risk": "Moss Knight fight. Its shield blocks hits from the front; dodge its sword lunge, then hit it before it raises the shield again.",
+    "safe": false,
+    "missable": null
+  },
+  "grubs:Fog_Canyon": {
+    "area": "Fog Canyon",
+    "how": "In the room outside the Teacher's Archives. Super dash left from the east ledge to reach the hidden jar.",
+    "steps": [
+      "Go to the Fog Canyon room with the door to the Teacher's Archives.",
+      "Stand on the room's east ledge and super dash left across the room.",
+      "The dash carries you through a hidden opening to the jar; break it."
+    ],
+    "needs": ["crystal_heart"],
+    "other": null,
+    "tip": "The Archives bench is just through the door in this room.",
+    "when": "mid",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "grubs:Fungal_Bouncy": {
+    "area": "Fungal Wastes",
+    "how": "At the end of a bouncy-mushroom section in Cornifer's Fungal Wastes room, entered from the room below Pilgrim's Way.",
+    "steps": [
+      "Go to the room below Pilgrim's Way and take its left exit.",
+      "You enter a closed-off part of Cornifer's room; bounce up the mushrooms with down-slashes.",
+      "Break the jar in the corner at the top."
+    ],
+    "needs": [],
+    "other": null,
+    "tip": "Down-slash onto a bounce mushroom to spring high.",
+    "when": "early",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "grubs:Fungal_Spore_Shroom": {
+    "area": "Fungal Wastes",
+    "how": "At the end of a tunnel full of Funglings in the Spore Shroom room, at the far west edge of Fungal Wastes.",
+    "steps": [
+      "From Cornifer's Fungal Wastes room, go down, then wall-jump west into the Spore Shroom room.",
+      "Follow the tunnel full of Funglings to its end.",
+      "Break the jar."
+    ],
+    "needs": ["mantis_claw"],
+    "other": null,
+    "tip": "The Spore Shroom charm is in this room, and its west exit leads to the drop into Deepnest.",
+    "when": "mid",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "grubs:Deepnest_Mimic": {
+    "area": "Deepnest",
+    "how": "Upper Deepnest, behind a breakable wall: a room of four jars where only the third holds a real grub.",
+    "steps": [
+      "Drop into Deepnest from Fungal Wastes and go right from Cornifer's spot into the next room.",
+      "Wall-jump to that room's right side and break the cracked wall.",
+      "In the jar room, break only the third jar; the other three hold Grub Mimics."
+    ],
+    "needs": ["mantis_claw"],
+    "other": null,
+    "tip": "Dream Nail a jar to check it: a real grub thinks of home, a mimic does not.",
+    "when": "mid",
+    "risk": "Three jars hold Grub Mimics that jump out and attack when broken. They are weak, but leave their jars alone, or fight them one at a time.",
+    "safe": false,
+    "missable": null
+  },
+  "grubs:Deepnest_Nosk": {
+    "area": "Deepnest",
+    "how": "On the way to Nosk's lair, west of the Deepnest Hot Spring. A super dash gets you into the passage.",
+    "steps": [
+      "From the Deepnest Hot Springs bench, go left into the spike room.",
+      "Super dash left into the passage that leads toward Nosk.",
+      "Break the jar in the next room."
+    ],
+    "needs": ["mantis_claw", "crystal_heart"],
+    "other": "Monarch Wings can replace Crystal Heart here.",
+    "tip": "Nosk's lair is the room after this one; you do not need to go in for the grub.",
+    "when": "mid",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "grubs:Deepnest_Spike": {
+    "area": "Deepnest",
+    "how": "High up above the spikes in the room just west of the Deepnest Hot Spring. Climb to it with Mantis Claw.",
+    "steps": [
+      "Rest at the Deepnest Hot Springs bench and go left into the next room.",
+      "Wall-jump up the room, avoiding the spikes, to the upper-left ledge.",
+      "Break the jar."
+    ],
+    "needs": ["mantis_claw"],
+    "other": null,
+    "tip": null,
+    "when": "mid",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "grubs:Dark_Deepnest": {
+    "area": "Deepnest",
+    "how": "In the pitch-dark room with Deepnest's Whispering Root and the Weaver's Den door. Easiest to drop in from above.",
+    "steps": [
+      "From the Deepnest Hot Springs bench, go two rooms west and climb to the top of that room.",
+      "Follow the upper path until you can drop into the Whispering Root room from above.",
+      "Land near the jar and break it."
+    ],
+    "needs": ["lumafly_lantern", "mantis_claw"],
+    "other": null,
+    "tip": "The door to the Weaver's Den (Weaversong) is in this room.",
+    "when": "mid",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "grubs:Beasts_Den": {
+    "area": "Deepnest",
+    "how": "Deep inside Beast's Den, below several breakable floors and past a Stalking Devout.",
+    "steps": [
+      "Enter Beast's Den through the door in the Distant Village; you are shut in at first.",
+      "Follow the path down, breaking through the floors.",
+      "Get past the Stalking Devout on the left side and break the jar."
+    ],
+    "needs": ["mantis_claw"],
+    "other": null,
+    "tip": null,
+    "when": "mid",
+    "risk": "Stalking Devouts take many hits and attack in fast slash flurries. Wait out a flurry, hit once or twice, back off. With Monarch Wings you can avoid the left one.",
+    "safe": false,
+    "missable": null
+  },
+  "grubs:Kingdoms_Edge_Oro": {
+    "area": "Kingdom's Edge",
+    "how": "In the tunnels below Nailmaster Oro's hut, under three breakable floors and past a Great Hopper.",
+    "steps": [
+      "From Oro's hut in eastern Kingdom's Edge, go into the tunnels below and Desolate Dive through the breakable floors.",
+      "Get past the Great Hopper and dash across to the jar.",
+      "Break the jar. The Quick Slash charm is in the room to the left."
+    ],
+    "needs": ["desolate_dive", "mantis_claw", "mothwing_cloak"],
+    "other": null,
+    "tip": "Wait for the Great Hopper to land, then hit it or run under its next jump.",
+    "when": "mid",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "grubs:Kingdoms_Edge_Camp": {
+    "area": "Kingdom's Edge",
+    "how": "Behind a breakable wall near spikes, in the room just below the hidden Kingdom's Edge camp bench.",
+    "steps": [
+      "Go to the room just below the Kingdom's Edge camp bench (east of the room under Bardoon).",
+      "Wall-jump up past the spikes and break the cracked wall.",
+      "Break the jar; a Primal Aspid hovers nearby."
+    ],
+    "needs": ["mantis_claw"],
+    "other": null,
+    "tip": "Primal Aspids fire three shots at once; close in fast between volleys.",
+    "when": "mid",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "grubs:Hive_External": {
+    "area": "The Hive",
+    "how": "A sealed-off Hive chamber under lower Kingdom's Edge, reached by diving through a floor and swimming through acid.",
+    "steps": [
+      "From the first Kingdom's Edge room past King's Station, go left into the next room.",
+      "Desolate Dive through its breakable floor, then swim down through the acid.",
+      "Drop into the small Hive chamber and break the jar."
+    ],
+    "needs": ["desolate_dive", "ismas_tear"],
+    "other": null,
+    "tip": null,
+    "when": "late",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "grubs:Hive_Internal": {
+    "area": "The Hive",
+    "how": "In the big room before Hive Knight's arena. Climb to the very top and super dash into a hidden passage.",
+    "steps": [
+      "Enter the Hive from the bottom of Kingdom's Edge and rest at the Hive bench.",
+      "Go to the large room just before Hive Knight's arena (the Hive's Mask Shard is here too).",
+      "Climb to the very top, then super dash left into the hidden passage and break the jar."
+    ],
+    "needs": ["mantis_claw", "monarch_wings", "crystal_heart"],
+    "other": null,
+    "tip": null,
+    "when": "late",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "grubs:Basin_Requires_Wings": {
+    "area": "Ancient Basin",
+    "how": "High up in the Broken Vessel room, next to the Monarch Wings room. Needs double jump.",
+    "steps": [
+      "Beat Broken Vessel and take Monarch Wings from the room to the west.",
+      "Come back into the Broken Vessel room and climb to the high ledge with double jumps and wall-jumps.",
+      "Break the jar."
+    ],
+    "needs": ["monarch_wings", "mantis_claw"],
+    "other": null,
+    "tip": "Infected Balloons keep drifting in; pop them with the nail. The Ancient Basin toll bench is in the next room east.",
+    "when": "late",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "grubs:Basin_Requires_Dive": {
+    "area": "Ancient Basin",
+    "how": "Below the Ancient Basin tram station, under a breakable floor on the path to the Pale Ore.",
+    "steps": [
+      "Go to the Ancient Basin tram station and take the lower exit on its west side.",
+      "Desolate Dive through the breakable floor.",
+      "Break the jar, then follow the same path on to the Pale Ore."
+    ],
+    "needs": ["desolate_dive", "mantis_claw"],
+    "other": null,
+    "tip": null,
+    "when": "mid",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "grubs:Waterways_Main": {
+    "area": "Royal Waterways",
+    "how": "Behind a breakable wall in the room west of the Royal Waterways manhole entrance, near the Waterways bench.",
+    "steps": [
+      "Enter the Royal Waterways through the manhole in City of Tears.",
+      "Go west from the entrance room into the next room.",
+      "Break the cracked wall and break the jar behind it."
+    ],
+    "needs": [],
+    "other": "The manhole is opened with a Simple Key.",
+    "tip": null,
+    "when": "mid",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "grubs:Ismas_Grove": {
+    "area": "Royal Waterways",
+    "how": "In Isma's Grove, through a passage reached by swimming down the acid pool beneath Isma.",
+    "steps": [
+      "Get to Isma's Grove at the east end of the Royal Waterways and take Isma's Tear.",
+      "Swim down into the acid pool below Isma's spot.",
+      "Follow the passage to the top-right of the grove and break the jar."
+    ],
+    "needs": ["ismas_tear", "mantis_claw"],
+    "other": null,
+    "tip": null,
+    "when": "late",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "grubs:Waterways_Requires_Tram": {
+    "area": "Royal Waterways",
+    "how": "In the narrow shaft linking the east Royal Waterways to lower Kingdom's Edge, past a stretch of acid.",
+    "steps": [
+      "From the room outside Isma's Grove, go up into the narrow shaft (or come down into it from lower Kingdom's Edge).",
+      "Swim across the acid with Isma's Tear.",
+      "Wall-jump to the jar and break it."
+    ],
+    "needs": ["ismas_tear", "mantis_claw"],
+    "other": "Without Isma's Tear, Crystal Heart plus Monarch Wings also gets you across.",
+    "tip": null,
+    "when": "late",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "grubs:City_of_Tears_Left": {
+    "area": "City of Tears",
+    "how": "West City of Tears, just below the entrance to the Soul Sanctum, with a Winged Sentry nearby.",
+    "steps": [
+      "Go to the room below Cornifer's spot in the west City (there is a toll bench in Cornifer's room).",
+      "Head to the right side, under the Soul Sanctum entrance.",
+      "Wall-jump up to the jar and break it."
+    ],
+    "needs": ["mantis_claw"],
+    "other": null,
+    "tip": "The Winged Sentry lunges with its spear; hit it as it pulls back.",
+    "when": "mid",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "grubs:Soul_Sanctum": {
+    "area": "City of Tears",
+    "how": "In the Soul Sanctum room just west of Soul Master's arena, under a row of breakable floors.",
+    "steps": [
+      "Beat Soul Master to get Desolate Dive.",
+      "Go left from his arena into the next room.",
+      "Dive through the breakable floors below the Soul Totem; the jar is at the bottom."
+    ],
+    "needs": ["desolate_dive", "mantis_claw"],
+    "other": "Soul Master must be beaten first (he gives Desolate Dive).",
+    "tip": null,
+    "when": "mid",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "grubs:Watchers_Spire": {
+    "area": "City of Tears",
+    "how": "In the east part of Watcher's Spire, below the Watcher Knights, guarded by a Great Husk Sentry and a Lance Sentry.",
+    "steps": [
+      "Rest at the Watcher's Spire bench and enter the spire.",
+      "Climb to the floor below the Watcher Knights' hall and take the right-hand way up into the east section.",
+      "Beat both sentries and break the jar."
+    ],
+    "needs": ["mantis_claw"],
+    "other": "Beat the two sentries guarding it (not the Watcher Knights).",
+    "tip": null,
+    "when": "mid",
+    "risk": "Two strong sentries guard the jar. Pull them apart and fight one at a time; hit the Great Husk Sentry right after its lunge.",
+    "safe": false,
+    "missable": null
+  },
+  "grubs:City_of_Tears_Guarded": {
+    "area": "City of Tears",
+    "how": "Inside a house on the east City street west of King's Station, guarded by a Great Husk Sentry.",
+    "steps": [
+      "Go to the long east City street lined with house doors (it also leads to the Pleasure House and the drop to Ancient Basin).",
+      "Enter the house where a Great Husk Sentry waits by the jar.",
+      "Beat it and break the jar."
+    ],
+    "needs": [],
+    "other": "Beat the Great Husk Sentry.",
+    "tip": null,
+    "when": "mid",
+    "risk": "Great Husk Sentry fight in a small room. Its shield blocks hits from the front; dodge its lunge and strike while it recovers.",
+    "safe": false,
+    "missable": null
+  },
+  "grubs:Kings_Station": {
+    "area": "City of Tears",
+    "how": "In the tunnel from King's Station to Kingdom's Edge, among a few Belflies.",
+    "steps": [
+      "From the King's Station bench, go right into the long tunnel toward Kingdom's Edge.",
+      "Look for the jar along the tunnel.",
+      "Break the jar."
+    ],
+    "needs": [],
+    "other": null,
+    "tip": "Belflies drop from the ceiling and explode; lure them down, then step back.",
+    "when": "mid",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "grubs:Resting_Grounds": {
+    "area": "Resting Grounds",
+    "how": "In the catacombs under the Resting Grounds, reached by diving through a floor. Near an Entombed Husk and a Belfly.",
+    "steps": [
+      "Go to the Resting Grounds room with the Whispering Root and the door to the Spirits' Glade.",
+      "Desolate Dive through the breakable floor into the catacombs.",
+      "Wall-jump to the jar near the Entombed Husk and Belfly and break it."
+    ],
+    "needs": ["desolate_dive", "mantis_claw"],
+    "other": null,
+    "tip": "Soul Eater and a Hallownest Seal are in the same catacombs.",
+    "when": "mid",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "grubs:Crystal_Peak_Below_Chest": {
+    "area": "Crystal Peak",
+    "how": "Below the Crystal Peak geo chest room. This part of the room can only be reached by dropping in from above.",
+    "steps": [
+      "Drop through the bottom of Crystal Peak's tall central shaft into the room with a geo chest and crushers.",
+      "Dash past the crushers and take the floor exit down.",
+      "Land by the jar and break it."
+    ],
+    "needs": ["mantis_claw", "mothwing_cloak"],
+    "other": "To get into Crystal Peak you need the Lumafly Lantern (dark tunnel from the Crossroads) or Desolate Dive (breakable floor at the other Crossroads entrance).",
+    "tip": "The Crystal Peak dark-room bench is in the room to the west.",
+    "when": "mid",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "grubs:Crystallized_Mound": {
+    "area": "Crystal Peak",
+    "how": "Inside the Crystallised Mound, under a breakable floor, east of where Descending Dark lies.",
+    "steps": [
+      "From the room under the geo chest, go east through the dark room to the Crystallised Mound entrance.",
+      "Super dash right across to the Mound's door and go in.",
+      "Desolate Dive through the breakable floor; the jar is east of Descending Dark."
+    ],
+    "needs": ["lumafly_lantern", "crystal_heart", "desolate_dive", "mantis_claw"],
+    "other": null,
+    "tip": null,
+    "when": "mid",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "grubs:Crystal_Peak_Spike": {
+    "area": "Crystal Peak",
+    "how": "Past spikes and conveyor belts in the room just above Crystal Peak's first room.",
+    "steps": [
+      "Enter Crystal Peak from the Crossroads and go up from the first room.",
+      "Ride the conveyors and wall-jump and dash past the spikes.",
+      "Break the jar."
+    ],
+    "needs": ["mantis_claw", "mothwing_cloak"],
+    "other": "To get into Crystal Peak you need the Lumafly Lantern (dark tunnel from the Crossroads) or Desolate Dive (breakable floor at the other Crossroads entrance).",
+    "tip": "Spikes cost a mask per hit; take the conveyor sections slowly.",
+    "when": "mid",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "grubs:Crystal_Peak_Mimic": {
+    "area": "Crystal Peak",
+    "how": "In a small room below Crystal Peak's exit to Dirtmouth. The first jar is a Grub Mimic; the real one is behind a wall.",
+    "steps": [
+      "With Crystal Heart, super dash west along Cornifer's long passage toward Dirtmouth, and keep dashing west in the next room.",
+      "Drop into the small room below.",
+      "Skip the first jar (a Grub Mimic), break the wall behind it and break the real jar."
+    ],
+    "needs": ["crystal_heart", "mantis_claw"],
+    "other": null,
+    "tip": null,
+    "when": "mid",
+    "risk": "A Grub Mimic bursts out if you break its jar. It is weak; a few nail hits finish it.",
+    "safe": false,
+    "missable": null
+  },
+  "grubs:Crystal_Peak_Crushers": {
+    "area": "Crystal Peak",
+    "how": "Behind a row of mechanical crushers in the passage west of Crystal Peak's tall central shaft.",
+    "steps": [
+      "From the tall central shaft (the Crystal Guardian bench is nearby), take the left-hand exit to the crusher passage.",
+      "Dash through the gaps as the crushers lift.",
+      "Break the jar past them."
+    ],
+    "needs": ["mantis_claw", "mothwing_cloak"],
+    "other": "To get into Crystal Peak you need the Lumafly Lantern (dark tunnel from the Crossroads) or Desolate Dive (breakable floor at the other Crossroads entrance).",
+    "tip": null,
+    "when": "mid",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "grubs:Crystal_Heart": {
+    "area": "Crystal Peak",
+    "how": "In the long Crystal Heart room on the east side of Crystal Peak. Use the Crystal Heart itself to reach it.",
+    "steps": [
+      "From the tall central shaft, go right into the Crystal Heart room and take the Crystal Heart at its end.",
+      "Cling to a wall and super dash right across to the ledge with the jar.",
+      "Break the jar."
+    ],
+    "needs": ["mantis_claw", "crystal_heart"],
+    "other": null,
+    "tip": null,
+    "when": "mid",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "grubs:Hallownest_Crown": {
+    "area": "Crystal Peak",
+    "how": "In a spiky side alcove partway up the climb to Hallownest's Crown, off the room with the Whispering Root.",
+    "steps": [
+      "Fly up from the top-right of Crystal Peak's tall central shaft with Monarch Wings, toward Hallownest's Crown.",
+      "In the room with the Whispering Root, take the side exit to the right.",
+      "Dash through the spike tunnel to the jar and break it."
+    ],
+    "needs": ["monarch_wings", "mothwing_cloak"],
+    "other": "To get into Crystal Peak you need the Lumafly Lantern (dark tunnel from the Crossroads) or Desolate Dive (breakable floor at the other Crossroads entrance).",
+    "tip": null,
+    "when": "late",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "grubs:Howling_Cliffs": {
+    "area": "Howling Cliffs",
+    "how": "In the Howling Cliffs room that links back to Greenpath (the Baldur Shell room), near its west entrance.",
+    "steps": [
+      "From King's Pass (just west of Dirtmouth), wall-jump up into Howling Cliffs.",
+      "Go through the big room and take the exit that leads back east toward Greenpath.",
+      "The jar is near where you enter; break it."
+    ],
+    "needs": ["mantis_claw"],
+    "other": null,
+    "tip": "The Baldur Shell charm is in the same room.",
+    "when": "mid",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "grubs:Queens_Gardens_Stag": {
+    "area": "Queen's Gardens",
+    "how": "Hidden behind foliage in the room below the area next to the Queen's Gardens Stag Station.",
+    "steps": [
+      "From the Queen's Gardens Stag Station, go right into the next room.",
+      "Take that room's bottom exit down.",
+      "The jar is tucked behind the foreground foliage; break it."
+    ],
+    "needs": ["mantis_claw"],
+    "other": null,
+    "tip": null,
+    "when": "mid",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "grubs:Queens_Gardens_Marmu": {
+    "area": "Queen's Gardens",
+    "how": "In the room above the Queen's Gardens Stag Station, at the end of narrow thorny paths through a hidden passage.",
+    "steps": [
+      "From the Queen's Gardens Stag Station (Marmu floats in this room), climb up into the room above.",
+      "Follow the narrow paths up and through the hidden passage to the jar.",
+      "Break the jar. This part of the room does not connect to the White Lady's side."
+    ],
+    "needs": ["mantis_claw"],
+    "other": null,
+    "tip": null,
+    "when": "mid",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "grubs:Queens_Gardens_Top": {
+    "area": "Queen's Gardens",
+    "how": "Top-left Queen's Gardens, above the passage to Greenpath, at the top of a thorny climb that needs super dashes.",
+    "steps": [
+      "Go to the upper-left room of Queen's Gardens, the one that opens east into Greenpath's acid lake room.",
+      "Climb the thorny section with wall-jumps and super dashes, dodging the Mossflies.",
+      "Break the jar at the top."
+    ],
+    "needs": ["mantis_claw", "crystal_heart"],
+    "other": null,
+    "tip": "Thorns work like spikes: one mask per hit.",
+    "when": "mid",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "grubs:Collector_1": {
+    "area": "City of Tears",
+    "how": "First of three jars in the hallway past The Collector's arena at the top of the Tower of Love. Beat The Collector first.",
+    "steps": [
+      "Use the Love Key on the Tower of Love door, reached up from the tunnel between King's Station and Kingdom's Edge.",
+      "Climb the tower and beat The Collector.",
+      "Go on into the hallway past the arena and break all three jars."
+    ],
+    "needs": ["love_key", "mantis_claw"],
+    "other": "Beat The Collector.",
+    "tip": "All three Collector jars are in the same hallway; break them in one visit.",
+    "when": "late",
+    "risk": "The Collector is a real boss fight. It leaps around the arena and releases enemies from jars; kill those quickly, keep moving and use spells.",
+    "safe": false,
+    "missable": null
+  },
+  "grubs:Collector_2": {
+    "area": "City of Tears",
+    "how": "Second of three jars in the hallway past The Collector's arena at the top of the Tower of Love. Beat The Collector first.",
+    "steps": [
+      "Use the Love Key on the Tower of Love door, reached up from the tunnel between King's Station and Kingdom's Edge.",
+      "Climb the tower and beat The Collector.",
+      "Go on into the hallway past the arena and break all three jars."
+    ],
+    "needs": ["love_key", "mantis_claw"],
+    "other": "Beat The Collector.",
+    "tip": "All three Collector jars are in the same hallway; break them in one visit.",
+    "when": "late",
+    "risk": "The Collector is a real boss fight. It leaps around the arena and releases enemies from jars; kill those quickly, keep moving and use spells.",
+    "safe": false,
+    "missable": null
+  },
+  "grubs:Collector_3": {
+    "area": "City of Tears",
+    "how": "Third of three jars in the hallway past The Collector's arena at the top of the Tower of Love. Beat The Collector first.",
+    "steps": [
+      "Use the Love Key on the Tower of Love door, reached up from the tunnel between King's Station and Kingdom's Edge.",
+      "Climb the tower and beat The Collector.",
+      "Go on into the hallway past the arena and break all three jars."
+    ],
+    "needs": ["love_key", "mantis_claw"],
+    "other": "Beat The Collector.",
+    "tip": "All three Collector jars are in the same hallway; break them in one visit.",
+    "when": "late",
+    "risk": "The Collector is a real boss fight. It leaps around the arena and releases enemies from jars; kill those quickly, keep moving and use spells.",
+    "safe": false,
+    "missable": null
+  }
+}

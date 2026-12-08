@@ -1,0 +1,73 @@
+<title>HK Steel Heart Tracker</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Track every charm, upgrade, boss and grub you still need for 100% and the Steel Heart achievement in Hollow Knight. Reads your save file in the browser.">
+<meta name="theme-color" content="#0B0F18">
+<!--HEAD-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus+SC&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/*CSS*/
+</style>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="brand-row"><!--LOGO--><h1>Steel Heart Tracker <span class="game">Hollow Knight</span></h1></div>
+      <span class="thread"></span>
+      <p>Everything Hollow Knight counts toward completion (112% at most), checked against your save. Steel Heart needs 100% and any ending in Steel Soul mode, without dying.</p>
+    </div>
+    <div class="load">
+      <div class="btns">
+        <button class="btn" id="install" type="button" hidden>Install app</button>
+        <button class="btn" id="reopen" type="button" hidden>Reopen last save</button>
+        <button class="btn primary" id="open" type="button">Open save file</button>
+      </div>
+      <div class="status" id="status"></div>
+      <div class="status" id="install-hint" hidden>To install it as an app: in Safari choose <b>File › Add to Dock</b>.</div>
+      <input type="file" id="file" accept=".dat,.json" multiple hidden>
+    </div>
+  </header>
+
+  <div class="drop" id="drop">
+    <div><strong>Drop a save here</strong> or use Open save file. Pick your slot, <code>user1.dat</code> to <code>user4.dat</code>, and also <code>shared.dat</code> from the same folder (Ctrl- or Cmd-click to pick both): it holds the achievements your account has unlocked. The files stay on your computer: they are read in this page and never uploaded.
+      <span id="live-note" hidden> In this browser the page keeps watching the files, updates while you play, pops up new achievements, and remembers the files for next time.</span></div>
+    <div style="display:flex;flex-direction:column;gap:6px;min-width:0">
+      <div class="path" id="path-win"><span>Windows</span><code>%USERPROFILE%\AppData\LocalLow\Team Cherry\Hollow Knight</code><button class="copy" type="button">Copy</button></div>
+      <div class="path" id="path-mac"><span>Mac</span><code>~/Library/Application Support/unity.Team Cherry.Hollow Knight</code><button class="copy" type="button">Copy</button></div>
+      <div>Paste the path into the file dialog (Windows: the address bar; Mac: press Cmd+Shift+G). The saves are right in that folder.</div>
+    </div>
+  </div>
+  <div class="slots" id="slots" hidden></div>
+  <div class="banner" id="banner" hidden></div>
+
+  <div class="grid">
+    <aside class="rail">
+      <div class="ring" id="ring"></div>
+      <div><h3 class="rail-h">STEEL HEART <a class="lk" href="https://hollowknight.wiki/w/Achievements_(Hollow_Knight)" target="_blank" rel="noopener">Achievements on the wiki ↗</a></h3><ul class="conds" id="conds" style="margin-top:10px"></ul></div>
+      <div><h3>WHAT COUNTS</h3><ul class="gauges" id="gauges" style="margin-top:10px"></ul></div>
+    </aside>
+    <main>
+      <div class="tools-bar">
+        <div class="seg" id="filter" role="group" aria-label="Show">
+          <button type="button" data-f="missing" aria-pressed="true">To do</button>
+          <button type="button" data-f="all" aria-pressed="false">Everything</button>
+        </div>
+        <input id="q" type="search" placeholder="Search items, areas, rooms" aria-label="Search">
+        <span class="count" id="count"></span>
+      </div>
+      <div id="ledger"></div>
+    </main>
+  </div>
+
+  <footer>
+    Built from the game's own code (version 1.5): completion = 40 charms + 15 bosses + 7 Warrior Dreams + 3 Dreamers + 3 Colosseum trials + spells + nail arts + equipment (2% each) + Dream Nail, Awoken Dream Nail and the Seer + nail upgrades + whole masks + whole soul vessels + Grimm + Godtuner and Pantheons 1-4 = 112% at most. Where-to-find hints are summarised from the community wiki and guides and may be imprecise. A hollow diamond with a dashed edge means the save does not record that one on its own; the category total above it is still exact.
+    Fan-made and not affiliated with Team Cherry. <!--LINK-->
+  </footer>
+</div>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<script>
+/*ENGINE*/
+/*DATA*/
+/*APP*/
+init();
+</script>

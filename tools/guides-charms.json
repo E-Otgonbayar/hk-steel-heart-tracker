@@ -1,0 +1,757 @@
+{
+ "charms:c1": {
+  "area": "Dirtmouth",
+  "how": "Buy it from Sly's shop in Dirtmouth for 300 Geo, after rescuing Sly in the Forgotten Crossroads.",
+  "steps": [
+   "Go to the abandoned village at the bottom of the Forgotten Crossroads, past Gruz Mother's arena.",
+   "Talk to Sly in his hut to rescue him; he goes back to Dirtmouth.",
+   "Visit Sly's shop in Dirtmouth and buy Gathering Swarm for 300 Geo."
+  ],
+  "needs": [],
+  "other": "300 Geo. Sly must be rescued first.",
+  "tip": "It collects loose Geo for you, handy while farming.",
+  "when": "early",
+  "risk": "Gruz Mother blocks the direct path to Sly's village. Dodge her charges and slams, and step back when she dies: small Gruzzers burst out of her.",
+  "safe": false,
+  "missable": null
+ },
+ "charms:c2": {
+  "area": "Dirtmouth",
+  "how": "Buy it from Iselda's map shop in Dirtmouth for 220 Geo.",
+  "steps": [
+   "Find Cornifer in the Forgotten Crossroads and talk to him (beating or skipping False Knight also works); this opens Iselda's shop.",
+   "Go to Iselda's map shop in Dirtmouth.",
+   "Buy Wayward Compass for 220 Geo."
+  ],
+  "needs": [],
+  "other": "220 Geo.",
+  "tip": "Shows your own position on the map, which saves a lot of guessing early on.",
+  "when": "early",
+  "risk": null,
+  "safe": false,
+  "missable": null
+ },
+ "charms:c3": {
+  "area": "Forgotten Crossroads",
+  "how": "The Grubfather gives it once you have freed 10 Grubs.",
+  "steps": [
+   "Free Grubs by breaking their glass jars around Hallownest.",
+   "Go to Grubhome in the north-west of the Forgotten Crossroads, close to where you first enter from Dirtmouth.",
+   "Talk to the Grubfather; Grubsong is the reward for the 10th Grub."
+  ],
+  "needs": [],
+  "other": "10 Grubs freed.",
+  "tip": "He also gives a Mask Shard at 5 Grubs and Pale Ore at 31, so check in often.",
+  "when": "early",
+  "risk": null,
+  "safe": false,
+  "missable": null
+ },
+ "charms:c4": {
+  "area": "Dirtmouth",
+  "how": "Buy it from Sly's shop in Dirtmouth for 200 Geo, after rescuing Sly in the Forgotten Crossroads.",
+  "steps": [
+   "Go to the abandoned village at the bottom of the Forgotten Crossroads, past Gruz Mother's arena.",
+   "Talk to Sly in his hut to rescue him; he goes back to Dirtmouth.",
+   "Visit Sly's shop in Dirtmouth and buy Stalwart Shell for 200 Geo."
+  ],
+  "needs": [],
+  "other": "200 Geo. Sly must be rescued first.",
+  "tip": "Longer invulnerability after a hit is a good Steel Soul safety charm for hard fights.",
+  "when": "early",
+  "risk": "Gruz Mother blocks the direct path to Sly's village. Dodge her charges and slams, and step back when she dies: small Gruzzers burst out of her.",
+  "safe": false,
+  "missable": null
+ },
+ "charms:c5": {
+  "area": "Howling Cliffs",
+  "how": "Kill an Elder Baldur with Vengeful Spirit in the south-west Howling Cliffs, reached from the top of Greenpath.",
+  "steps": [
+   "Get Vengeful Spirit from the Snail Shaman in the Ancestral Mound.",
+   "Go to the northern tip of Greenpath and head up into the south-west part of the Howling Cliffs.",
+   "Drop into the cave with two Elder Baldurs and kill the one on the right with Vengeful Spirit.",
+   "Follow the tunnel behind it to the Baldur Shell."
+  ],
+  "needs": [
+   "vengeful_spirit"
+  ],
+  "other": null,
+  "tip": "Elder Baldurs curl up against your nail; spells are the way to kill them. Mantis Claw is not needed for this part of the Cliffs.",
+  "when": "early",
+  "risk": null,
+  "safe": false,
+  "missable": null
+ },
+ "charms:c6": {
+  "area": "King's Pass",
+  "how": "In King's Pass, the starting cave, cross a spike-floored pit eastward to reach the charm.",
+  "steps": [
+   "Go west from Dirtmouth back into King's Pass.",
+   "Find the lower room with the spike-covered floor.",
+   "Cross the spikes heading east by bouncing on them with down-slashes, or with Mothwing Cloak dashes.",
+   "Keep going east and pick up Fury of the Fallen."
+  ],
+  "needs": [],
+  "other": null,
+  "tip": "Spikes only cost a mask and put you back on the last ledge, so take your time.",
+  "when": "early",
+  "risk": null,
+  "safe": false,
+  "missable": null
+ },
+ "charms:c7": {
+  "area": "Forgotten Crossroads",
+  "how": "Buy it from Salubra in the south-east Forgotten Crossroads for 800 Geo.",
+  "steps": [
+   "Beat Gruz Mother and go to the south-east of the Forgotten Crossroads, near the way to Blue Lake.",
+   "Climb up to Salubra's hut using the Mothwing Cloak (or the Mantis Claw).",
+   "Buy Quick Focus for 800 Geo."
+  ],
+  "needs": [
+   "mothwing_cloak"
+  ],
+  "other": "800 Geo. The Mantis Claw also works instead of the Mothwing Cloak to reach Salubra.",
+  "tip": "Salubra also sells charm notches: 120, 500, 900 and 1400 Geo after you own 5, 10, 18 and 25 charms.",
+  "when": "early",
+  "risk": "Reaching Salubra means beating Gruz Mother. Dodge her charges and slams, and step back when she dies: small Gruzzers burst out of her.",
+  "safe": false,
+  "missable": null
+ },
+ "charms:c8": {
+  "area": "Forgotten Crossroads",
+  "how": "Buy it from Salubra in the south-east Forgotten Crossroads for 250 Geo.",
+  "steps": [
+   "Beat Gruz Mother and go to the south-east of the Forgotten Crossroads, near the way to Blue Lake.",
+   "Climb up to Salubra's hut using the Mothwing Cloak (or the Mantis Claw).",
+   "Buy Lifeblood Heart for 250 Geo."
+  ],
+  "needs": [
+   "mothwing_cloak"
+  ],
+  "other": "250 Geo. The Mantis Claw also works instead of the Mothwing Cloak to reach Salubra.",
+  "tip": "Its 2 Lifeblood masks, together with Joni's Blessing, are the usual way to open the Lifeblood Core door later.",
+  "when": "early",
+  "risk": "Reaching Salubra means beating Gruz Mother. Dodge her charges and slams, and step back when she dies: small Gruzzers burst out of her.",
+  "safe": false,
+  "missable": null
+ },
+ "charms:c9": {
+  "area": "The Abyss",
+  "how": "Open the Lifeblood-sealed door on the Abyss's west wall by carrying enough Lifeblood masks; the charm is on the altar inside.",
+  "steps": [
+   "Get King's Brand and open the Abyss door at the bottom of Ancient Basin.",
+   "At a bench, equip Joni's Blessing and Lifeblood Heart (add Fragile Heart if you are short) and rest to fill up on Lifeblood.",
+   "Reach the vine-covered door on the west wall of the Abyss shaft without losing masks; it opens with enough Lifeblood.",
+   "Pick up the Arcane Egg inside first, then take Lifeblood Core from the altar at the end."
+  ],
+  "needs": [
+   "mantis_claw",
+   "monarch_wings",
+   "kings_brand"
+  ],
+  "other": "The door needs 15 Lifeblood masks while Joni's Blessing is equipped (14 without it).",
+  "tip": "Set a Dreamgate next to the door, rest with the charms on, then warp back so you arrive with full Lifeblood. The door seals for good once you take the Core.",
+  "when": "late",
+  "risk": "A death in the Lifeblood Core room ends a Steel Soul save, the same as anywhere in the waking world. Take the Abyss climbs slowly.",
+  "safe": false,
+  "missable": null
+ },
+ "charms:c10": {
+  "area": "Royal Waterways",
+  "how": "Defeat the Dung Defender in the eastern Royal Waterways; he leaves the charm behind when he burrows away.",
+  "steps": [
+   "Open the Royal Waterways hatch next to Fountain Square in the City of Tears with a Simple Key.",
+   "Head east through the Waterways to the Dung Defender's arena.",
+   "Defeat the Dung Defender.",
+   "Pick up Defender's Crest in the arena."
+  ],
+  "needs": [
+   "mantis_claw"
+  ],
+  "other": "A Simple Key for the Waterways hatch (or enter from Kingdom's Edge with Crystal Heart). Defeat the Dung Defender.",
+  "tip": "Wear it when you shop at the Leg Eater: his Fragile charms get cheaper.",
+  "when": "mid",
+  "risk": "The Dung Defender is a real boss fight. Jump over his rolling dung balls, and when he burrows, watch where the ground bulges before he bursts out.",
+  "safe": false,
+  "missable": null
+ },
+ "charms:c11": {
+  "area": "Royal Waterways",
+  "how": "Desolate Dive through a hidden floor in the Royal Waterways and defeat Flukemarm; she drops the charm.",
+  "steps": [
+   "Open the Royal Waterways hatch next to Fountain Square in the City of Tears with a Simple Key.",
+   "Find the cracked floor leading to Flukemarm's hidden section and break it with Desolate Dive.",
+   "Follow the tunnel south-west to Flukemarm and defeat her.",
+   "Pick up Flukenest."
+  ],
+  "needs": [
+   "mantis_claw",
+   "desolate_dive"
+  ],
+  "other": "A Simple Key for the Waterways hatch (or another way in). Defeat Flukemarm.",
+  "tip": null,
+  "when": "mid",
+  "risk": "Flukemarm is a real boss fight. She hangs in place and keeps spawning flying flukes; clear them fast (spells work well) and hit her between waves.",
+  "safe": false,
+  "missable": null
+ },
+ "charms:c12": {
+  "area": "Greenpath",
+  "how": "Dash through the thorn maze in central Greenpath to the charm at its end.",
+  "steps": [
+   "Get the Mothwing Cloak by beating Hornet in Greenpath.",
+   "Go to the middle of Greenpath and find the passage full of thorns and Charged Lumaflies.",
+   "Dash and jump through the gaps in the thorns to the end of the maze.",
+   "Pick up Thorns of Agony."
+  ],
+  "needs": [
+   "mothwing_cloak"
+  ],
+  "other": null,
+  "tip": "Thorns only cost a mask and reset you to the last ledge; avoid touching the Charged Lumaflies.",
+  "when": "early",
+  "risk": null,
+  "safe": false,
+  "missable": null
+ },
+ "charms:c13": {
+  "area": "Fungal Wastes",
+  "how": "Defeat the Mantis Lords; a room north-east of their arena opens with a chest holding the charm.",
+  "steps": [
+   "Get the Mantis Claw in Mantis Village.",
+   "Go down to the Mantis Lords' throne room and defeat them.",
+   "Enter the newly opened room north-east of the arena.",
+   "Open the chest to get Mark of Pride."
+  ],
+  "needs": [
+   "mantis_claw"
+  ],
+  "other": "Defeat the Mantis Lords.",
+  "tip": "After the fight the mantises in the village stop attacking you.",
+  "when": "mid",
+  "risk": "Mantis Lords is a real boss fight: one Lord first, then two at once. Learn each dash and throw before you attack, and only heal when both are off screen.",
+  "safe": false,
+  "missable": null
+ },
+ "charms:c14": {
+  "area": "Forgotten Crossroads",
+  "how": "Buy it from Salubra in the south-east Forgotten Crossroads for 120 Geo.",
+  "steps": [
+   "Beat Gruz Mother and go to the south-east of the Forgotten Crossroads, near the way to Blue Lake.",
+   "Climb up to Salubra's hut using the Mothwing Cloak (or the Mantis Claw).",
+   "Buy Steady Body for 120 Geo."
+  ],
+  "needs": [
+   "mothwing_cloak"
+  ],
+  "other": "120 Geo. The Mantis Claw also works instead of the Mothwing Cloak to reach Salubra.",
+  "tip": "The cheapest charm in her shop; buying it helps reach the 5-charm notch unlock.",
+  "when": "early",
+  "risk": "Reaching Salubra means beating Gruz Mother. Dodge her charges and slams, and step back when she dies: small Gruzzers burst out of her.",
+  "safe": false,
+  "missable": null
+ },
+ "charms:c15": {
+  "area": "Dirtmouth",
+  "how": "Return the Shopkeeper's Key from Crystal Peak to Sly, then buy Heavy Blow for 350 Geo.",
+  "steps": [
+   "Get into Crystal Peak: pay the 50 Geo toll gate in the east Crossroads (needs the Lumafly Lantern) or Desolate Dive through the floor.",
+   "Find the Shopkeeper's Key in the room left of the bench room where you first meet the Crystal Guardian.",
+   "Give the key to Sly in Dirtmouth.",
+   "Buy Heavy Blow for 350 Geo."
+  ],
+  "needs": [
+   "shopkeepers_key"
+  ],
+  "other": "350 Geo.",
+  "tip": "The key also unlocks Sly's other back-stock items, including the Elegant Key and Sprintmaster.",
+  "when": "mid",
+  "risk": null,
+  "safe": false,
+  "missable": null
+ },
+ "charms:c16": {
+  "area": "Deepnest",
+  "how": "Shadow-dash through the Shade Gate south-east of Deepnest's hot spring; the charm is in the room behind it.",
+  "steps": [
+   "Get the Shade Cloak in the Abyss.",
+   "Make your way to the hot spring in Deepnest.",
+   "Go south-east from the hot spring to the Shade Gate and shadow-dash through it.",
+   "Pick up Sharp Shadow in the room beyond."
+  ],
+  "needs": [
+   "mantis_claw",
+   "shade_cloak"
+  ],
+  "other": null,
+  "tip": null,
+  "when": "late",
+  "risk": null,
+  "safe": false,
+  "missable": null
+ },
+ "charms:c17": {
+  "area": "Fungal Wastes",
+  "how": "Found in the west Fungal Wastes, near the hidden routes to Queen's Gardens and Deepnest, by an acid pool you climb past.",
+  "steps": [
+   "Get the Mantis Claw.",
+   "Go to the western part of the Fungal Wastes, near the secret path toward Queen's Gardens and Deepnest.",
+   "Find the room with the acid pool and wall-jump across to the charm.",
+   "Pick up Spore Shroom."
+  ],
+  "needs": [
+   "mantis_claw"
+  ],
+  "other": null,
+  "tip": "Acid hurts until you have Isma's Tear, so jump carefully.",
+  "when": "mid",
+  "risk": null,
+  "safe": false,
+  "missable": null
+ },
+ "charms:c18": {
+  "area": "Forgotten Crossroads",
+  "how": "Buy it from Salubra in the south-east Forgotten Crossroads for 300 Geo.",
+  "steps": [
+   "Beat Gruz Mother and go to the south-east of the Forgotten Crossroads, near the way to Blue Lake.",
+   "Climb up to Salubra's hut using the Mothwing Cloak (or the Mantis Claw).",
+   "Buy Longnail for 300 Geo."
+  ],
+  "needs": [
+   "mothwing_cloak"
+  ],
+  "other": "300 Geo. The Mantis Claw also works instead of the Mothwing Cloak to reach Salubra.",
+  "tip": null,
+  "when": "early",
+  "risk": "Reaching Salubra means beating Gruz Mother. Dodge her charges and slams, and step back when she dies: small Gruzzers burst out of her.",
+  "safe": false,
+  "missable": null
+ },
+ "charms:c19": {
+  "area": "Forgotten Crossroads",
+  "how": "Buy it from Salubra in the south-east Forgotten Crossroads for 220 Geo.",
+  "steps": [
+   "Beat Gruz Mother and go to the south-east of the Forgotten Crossroads, near the way to Blue Lake.",
+   "Climb up to Salubra's hut using the Mothwing Cloak (or the Mantis Claw).",
+   "Buy Shaman Stone for 220 Geo."
+  ],
+  "needs": [
+   "mothwing_cloak"
+  ],
+  "other": "220 Geo. The Mantis Claw also works instead of the Mothwing Cloak to reach Salubra.",
+  "tip": "Stronger spells make Elder Baldurs and many bosses safer to fight from range.",
+  "when": "early",
+  "risk": "Reaching Salubra means beating Gruz Mother. Dodge her charges and slams, and step back when she dies: small Gruzzers burst out of her.",
+  "safe": false,
+  "missable": null
+ },
+ "charms:c20": {
+  "area": "Forgotten Crossroads",
+  "how": "In the Ancestral Mound, get Vengeful Spirit, clear the locked room that follows, and take the charm at the far end of the mound.",
+  "steps": [
+   "Enter the Ancestral Mound, west of False Knight's arena (beat False Knight or break the wall on the left of his room).",
+   "Go down to the Snail Shaman and receive Vengeful Spirit.",
+   "When the gate locks behind you, clear the room and kill the Elder Baldur with Vengeful Spirit.",
+   "Follow the mound to its far end and pick up Soul Catcher."
+  ],
+  "needs": [
+   "vengeful_spirit"
+  ],
+  "other": null,
+  "tip": null,
+  "when": "early",
+  "risk": "A short locked-room fight after you receive Vengeful Spirit, ending with an Elder Baldur. Low danger: keep your distance and use the spell.",
+  "safe": false,
+  "missable": null
+ },
+ "charms:c21": {
+  "area": "Resting Grounds",
+  "how": "Desolate Dive through the grave just below the Resting Grounds stag station and follow the crypt east to the charm.",
+  "steps": [
+   "Get Desolate Dive by beating Soul Master in the City of Tears.",
+   "In the Resting Grounds, stand on the grave just below the Stag Station and cast Desolate Dive to break through.",
+   "Head east through the crypt passage.",
+   "Pick up Soul Eater beside the Snail Shaman's sarcophagus."
+  ],
+  "needs": [
+   "desolate_dive"
+  ],
+  "other": null,
+  "tip": null,
+  "when": "mid",
+  "risk": null,
+  "safe": false,
+  "missable": null
+ },
+ "charms:c22": {
+  "area": "Forgotten Crossroads",
+  "how": "Super Dash through a spiked tunnel above False Knight's arena, clear the Aspids that lock you in, and take the charm.",
+  "steps": [
+   "Get Crystal Heart in Crystal Peak.",
+   "Go just right of False Knight's arena and climb to the hidden opening in the ceiling past the row of columns.",
+   "Super Dash through the spike tunnel.",
+   "Clear the Aspids in the locked room, then take Glowing Womb from the giant Aspid corpse."
+  ],
+  "needs": [
+   "mantis_claw",
+   "crystal_heart"
+  ],
+  "other": null,
+  "tip": null,
+  "when": "mid",
+  "risk": "A small locked arena of flying Aspids that shoot at you. Keep moving, kill them one at a time and don't get cornered.",
+  "safe": false,
+  "missable": null
+ },
+ "charms:c23": {
+  "area": "Fungal Wastes",
+  "how": "Buy it from the Leg Eater in the north of the Fungal Wastes for 350 Geo (280 with Defender's Crest equipped).",
+  "steps": [
+   "Get the Mothwing Cloak so you can travel through the Fungal Wastes.",
+   "Find the Leg Eater's camp in the north of the Fungal Wastes (bug corpses lie outside it).",
+   "Buy Fragile Heart for 350 Geo, or 280 Geo while wearing Defender's Crest."
+  ],
+  "needs": [
+   "mothwing_cloak"
+  ],
+  "other": "350 Geo (280 with Defender's Crest equipped).",
+  "tip": "Fragile charms break on death, but a broken one still counts as owned. Repair costs 200 Geo (160 with Defender's Crest).",
+  "when": "early",
+  "risk": null,
+  "safe": false,
+  "missable": null
+ },
+ "charms:c24": {
+  "area": "Fungal Wastes",
+  "how": "Buy it from the Leg Eater in the north of the Fungal Wastes for 250 Geo (200 with Defender's Crest equipped).",
+  "steps": [
+   "Get the Mothwing Cloak so you can travel through the Fungal Wastes.",
+   "Find the Leg Eater's camp in the north of the Fungal Wastes (bug corpses lie outside it).",
+   "Buy Fragile Greed for 250 Geo, or 200 Geo while wearing Defender's Crest."
+  ],
+  "needs": [
+   "mothwing_cloak"
+  ],
+  "other": "250 Geo (200 with Defender's Crest equipped).",
+  "tip": "Fragile charms break on death, but a broken one still counts as owned. Repair costs 150 Geo (120 with Defender's Crest).",
+  "when": "early",
+  "risk": null,
+  "safe": false,
+  "missable": null
+ },
+ "charms:c25": {
+  "area": "Fungal Wastes",
+  "how": "Buy it from the Leg Eater in the north of the Fungal Wastes for 600 Geo (480 with Defender's Crest equipped).",
+  "steps": [
+   "Get the Mothwing Cloak so you can travel through the Fungal Wastes.",
+   "Find the Leg Eater's camp in the north of the Fungal Wastes (bug corpses lie outside it).",
+   "Buy Fragile Strength for 600 Geo, or 480 Geo while wearing Defender's Crest."
+  ],
+  "needs": [
+   "mothwing_cloak"
+  ],
+  "other": "600 Geo (480 with Defender's Crest equipped).",
+  "tip": "Fragile charms break on death, but a broken one still counts as owned. Repair costs 350 Geo (280 with Defender's Crest).",
+  "when": "early",
+  "risk": null,
+  "safe": false,
+  "missable": null
+ },
+ "charms:c26": {
+  "area": "Dirtmouth",
+  "how": "Learn all three Nail Arts, then find Sly in the basement of his Dirtmouth shop; as the Great Nailsage he gives you the charm.",
+  "steps": [
+   "Learn Cyclone Slash from Nailmaster Mato in the north-east Howling Cliffs (free).",
+   "Learn Great Slash from Nailmaster Sheo in Greenpath (free; reaching his hut needs Monarch Wings or Crystal Heart).",
+   "Learn Dash Slash from Nailmaster Oro in Kingdom's Edge for 800 Geo.",
+   "Go back to Sly's shop in Dirtmouth; he is now in the basement and gives you Nailmaster's Glory."
+  ],
+  "needs": [
+   "mantis_claw"
+  ],
+  "other": "All three Nail Arts (Oro charges 800 Geo). Reaching Sheo needs Monarch Wings or Crystal Heart.",
+  "tip": "Nail arts count toward completion on their own, so this charm comes almost for free on a 100% run.",
+  "when": "mid",
+  "risk": null,
+  "safe": false,
+  "missable": null
+ },
+ "charms:c27": {
+  "area": "Howling Cliffs",
+  "how": "Climb through the dark cave next to Cornifer's spot in the Howling Cliffs to Joni's Repose; the charm rests on Joni's body.",
+  "steps": [
+   "Climb into the Howling Cliffs with the Mantis Claw (up the west wall of Dirtmouth or from the top of Greenpath).",
+   "Find Cornifer's spot; a dark cave opens in the cliff beside it.",
+   "Platform through the dark cave to Joni's Repose.",
+   "Take Joni's Blessing from Blue Child Joni's body."
+  ],
+  "needs": [
+   "mantis_claw"
+  ],
+  "other": null,
+  "tip": "The cave is pitch black; the Lumafly Lantern makes the platforming much easier.",
+  "when": "mid",
+  "risk": null,
+  "safe": false,
+  "missable": null
+ },
+ "charms:c28": {
+  "area": "Greenpath",
+  "how": "Swim across the acid Lake of Unn in west Greenpath with Isma's Tear to reach Unn's hidden chamber.",
+  "steps": [
+   "Get Isma's Tear in Isma's Grove (Royal Waterways).",
+   "Go to the Lake of Unn on the west side of Greenpath.",
+   "Swim through the acid to Unn's secret chamber.",
+   "Pick up Shape of Unn from Unn."
+  ],
+  "needs": [
+   "ismas_tear"
+  ],
+  "other": null,
+  "tip": null,
+  "when": "late",
+  "risk": null,
+  "safe": false,
+  "missable": null
+ },
+ "charms:c29": {
+  "area": "The Hive",
+  "how": "Defeat the Hive Knight deep in the Hive, then drop below his arena and cross a spike pit to the charm.",
+  "steps": [
+   "Enter the Hive from south-west Kingdom's Edge by breaking the hidden wall (nail or Vengeful Spirit).",
+   "Work through the Hive to the far room with the dead queen and defeat the Hive Knight.",
+   "Go right, drop down the shaft below the arena and head left across the spike pit (double jump, or dash-jump).",
+   "Pick up Hiveblood from the small pedestal at the end."
+  ],
+  "needs": [
+   "mantis_claw",
+   "monarch_wings"
+  ],
+  "other": "Defeat the Hive Knight.",
+  "tip": "With Hiveblood equipped, Hive enemies leave you alone.",
+  "when": "late",
+  "risk": "The Hive Knight is a real boss fight. Punish him after his long lunge, and keep your distance when he fires his burst of needles around himself.",
+  "safe": false,
+  "missable": null
+ },
+ "charms:c30": {
+  "area": "Resting Grounds",
+  "how": "Bring 500 Essence to the Seer in the Resting Grounds; she gives you the charm.",
+  "steps": [
+   "Get the Dream Nail from the Seer's dream in the Resting Grounds.",
+   "Collect Essence: hit Whispering Roots, dream-nail wandering ghosts and beat Warrior Dreams.",
+   "Return to the Seer with at least 500 Essence and talk to her."
+  ],
+  "needs": [
+   "dream_nail"
+  ],
+  "other": "500 Essence.",
+  "tip": "Warrior Dreams are dream fights, so losing one does not end a Steel Soul save.",
+  "when": "mid",
+  "risk": null,
+  "safe": false,
+  "missable": null
+ },
+ "charms:c31": {
+  "area": "Fungal Wastes",
+  "how": "Below Mantis Village, a statue near the Royal Waterways entrance has the charm glowing at its base.",
+  "steps": [
+   "Get the Mantis Claw in Mantis Village.",
+   "From the middle of Mantis Village go right, then drop down the shafts to the bottom of the Fungal Wastes.",
+   "At the bottom, head left to the bug statue with something glowing at its base.",
+   "Inspect it to get Dashmaster."
+  ],
+  "needs": [
+   "mantis_claw"
+  ],
+  "other": null,
+  "tip": "Beat the Mantis Lords first and the Mantis Warriors on the way stop attacking you.",
+  "when": "mid",
+  "risk": null,
+  "safe": false,
+  "missable": null
+ },
+ "charms:c32": {
+  "area": "Kingdom's Edge",
+  "how": "Desolate Dive through the floor by Oro's training dummy and follow the hidden tunnels to the Ancient Nailsmith's anvil.",
+  "steps": [
+   "Reach Nailmaster Oro's hut in south-east Kingdom's Edge and rest at the bench beside it.",
+   "Desolate Dive through the cracked floor just right of the training dummy.",
+   "Follow the path down, diving through more cracked floors and dashing through a narrow spiked gap, until you come out near the Hive.",
+   "Climb partway up, take the right-hand doorway and pick up Quick Slash from the anvil in front of the giant corpse."
+  ],
+  "needs": [
+   "mantis_claw",
+   "mothwing_cloak",
+   "desolate_dive"
+  ],
+  "other": null,
+  "tip": "Monarch Wings make the climbs in Kingdom's Edge much easier.",
+  "when": "mid",
+  "risk": null,
+  "safe": false,
+  "missable": null
+ },
+ "charms:c33": {
+  "area": "City of Tears",
+  "how": "Climb to the top of the Soul Sanctum; a hidden room past a hall of Mistakes and Follies holds the charm. Soul Master is not required.",
+  "steps": [
+   "Enter the Soul Sanctum in the City of Tears and ride its lifts up.",
+   "Defeat the Soul Warrior that locks the hallway, then keep climbing and pull the levers to open shortcuts.",
+   "Near the top, take the path through the hall full of Mistakes and Follies.",
+   "Go past the end of the wall into the hidden room and take Spell Twister from the machine."
+  ],
+  "needs": [
+   "mantis_claw"
+  ],
+  "other": null,
+  "tip": null,
+  "when": "mid",
+  "risk": "The Soul Warrior mini-boss locks you in; it teleports and fires soul orbs, so hit it right after it lands. Soul Twisters, Mistakes and Follies crowd the upper halls.",
+  "safe": false,
+  "missable": null
+ },
+ "charms:c34": {
+  "area": "Crystal Peak",
+  "how": "Below Cornifer's spot in Crystal Peak, break the wall a Husk Miner is digging at and Super Dash through the crystal cave to the charm.",
+  "steps": [
+   "Get Crystal Heart in Crystal Peak.",
+   "Go below the spot where Cornifer sits in Crystal Peak and find a Husk Miner picking at a wall.",
+   "Break that wall to open the hidden crystal cave.",
+   "Super Dash across the cave and pick up Deep Focus."
+  ],
+  "needs": [
+   "mantis_claw",
+   "crystal_heart"
+  ],
+  "other": null,
+  "tip": null,
+  "when": "mid",
+  "risk": null,
+  "safe": false,
+  "missable": null
+ },
+ "charms:c35": {
+  "area": "Forgotten Crossroads",
+  "how": "Free all 46 Grubs and visit the Grubfather; Grubberfly's Elegy is his last reward.",
+  "steps": [
+   "Free Grubs everywhere; the Collector's Map from the top of the Tower of Love marks every one.",
+   "Open the Tower of Love with the Love Key and defeat The Collector to free the 3 Grubs he keeps.",
+   "Return to the Grubfather in the Forgotten Crossroads and collect every reward up to the 46th Grub."
+  ],
+  "needs": [
+   "mothwing_cloak",
+   "mantis_claw",
+   "crystal_heart",
+   "monarch_wings",
+   "ismas_tear",
+   "desolate_dive",
+   "love_key"
+  ],
+  "other": "All 46 Grubs, including the 3 held by The Collector.",
+  "tip": null,
+  "when": "late",
+  "risk": "The Collector is a real boss fight and holds 3 Grubs. Kill the creatures from his jars quickly and stay mobile when he leaps around the room.",
+  "safe": false,
+  "missable": null
+ },
+ "charms:c36": {
+  "area": "Queen's Gardens and White Palace",
+  "how": "Get the White Lady's fragment in Queen's Gardens and the Pale King's fragment in the White Palace; together they form Kingsoul.",
+  "steps": [
+   "With the Shade Cloak, pass the Shade Gate in upper Queen's Gardens and defeat the Traitor Lord.",
+   "Go on to the White Lady in the north-west of Queen's Gardens and talk to her for the first White Fragment.",
+   "Get the Awoken Dream Nail from the Seer (1800 Essence).",
+   "Fly up to the Palace Grounds in Ancient Basin with Monarch Wings and dream-nail the Kingsmould corpse to enter the White Palace.",
+   "Clear the White Palace to the Pale King's throne and take the second fragment; the halves join into Kingsoul."
+  ],
+  "needs": [
+   "mantis_claw",
+   "monarch_wings",
+   "shade_cloak",
+   "dream_nail"
+  ],
+  "other": "Awoken Dream Nail (1800 Essence). Defeat the Traitor Lord.",
+  "tip": "The Path of Pain is not needed. Turning Kingsoul into Void Heart later still counts.",
+  "when": "late",
+  "risk": "The Traitor Lord is a real boss fight. Jump the slash waves he sends along the ground and back off from his combos; Cloth helps if you spoke to her in Ancient Basin. The White Palace is not a safe dream in Steel Soul: its saws and spikes cost one mask each and send you back, but running out of masks there ends the save. Go in with full masks and heal on the quiet platforms.",
+  "safe": false,
+  "missable": null
+ },
+ "charms:c37": {
+  "area": "Dirtmouth",
+  "how": "Return the Shopkeeper's Key from Crystal Peak to Sly, then buy Sprintmaster for 400 Geo.",
+  "steps": [
+   "Get into Crystal Peak: pay the 50 Geo toll gate in the east Crossroads (needs the Lumafly Lantern) or Desolate Dive through the floor.",
+   "Find the Shopkeeper's Key in the room left of the bench room where you first meet the Crystal Guardian.",
+   "Give the key to Sly in Dirtmouth.",
+   "Buy Sprintmaster for 400 Geo."
+  ],
+  "needs": [
+   "shopkeepers_key"
+  ],
+  "other": "400 Geo.",
+  "tip": null,
+  "when": "mid",
+  "risk": null,
+  "safe": false,
+  "missable": null
+ },
+ "charms:c38": {
+  "area": "Resting Grounds",
+  "how": "Take it from the statue in the room just below the Seer's room in the Resting Grounds.",
+  "steps": [
+   "Reach the Resting Grounds (lift from east City of Tears, the tram, or the Blue Lake path from the Crossroads).",
+   "Go to the Seer's area in the north-east of the Resting Grounds.",
+   "Enter the room below the Seer's room and head left to the end.",
+   "Pick up Dreamshield from the statue."
+  ],
+  "needs": [],
+  "other": null,
+  "tip": "Easy to grab on the same trip as Dream Nail or a visit to the Seer.",
+  "when": "mid",
+  "risk": null,
+  "safe": false,
+  "missable": null
+ },
+ "charms:c39": {
+  "area": "Deepnest",
+  "how": "Break into the Weavers' Den in western Deepnest and platform up to the ledge holding the charm.",
+  "steps": [
+   "In western Deepnest, find the breakable wall that leads into the Weavers' Den.",
+   "Inside, work your way right and up.",
+   "Dash across the spikes to the ledge.",
+   "Pick up Weaversong."
+  ],
+  "needs": [
+   "mothwing_cloak",
+   "mantis_claw"
+  ],
+  "other": null,
+  "tip": null,
+  "when": "mid",
+  "risk": null,
+  "safe": false,
+  "missable": null
+ },
+ "charms:c40": {
+  "area": "Howling Cliffs and Dirtmouth",
+  "how": "Light the Nightmare Lantern in the Howling Cliffs with the Dream Nail, then talk to Grimm in his tent in Dirtmouth.",
+  "steps": [
+   "Get the Dream Nail and the Mantis Claw.",
+   "In the Howling Cliffs, break through two walls and find the dead acolyte next to the Nightmare Lantern.",
+   "Hit the body with the Dream Nail; the lantern lights and the Grimm Troupe comes to Dirtmouth.",
+   "Enter the big tent in Dirtmouth and talk to Grimm to receive Grimmchild."
+  ],
+  "needs": [
+   "mantis_claw",
+   "dream_nail"
+  ],
+  "other": "Grimm Troupe content (included in v1.5).",
+  "tip": "If you later banish the Troupe with Brumm, Grimmchild is taken, but Nymm by the Dirtmouth bench then gives Carefree Melody, which counts the same. Don't leave the lantern room between talking to Brumm and breaking the brazier.",
+  "when": "mid",
+  "risk": null,
+  "safe": false,
+  "missable": null
+ }
+}

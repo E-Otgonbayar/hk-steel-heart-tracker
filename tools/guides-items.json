@@ -1,0 +1,892 @@
+{
+  "masks:sly1": {
+    "area": "Dirtmouth",
+    "how": "Buy it from Sly's shop in Dirtmouth for 150 Geo once you have rescued him in the Forgotten Crossroads.",
+    "steps": [
+      "Go down the well into the Forgotten Crossroads and head for the abandoned village in the south-east, near Salubra's shop.",
+      "Find Sly in one of the huts there and talk to him.",
+      "Go back to Dirtmouth, where Sly has now opened his shop.",
+      "Buy the Mask Shard for 150 Geo."
+    ],
+    "needs": [],
+    "other": "150 Geo",
+    "tip": "Sly's next Mask Shard (500 Geo) only appears after you buy this one.",
+    "when": "early",
+    "risk": "Gruz Mother sleeps on the direct path to Sly's village. If you wake her, stay mobile, hit her between charges, and clear the Gruzzers that burst out when she dies.",
+    "safe": false,
+    "missable": null
+  },
+  "masks:sly2": {
+    "area": "Dirtmouth",
+    "how": "Buy Sly's second Mask Shard in Dirtmouth for 500 Geo after buying his first one.",
+    "steps": [
+      "Make sure you have already bought Sly's 150 Geo Mask Shard.",
+      "Return to Sly's shop in Dirtmouth with 500 Geo.",
+      "Buy the second Mask Shard."
+    ],
+    "needs": [],
+    "other": "500 Geo; the 150 Geo shard must be bought first",
+    "tip": "Returning the Shopkeeper's Key from Crystal Peak adds two more Mask Shards to Sly's stock.",
+    "when": "early",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "masks:sly3": {
+    "area": "Dirtmouth",
+    "how": "Return the Shopkeeper's Key to Sly, then buy his third Mask Shard in Dirtmouth for 800 Geo.",
+    "steps": [
+      "Enter Crystal Peak from the east side of the Forgotten Crossroads.",
+      "Pick up the Shopkeeper's Key in the room just left of the central bench where the Crystal Guardian sits.",
+      "Give the key to Sly in Dirtmouth to unlock his back stock.",
+      "Buy the Mask Shard for 800 Geo."
+    ],
+    "needs": ["shopkeepers_key"],
+    "other": "800 Geo; the 500 Geo shard must be bought first",
+    "tip": "The key also unlocks the Elegant Key (800 Geo) and a second Vessel Fragment (900 Geo) in Sly's shop.",
+    "when": "mid",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "masks:sly4": {
+    "area": "Dirtmouth",
+    "how": "Buy Sly's last Mask Shard for 1500 Geo after his 800 Geo one; it needs the Shopkeeper's Key returned.",
+    "steps": [
+      "Return the Shopkeeper's Key from Crystal Peak to Sly if you have not yet.",
+      "Buy his 800 Geo Mask Shard first.",
+      "Come back with 1500 Geo and buy the final shard."
+    ],
+    "needs": ["shopkeepers_key"],
+    "other": "1500 Geo; the 800 Geo shard must be bought first",
+    "tip": "With all 16 Mask Shards you end up with 9 masks.",
+    "when": "mid",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "masks:grubfather": {
+    "area": "Forgotten Crossroads",
+    "how": "Free 5 Grubs from their jars, then visit Grubfather in the north-west Forgotten Crossroads to collect the shard.",
+    "steps": [
+      "Break open Grub jars as you explore; every freed Grub counts.",
+      "Go to Grubfather's room (Grubhome) in the north-west corner of the Forgotten Crossroads.",
+      "Talk to him to claim his reward for 5 Grubs."
+    ],
+    "needs": [],
+    "other": "Rescue 5 Grubs",
+    "tip": "The Forgotten Crossroads alone holds 5 Grubs.",
+    "when": "early",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "masks:seer": {
+    "area": "Resting Grounds",
+    "how": "Collect 1500 Essence with the Dream Nail and talk to the Seer in the Resting Grounds.",
+    "steps": [
+      "Get the Dream Nail in the Resting Grounds first.",
+      "Gather Essence: Dream Nail every Whispering Root and collect the orbs, and beat Warrior Dreams.",
+      "Climb to the Seer at the top of the north-east Resting Grounds and talk to her with 1500 Essence."
+    ],
+    "needs": ["dream_nail"],
+    "other": "1500 Essence",
+    "tip": "Dreamgate warps cost 1 Essence each, so avoid warping while you save up.",
+    "when": "mid",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "masks:mourner": {
+    "area": "Resting Grounds",
+    "how": "Carry the Grey Mourner's Delicate Flower to the grave in the Queen's Gardens without getting hit, then return for the shard.",
+    "steps": [
+      "Below the Resting Grounds Stag Station, Desolate Dive through the fragile grave into the Crypts.",
+      "In the Crypts, break the cracked ceiling above a chest and go up to the Grey Mourner's house; take her Delicate Flower.",
+      "Walk to the Traitors' Child's Grave above the Queen's Gardens Stag Station without taking damage, riding a Stag or warping with the Dreamgate. Trams are safe.",
+      "Place the flower on the grave, then go back to the Grey Mourner for the Mask Shard."
+    ],
+    "needs": ["desolate_dive", "mothwing_cloak"],
+    "other": "A way into the Queen's Gardens: Isma's Tear, Crystal Heart (a tight Super Dash under the vines), Monarch Wings via Deepnest, or Shade Cloak",
+    "tip": "Clear and scout the whole route before taking the flower. If it breaks, she gives you another.",
+    "when": "late",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "masks:Room_Bretta": {
+    "area": "Dirtmouth",
+    "how": "Rescue Bretta in the Fungal Wastes; once she is home, the shard is inside her house in Dirtmouth.",
+    "steps": [
+      "In the Fungal Wastes, go to the Dashmaster statue south-east of the Mantis Village.",
+      "Take the hidden opening west of the statue and clear the short platforming section to reach Bretta.",
+      "Talk to her so she returns to Dirtmouth.",
+      "Enter Bretta's house in Dirtmouth (it unlocks once she is back) and pick up the Mask Shard."
+    ],
+    "needs": ["mantis_claw", "mothwing_cloak"],
+    "other": null,
+    "tip": null,
+    "when": "mid",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "masks:Crossroads_09": {
+    "area": "Forgotten Crossroads",
+    "how": "Kill Brooding Mawlek in its hidden arena in the far west of the Crossroads; the shard is in the arena afterwards.",
+    "steps": [
+      "Below Grubfather's room in the north-west Crossroads, find the tall shaft full of Gruzzers and Tiktiks.",
+      "On its left side, break the hidden wall and wall-jump up the spiky climb beyond it.",
+      "Defeat Brooding Mawlek in the arena.",
+      "Pick up the Mask Shard."
+    ],
+    "needs": ["mantis_claw"],
+    "other": null,
+    "tip": "Without Mantis Claw you can still get up by pogoing (down-slashing) off the spikes.",
+    "when": "mid",
+    "risk": "Brooding Mawlek is a waking-world boss. It leaps and spits infection blobs; keep your distance from the blobs and hit it after it lands.",
+    "safe": false,
+    "missable": null
+  },
+  "masks:Crossroads_13": {
+    "area": "Forgotten Crossroads",
+    "how": "South of False Knight's arena, climb the room where Goams lunge out of the walls to reach the shard.",
+    "steps": [
+      "Go to False Knight's arena in the middle of the Forgotten Crossroads.",
+      "Head south into the room where Goams pop out of the walls.",
+      "Wall-jump up past the Goams, timing each jump for when they pull back, and take the shard."
+    ],
+    "needs": ["mantis_claw"],
+    "other": null,
+    "tip": "Goams cannot be killed, but you can pogo off them.",
+    "when": "mid",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "masks:Fungus1_36": {
+    "area": "Greenpath",
+    "how": "In the Stone Sanctuary, a dark corner of Greenpath, the shard lies in a room north-east of No Eyes' resting place.",
+    "steps": [
+      "Enter Greenpath from the Crossroads by killing the Elder Baldur at its entrance with Vengeful Spirit.",
+      "Go to the bench near the Fog Canyon exit in south-east Greenpath and take the dark passage below it.",
+      "Work through the Stone Sanctuary to the room north-east of No Eyes' grave and take the shard."
+    ],
+    "needs": ["vengeful_spirit"],
+    "other": null,
+    "tip": "The Lumafly Lantern lights the Stone Sanctuary; without it you are moving almost blind.",
+    "when": "early",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "masks:Fungus2_01": {
+    "area": "Fungal Wastes",
+    "how": "At Queen's Station, the shard sits below the way into the Fungal Wastes; reach it with wall-jumps and a dash.",
+    "steps": [
+      "Go to Queen's Station, the Stag Station between Fog Canyon and the Fungal Wastes.",
+      "Find the shard on the east side, below the exit into the Fungal Wastes.",
+      "Wall-jump up and dash across to it."
+    ],
+    "needs": ["mantis_claw", "mothwing_cloak"],
+    "other": null,
+    "tip": null,
+    "when": "mid",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "masks:Fungus2_25": {
+    "area": "Deepnest",
+    "how": "Drop through the bottom of the Fungal Core, reached with Monarch Wings, into a hidden Deepnest room west of the Mantis Village.",
+    "steps": [
+      "Use Monarch Wings to get into the Fungal Core, the hidden section of the Fungal Wastes beside the Mantis Village.",
+      "Work your way down to the bottom of the Fungal Core.",
+      "Drop into Deepnest and pick up the shard in the room west of the Mantis Village."
+    ],
+    "needs": ["monarch_wings", "mantis_claw"],
+    "other": null,
+    "tip": null,
+    "when": "late",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "masks:Waterways_04b": {
+    "area": "Royal Waterways",
+    "how": "In the north-west Royal Waterways, follow the low passage west under the main path, over the acid, to the shard.",
+    "steps": [
+      "Open the Royal Waterways hatch in the room next to Fountain Square in the City of Tears with a Simple Key.",
+      "Head to the north-west part of the Waterways.",
+      "Below the main path, go west along the passage over the acid, dashing across gaps and wall-jumping where needed.",
+      "Take the shard at the west end."
+    ],
+    "needs": ["mantis_claw", "mothwing_cloak"],
+    "other": "A Simple Key for the Waterways hatch (or enter the Waterways from Kingdom's Edge)",
+    "tip": "With Isma's Tear you can simply swim west through the acid instead.",
+    "when": "mid",
+    "risk": "Falling into the acid costs a mask; go in at full health.",
+    "safe": false,
+    "missable": null
+  },
+  "masks:Mines_32": {
+    "area": "Crystal Peak",
+    "how": "Defeat the Enraged Guardian in the room above the Crystal Guardian's bench, reached with Monarch Wings; the shard is just past its arena.",
+    "steps": [
+      "Beat the Crystal Guardian at the bench in central Crystal Peak.",
+      "Fly up with Monarch Wings into the room directly above.",
+      "Defeat the Enraged Guardian.",
+      "Collect the Mask Shard just west of the arena."
+    ],
+    "needs": ["monarch_wings", "mantis_claw"],
+    "other": "The Crystal Guardian must be beaten first",
+    "tip": null,
+    "when": "late",
+    "risk": "Two waking-world boss fights. Both Guardians fire an aimed laser from the hand and call beams down from the ceiling; keep moving and hit them between beams.",
+    "safe": false,
+    "missable": null
+  },
+  "masks:Hive_04": {
+    "area": "The Hive",
+    "how": "Inside the Hive, lure a Hive Guardian into charging through a cracked wall west of the Hive Knight's area.",
+    "steps": [
+      "Take the Tram to Kingdom's Edge and break the hidden wall east of the station to enter the Hive.",
+      "Head toward the Hive Knight's chamber; the cracked wall is to its west.",
+      "Get a Hive Guardian to chase you and stand so its charge slams into the cracked wall.",
+      "Go through the broken wall and take the shard."
+    ],
+    "needs": ["tram_pass"],
+    "other": null,
+    "tip": null,
+    "when": "mid",
+    "risk": "Hive Soldiers and Hive Guardians hit hard and come in groups; heal up before you start baiting.",
+    "safe": false,
+    "missable": null
+  },
+  "vessels:sly1": {
+    "area": "Dirtmouth",
+    "how": "Buy it from Sly's shop in Dirtmouth for 550 Geo after rescuing him in the Forgotten Crossroads.",
+    "steps": [
+      "Rescue Sly from his hut in the abandoned village in the south-east Forgotten Crossroads.",
+      "Visit his shop in Dirtmouth with 550 Geo.",
+      "Buy the Vessel Fragment."
+    ],
+    "needs": [],
+    "other": "550 Geo",
+    "tip": "His second fragment (900 Geo) appears once you return the Shopkeeper's Key.",
+    "when": "early",
+    "risk": "Gruz Mother sleeps on the direct path to Sly's village. If you wake her, stay mobile, hit her between charges, and clear the Gruzzers that burst out when she dies.",
+    "safe": false,
+    "missable": null
+  },
+  "vessels:sly2": {
+    "area": "Dirtmouth",
+    "how": "After returning the Shopkeeper's Key to Sly, buy his second Vessel Fragment for 900 Geo.",
+    "steps": [
+      "Find the Shopkeeper's Key in Crystal Peak, in the room left of the central bench.",
+      "Give it to Sly in Dirtmouth to unlock his back stock.",
+      "Buy the Vessel Fragment for 900 Geo."
+    ],
+    "needs": ["shopkeepers_key"],
+    "other": "900 Geo",
+    "tip": null,
+    "when": "mid",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "vessels:seer": {
+    "area": "Resting Grounds",
+    "how": "Collect 700 Essence with the Dream Nail and talk to the Seer in the Resting Grounds.",
+    "steps": [
+      "Get the Dream Nail in the Resting Grounds.",
+      "Collect Essence from Whispering Roots and Warrior Dreams.",
+      "Talk to the Seer at the top of the north-east Resting Grounds once you hold 700 Essence."
+    ],
+    "needs": ["dream_nail"],
+    "other": "700 Essence",
+    "tip": "Warrior Dreams give 100 to 250 Essence each and happen in dreams, so losing one does not end a Steel Soul save.",
+    "when": "mid",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "vessels:basin": {
+    "area": "Ancient Basin",
+    "how": "Drop a total of 3000 Geo into the fountain with the Pale King statue in the central Ancient Basin.",
+    "steps": [
+      "Reach the Ancient Basin through the Royal Waterways or by Tram.",
+      "Find the fountain with the Pale King statue in the central part of the Basin.",
+      "Interact with it to drop your Geo in; once 3000 has gone in, the Vessel Fragment appears."
+    ],
+    "needs": ["mantis_claw"],
+    "other": "3000 Geo in total; reaching the Basin needs a Simple Key (Royal Waterways) or the Tram Pass",
+    "tip": "You can pay in parts: the fountain remembers what you gave and never takes more than 3000.",
+    "when": "mid",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "vessels:stagnest": {
+    "area": "Howling Cliffs",
+    "how": "Open every other Stag Station, then ride the Stag to the Stag Nest; the fragment is near its start.",
+    "steps": [
+      "Unlock all ten other Stag Stations, including Queen's Gardens and the Hidden Station in the Palace Grounds.",
+      "Ride the Stag to the Stag Nest, which is now on the list.",
+      "Pick up the Vessel Fragment near the start of the Nest."
+    ],
+    "needs": ["monarch_wings"],
+    "other": "All other Stag Stations opened (tolls add up to 1560 Geo)",
+    "tip": "It can also be reached on foot from the Howling Cliffs by pogoing off a Vengefly.",
+    "when": "late",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "vessels:Fungus1_13": {
+    "area": "Greenpath",
+    "how": "In lower Greenpath, near the sealed gate to the Queen's Gardens, wall-jump up to the fragment.",
+    "steps": [
+      "Head to lower Greenpath, by the locked gate that leads toward the Queen's Gardens.",
+      "Wall-jump up the room to the ledge holding the fragment.",
+      "Pick it up."
+    ],
+    "needs": ["mantis_claw"],
+    "other": null,
+    "tip": null,
+    "when": "mid",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "vessels:Crossroads_37": {
+    "area": "Forgotten Crossroads",
+    "how": "Ride the lift up from the City of Tears to unlock it; the fragment is in the room left of the lift in the Crossroads.",
+    "steps": [
+      "Enter the City of Tears and go to the City Storerooms on its west side.",
+      "Take the lift there up to the Forgotten Crossroads.",
+      "At the top, go left from the lift into the side room and pick up the fragment."
+    ],
+    "needs": ["city_crest", "mantis_claw"],
+    "other": null,
+    "tip": "The lift then works as a shortcut between the Crossroads and the City.",
+    "when": "mid",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "vessels:Ruins2_09": {
+    "area": "City of Tears",
+    "how": "Above King's Station in the east City of Tears, win a locked-in Sentry ambush to reach the fragment.",
+    "steps": [
+      "Travel to King's Station on the east side of the City of Tears.",
+      "Climb up above the station toward the lift.",
+      "Beat the waves of Husk, Heavy, Winged and Lance Sentries that lock you in.",
+      "Take the Vessel Fragment once the arena opens."
+    ],
+    "needs": ["city_crest", "mantis_claw"],
+    "other": null,
+    "tip": null,
+    "when": "mid",
+    "risk": "Locked-in Sentry gauntlet. Heavy and Lance Sentries hit hard; use spells on groups and heal between waves.",
+    "safe": false,
+    "missable": null
+  },
+  "vessels:Deepnest_38": {
+    "area": "Deepnest",
+    "how": "Climb up from the working Tram station in south-east Deepnest to find the fragment in the room above.",
+    "steps": [
+      "Get into Deepnest, for example through the door that opens after beating the Mantis Lords.",
+      "Make your way to the Tram station in the south-east, near the Hot Spring.",
+      "Climb into the room above the station and take the fragment."
+    ],
+    "needs": ["mantis_claw"],
+    "other": null,
+    "tip": null,
+    "when": "mid",
+    "risk": "Deepnest is dark and full of ambushers such as Dirtcarvers and Stalking Devouts; move carefully and keep your health topped up.",
+    "safe": false,
+    "missable": null
+  },
+  "nail:n1": {
+    "area": "City of Tears",
+    "how": "Pay the Nailsmith in the west of the City of Tears 250 Geo to forge the Sharpened Nail.",
+    "steps": [
+      "Open the City of Tears gate from the Fungal Wastes with the City Crest.",
+      "Find the Nailsmith's forge on the west side of the city.",
+      "Pay 250 Geo for the Sharpened Nail."
+    ],
+    "needs": ["city_crest"],
+    "other": "250 Geo",
+    "tip": "Upgrade as early as you can: this one raises nail damage from 5 to 9.",
+    "when": "mid",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "nail:n2": {
+    "area": "City of Tears",
+    "how": "Bring 800 Geo and 1 Pale Ore to the Nailsmith in the City of Tears for the Channelled Nail.",
+    "steps": [
+      "Get your first Pale Ore: the Seer gives one at 300 Essence, and another lies in the Ancient Basin.",
+      "Return to the Nailsmith on the west side of the City of Tears.",
+      "Pay 800 Geo and 1 Pale Ore for the Channelled Nail."
+    ],
+    "needs": ["city_crest"],
+    "other": "800 Geo and 1 Pale Ore; Sharpened Nail first",
+    "tip": "The six Pale Ore: Seer (300 Essence), Ancient Basin, Nosk's lair in Deepnest, Hallownest's Crown, Grubfather (31 Grubs) and the Trial of the Conqueror.",
+    "when": "mid",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "nail:n3": {
+    "area": "City of Tears",
+    "how": "Bring 2000 Geo and 2 Pale Ore to the Nailsmith in the City of Tears for the Coiled Nail.",
+    "steps": [
+      "Collect two more Pale Ore, for example from Nosk's lair in Deepnest and the Ancient Basin or the Seer.",
+      "Visit the Nailsmith with 2000 Geo.",
+      "Hand over the ore and Geo for the Coiled Nail."
+    ],
+    "needs": ["city_crest"],
+    "other": "2000 Geo and 2 Pale Ore; Channelled Nail first",
+    "tip": "The three paid upgrades use all six Pale Ore (1 + 2 + 3), so don't sell or waste any.",
+    "when": "mid",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "nail:n4": {
+    "area": "City of Tears",
+    "how": "Bring 4000 Geo and 3 Pale Ore to the Nailsmith for the Pure Nail, the final upgrade.",
+    "steps": [
+      "Collect the last Pale Ore; Hallownest's Crown, Grubfather (31 Grubs) and the Trial of the Conqueror usually come last.",
+      "Bring 4000 Geo and 3 Pale Ore to the Nailsmith.",
+      "Take the Pure Nail.",
+      "He then asks you to cut him down; either choice is fine for completion."
+    ],
+    "needs": ["city_crest"],
+    "other": "4000 Geo and 3 Pale Ore; Coiled Nail first",
+    "tip": "Sparing him sends him to Sheo's hut in Greenpath (once you know Great Slash); striking him earns Purity. Only one of the two achievements per save.",
+    "when": "late",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "ore:seer": {
+    "area": "Resting Grounds",
+    "how": "Collect 300 Essence with the Dream Nail and talk to the Seer for a Pale Ore.",
+    "steps": [
+      "Get the Dream Nail in the Resting Grounds.",
+      "Collect 300 Essence from Whispering Roots and Warrior Dreams.",
+      "Talk to the Seer at the top of the north-east Resting Grounds."
+    ],
+    "needs": ["dream_nail"],
+    "other": "300 Essence",
+    "tip": "This is usually the first Pale Ore you can get; take it to the Nailsmith.",
+    "when": "mid",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "ore:grubfather": {
+    "area": "Forgotten Crossroads",
+    "how": "Free 31 Grubs and claim Grubfather's reward in the north-west Forgotten Crossroads.",
+    "steps": [
+      "Free Grubs everywhere you explore by breaking their jars.",
+      "Return to Grubfather in Grubhome, in the north-west Crossroads.",
+      "Claim each reward in turn; the Pale Ore comes at 31 Grubs."
+    ],
+    "needs": [],
+    "other": "Rescue 31 Grubs",
+    "tip": "Beating the Collector in the Tower of Love frees 3 Grubs and gives a map showing every other Grub.",
+    "when": "late",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "ore:colosseum": {
+    "area": "Kingdom's Edge",
+    "how": "Win the Trial of the Conqueror at the Colosseum of Fools in Kingdom's Edge; the Pale Ore is the first-clear reward.",
+    "steps": [
+      "Reach the Colosseum of Fools entrance in the north of Kingdom's Edge.",
+      "Pay 100 Geo and win the Trial of the Warrior first.",
+      "Pay 450 Geo to start the Trial of the Conqueror.",
+      "Survive every wave to receive the Pale Ore."
+    ],
+    "needs": ["mantis_claw"],
+    "other": "100 Geo for the Trial of the Warrior (must be won first), then 450 Geo for the Trial of the Conqueror",
+    "tip": "Go in with an upgraded nail, all your masks and a charm set built for survival.",
+    "when": "mid",
+    "risk": "Colosseum trials are real fights in Steel Soul. The Conqueror has waves with no floor where you fight from the walls and cannot heal; keep Soul ready for them and don't attempt it under-equipped.",
+    "safe": false,
+    "missable": null
+  },
+  "ore:Abyss_17": {
+    "area": "Ancient Basin",
+    "how": "In the Ancient Basin, the Pale Ore lies west of the Tram station near the main entrance, guarded by two Lesser Mawleks.",
+    "steps": [
+      "Enter the Ancient Basin from the Royal Waterways or arrive by Tram.",
+      "Go to the Tram station near the main entrance and head west into the tunnel.",
+      "Kill the two Lesser Mawleks and take the ore."
+    ],
+    "needs": ["mantis_claw"],
+    "other": "Reaching the Basin needs a Simple Key (Royal Waterways) or the Tram Pass",
+    "tip": null,
+    "when": "mid",
+    "risk": "Two Lesser Mawleks guard the ore. Stay close so they don't spit acid blobs, dodge their wind-up swipe, and heal once the first is down.",
+    "safe": false,
+    "missable": null
+  },
+  "ore:Mines_34": {
+    "area": "Crystal Peak",
+    "how": "Climb Hallownest's Crown at the top of Crystal Peak; the ore is in the base of the Radiance statue at the summit.",
+    "steps": [
+      "Enter Crystal Peak from the east Forgotten Crossroads.",
+      "Make your way to the top of the Peak, where the climb to Hallownest's Crown starts.",
+      "Use Monarch Wings and wall-jumps to climb the Crown past the Crystal Hunters.",
+      "Take the Pale Ore from the base of the Radiance statue."
+    ],
+    "needs": ["mantis_claw", "monarch_wings"],
+    "other": "Entering Crystal Peak needs the Lumafly Lantern (toll gate) or Desolate Dive (breakable floor)",
+    "tip": "Skilled players can do the climb without wings by pogoing off Crystal Hunters and their shots.",
+    "when": "late",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "ore:Deepnest_32": {
+    "area": "Deepnest",
+    "how": "Defeat Nosk in its lair, reached through breakable walls west of the Deepnest Hot Spring; the ore is inside the lair.",
+    "steps": [
+      "In south-east Deepnest, go to the room just west of the Hot Spring.",
+      "Break the hidden wall to find a Grub, then break the wall behind it.",
+      "Follow the tunnels (Crystal Heart or Monarch Wings needed) into Nosk's lair.",
+      "Defeat Nosk and take the Pale Ore."
+    ],
+    "needs": ["mantis_claw", "crystal_heart"],
+    "other": null,
+    "tip": null,
+    "when": "mid",
+    "risk": "Nosk is a waking-world boss. It charges across the whole arena, leaps around and sprays arcs of infection blobs that linger on the floor; jump its charges and strike after them.",
+    "safe": false,
+    "missable": null
+  },
+  "equipment:dash": {
+    "area": "Greenpath",
+    "how": "Defeat Hornet in her arena in western Greenpath; the Mothwing Cloak lies on a vessel's body in the arena.",
+    "steps": [
+      "Kill the Elder Baldur blocking the way from the Crossroads into Greenpath with Vengeful Spirit.",
+      "Head west through Greenpath; a Moss Knight ambush guards the way to the western half.",
+      "Reach Hornet's arena and defeat her.",
+      "Take the Mothwing Cloak from the vessel's body in the arena."
+    ],
+    "needs": ["vengeful_spirit"],
+    "other": null,
+    "tip": null,
+    "when": "early",
+    "risk": "Hornet is a real boss fight. Watch for her needle throw and lunge, strike in the pause after each attack, and heal when she is far away.",
+    "safe": false,
+    "missable": null
+  },
+  "equipment:walljump": {
+    "area": "Fungal Wastes",
+    "how": "Pick it up in the west part of the Mantis Village, at the south end of the Fungal Wastes.",
+    "steps": [
+      "Enter the Fungal Wastes from Queen's Station or the Crossroads; you need the Mothwing Cloak to get far in.",
+      "Head down to the Mantis Village in the south of the Fungal Wastes.",
+      "Fight your way past the Mantis Warriors and Mantis Youths.",
+      "Take the Mantis Claw in the west part of the village."
+    ],
+    "needs": ["mothwing_cloak"],
+    "other": null,
+    "tip": "Leave the Mantis Lords for later; they are not needed for the claw.",
+    "when": "early",
+    "risk": "Mantis Warriors and Mantis Youths guard the village and hit hard. Take them one at a time and heal before pushing on.",
+    "safe": false,
+    "missable": null
+  },
+  "equipment:superdash": {
+    "area": "Crystal Peak",
+    "how": "At the end of a platforming run in east Crystal Peak, take the Crystal Heart from an old mining golem.",
+    "steps": [
+      "Enter Crystal Peak from the east Forgotten Crossroads.",
+      "Go to the east part of the Peak, where the tunnels are full of old mining golems.",
+      "Clear the platforming section with wall-jumps and dashes.",
+      "Interact with the golem at the end to take the Crystal Heart."
+    ],
+    "needs": ["mantis_claw", "mothwing_cloak"],
+    "other": "Entering Crystal Peak needs the Lumafly Lantern (50 Geo toll gate) or Desolate Dive (breakable floor)",
+    "tip": null,
+    "when": "mid",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "equipment:doublejump": {
+    "area": "Ancient Basin",
+    "how": "Cross into the west Ancient Basin with Crystal Heart, defeat Broken Vessel, and take the Monarch Wings beyond its arena.",
+    "steps": [
+      "Reach the Ancient Basin through the Royal Waterways or by Tram.",
+      "Super Dash across the gap into the infected west part of the Basin.",
+      "Defeat Broken Vessel.",
+      "Continue to the end of the area and take the Monarch Wings."
+    ],
+    "needs": ["crystal_heart", "mantis_claw"],
+    "other": "Reaching the Basin needs a Simple Key (Royal Waterways) or the Tram Pass",
+    "tip": "Taking the wings turns the Forgotten Crossroads into the Infected Crossroads, with tougher enemies.",
+    "when": "mid",
+    "risk": "Broken Vessel is a real boss fight. It dash-slashes, leaps and keeps spawning Infected Balloons that float at you; pop each balloon with one hit and punish its dashes.",
+    "safe": false,
+    "missable": null
+  },
+  "equipment:acid": {
+    "area": "Royal Waterways",
+    "how": "Defeat the Dung Defender, then Super Dash through the spike tunnel at the east end of the Waterways into Isma's Grove.",
+    "steps": [
+      "Open the Royal Waterways hatch next to Fountain Square in the City of Tears with a Simple Key.",
+      "Defeat the Dung Defender in the east part of the Waterways.",
+      "Use Crystal Heart to dash through the spike tunnel at the east end into Isma's Grove.",
+      "Take Isma's Tear in the grove."
+    ],
+    "needs": ["crystal_heart"],
+    "other": "A Simple Key for the Waterways hatch; Dung Defender must be beaten unless you come in through the tunnel from Kingdom's Edge",
+    "tip": null,
+    "when": "mid",
+    "risk": "Dung Defender is a real boss fight. Jump over his rolling attack, watch where the bouncing dung balls land, and move when he burrows under the floor.",
+    "safe": false,
+    "missable": null
+  },
+  "equipment:shadowdash": {
+    "area": "The Abyss",
+    "how": "In the Abyss, light the lighthouse to calm the Void, cross the sea of Void eastwards and stand in the Void fountain.",
+    "steps": [
+      "Open the Abyss door at the bottom of the Ancient Basin with the King's Brand.",
+      "Go to the sea of Void and climb the lighthouse on its shore.",
+      "Turn on the light to calm the Void Tendrils.",
+      "Cross the sea to the far east and stand in the bowl of the Void fountain to gain the Shade Cloak."
+    ],
+    "needs": ["kings_brand"],
+    "other": null,
+    "tip": "A Dream Nail hit kills a Sibling instantly.",
+    "when": "late",
+    "risk": "The Void Tendrils lash out from the sea until the lighthouse is lit, and Siblings swarm you; light the lighthouse before crossing.",
+    "safe": false,
+    "missable": null
+  },
+  "equipment:kingsbrand": {
+    "area": "Kingdom's Edge",
+    "how": "Defeat Hornet near the Cast-Off Shell in far east Kingdom's Edge, then take the King's Brand at the end of the shell.",
+    "steps": [
+      "Reach Kingdom's Edge by swimming through the flooded stagway below King's Station, or by Tram.",
+      "Head to the far east and use Monarch Wings to climb up to the Cast-Off Shell.",
+      "Defeat Hornet.",
+      "Walk to the end of the shell and take the King's Brand; Hornet pulls you out as it collapses."
+    ],
+    "needs": ["monarch_wings", "mantis_claw"],
+    "other": null,
+    "tip": "The King's Brand opens the door to the Abyss at the bottom of the Ancient Basin.",
+    "when": "late",
+    "risk": "Hornet Sentinel is a harder version of the Greenpath fight. She hangs spike traps in the air (break them with the nail or Vengeful Spirit) and counters if you hit her while she guards.",
+    "safe": false,
+    "missable": null
+  },
+  "dream:dreamnail": {
+    "area": "Resting Grounds",
+    "how": "Interact with the Dreamers' shrine statues in the Resting Grounds to enter a dream where the Seer gives you the Dream Nail.",
+    "steps": [
+      "Reach the Resting Grounds: through the Blue Lake above Salubra's hut in the Crossroads, the lift in east City of Tears, or the Tram.",
+      "Go east past Xero's grave to the three Dreamer statues.",
+      "Interact with them to fall into a dream.",
+      "Follow the dream to its end to receive the Dream Nail and wake up."
+    ],
+    "needs": ["mantis_claw"],
+    "other": null,
+    "tip": "Hit the glowing Whispering Roots with the Dream Nail from now on to start collecting Essence.",
+    "when": "mid",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "dream:awoken": {
+    "area": "Resting Grounds",
+    "how": "Bring 1800 Essence to the Seer in the Resting Grounds to awaken the Dream Nail.",
+    "steps": [
+      "Collect Essence from Whispering Roots, Warrior Dreams and dream bosses.",
+      "Climb to the Seer at the top of the north-east Resting Grounds.",
+      "Talk to her with 1800 Essence to awaken the Dream Nail."
+    ],
+    "needs": ["dream_nail"],
+    "other": "1800 Essence",
+    "tip": "The Awoken Dream Nail opens the White Palace through the Kingsmould corpse in the Palace Grounds.",
+    "when": "late",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "dream:ascension": {
+    "area": "Resting Grounds",
+    "how": "Gather 2400 Essence and talk to the Seer; she ascends, ending her rewards.",
+    "steps": [
+      "Dream Nail every Whispering Root and collect its orbs (482 Essence across all roots).",
+      "Beat all seven Warrior Dreams (1100 Essence) and the dream bosses Failed Champion, Soul Tyrant, Lost Kin, White Defender and Grey Prince Zote (1600).",
+      "Dream Nail the Spirits in the Resting Grounds and Spirits' Glade, and wear Dream Wielder so ordinary enemies drop Essence more often.",
+      "Return to the Seer with 2400 Essence and talk to her."
+    ],
+    "needs": ["dream_nail"],
+    "other": "2400 Essence held at once",
+    "tip": "Each Dreamgate warp spends 1 Essence, so save warping for after she ascends. Warrior Dreams and dream bosses are fought in dreams, so losing one does not end a Steel Soul save.",
+    "when": "late",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "spells:vs": {
+    "area": "Forgotten Crossroads",
+    "how": "Visit the Snail Shaman in the Ancestral Mound, west of False Knight's arena, to receive Vengeful Spirit.",
+    "steps": [
+      "Go to False Knight's arena in the middle of the Forgotten Crossroads and head west into the Ancestral Mound.",
+      "Go down through the mound to the Snail Shaman and talk to him.",
+      "When you wake behind a locked gate, kill the Elder Baldur with the new spell to open it."
+    ],
+    "needs": [],
+    "other": null,
+    "tip": "You need this spell to kill the Elder Baldur blocking the way into Greenpath.",
+    "when": "early",
+    "risk": "A small locked arena with an Elder Baldur that spits Baldurs at you. Stay back and hit it with Vengeful Spirit when it opens up.",
+    "safe": false,
+    "missable": null
+  },
+  "spells:ss": {
+    "area": "City of Tears",
+    "how": "Buy the Elegant Key from Sly, open the locked door in the Soul Sanctum's side wing, and beat the Soul Warrior to reach Shade Soul.",
+    "steps": [
+      "Return the Shopkeeper's Key to Sly and buy the Elegant Key for 800 Geo.",
+      "Go to the Soul Sanctum on the west side of the City of Tears and open the locked door in its side wing.",
+      "Defeat the Soul Warrior, which keeps summoning Follies.",
+      "Collect Shade Soul to upgrade Vengeful Spirit."
+    ],
+    "needs": ["elegant_key", "vengeful_spirit", "city_crest", "mantis_claw"],
+    "other": "The Elegant Key costs 800 Geo at Sly's, after the Shopkeeper's Key",
+    "tip": null,
+    "when": "mid",
+    "risk": "The Soul Warrior is a mini-boss that opens with a slash from above, teleports and fires homing soul orbs while Follies keep coming. Kill the Follies fast and hit the Warrior after it lands.",
+    "safe": false,
+    "missable": null
+  },
+  "spells:dive": {
+    "area": "City of Tears",
+    "how": "Defeat Soul Master at the top of the Soul Sanctum in the City of Tears; Desolate Dive is the reward.",
+    "steps": [
+      "Enter the City of Tears and go to the Soul Sanctum on its west side.",
+      "Climb through the Sanctum past Soul Twisters, Mistakes and Follies.",
+      "Defeat Soul Master in his chamber at the top.",
+      "Take Desolate Dive."
+    ],
+    "needs": ["city_crest", "mantis_claw"],
+    "other": null,
+    "tip": "Desolate Dive breaks fragile floors that hide many secrets, including the Crypts under the Resting Grounds.",
+    "when": "mid",
+    "risk": "Soul Master is a real boss fight with two phases. Dodge his homing orbs and dive slams, hit him when he reappears, and don't relax when he seems to be beaten.",
+    "safe": false,
+    "missable": null
+  },
+  "spells:ddark": {
+    "area": "Crystal Peak",
+    "how": "Below the Crystal Heart tunnels in east Crystal Peak, dive into the Crystallised Mound and break the crystal around the snail shaman.",
+    "steps": [
+      "Enter Crystal Peak and go to the east part, below the room with the Crystal Heart golem.",
+      "Cross the chasm with Crystal Heart (or Monarch Wings).",
+      "Desolate Dive through the breakable floor into the Crystallised Mound.",
+      "Break the crystal holding the snail shaman to get Descending Dark."
+    ],
+    "needs": ["desolate_dive", "crystal_heart", "mantis_claw"],
+    "other": null,
+    "tip": "Bring the Lumafly Lantern for the dark room before the mound. Falling into the nearby chasm drops you into the Resting Grounds.",
+    "when": "mid",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "spells:wraiths": {
+    "area": "Fog Canyon",
+    "how": "In the Overgrown Mound in Fog Canyon, next to the Queen's Gardens entrance, survive a Squit ambush and take Howling Wraiths.",
+    "steps": [
+      "Enter the north part of Fog Canyon from Greenpath.",
+      "Find the Overgrown Mound next to the entrance to the Queen's Gardens.",
+      "Climb into the mound and beat the waves of Squits.",
+      "Take Howling Wraiths near the snail shaman's body."
+    ],
+    "needs": ["mantis_claw"],
+    "other": null,
+    "tip": null,
+    "when": "mid",
+    "risk": "A short Squit gauntlet (four waves). Squits dash at you in straight lines; side-step and hit back.",
+    "safe": false,
+    "missable": null
+  },
+  "spells:shriek": {
+    "area": "The Abyss",
+    "how": "In the far west of the Abyss, stand on the pedestal among the screaming faces and cast Howling Wraiths.",
+    "steps": [
+      "Open the Abyss door at the bottom of the Ancient Basin with the King's Brand.",
+      "Head to the far west of the Abyss, to the altar surrounded by screaming faces.",
+      "Stand on the pedestal and cast Howling Wraiths to receive Abyss Shriek."
+    ],
+    "needs": ["kings_brand", "howling_wraiths"],
+    "other": null,
+    "tip": "A Dream Nail hit kills the Siblings that roam the Abyss instantly.",
+    "when": "late",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "arts:cyclone": {
+    "area": "Howling Cliffs",
+    "how": "Nailmaster Mato, in his hut in the north-east Howling Cliffs, teaches Cyclone Slash for free.",
+    "steps": [
+      "In King's Pass, take the secret passage left of the starting point and climb into the Howling Cliffs.",
+      "Find Mato's hut in the north-east of the Cliffs, near the chasm down to King's Pass.",
+      "Talk to Mato and accept his lesson."
+    ],
+    "needs": ["mantis_claw"],
+    "other": null,
+    "tip": "Once you know all three Nail Arts, Sly gives you the Nailmaster's Glory charm.",
+    "when": "mid",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "arts:great": {
+    "area": "Greenpath",
+    "how": "Nailmaster Sheo, at the end of a thorny tunnel in south-west Greenpath, teaches Great Slash for free.",
+    "steps": [
+      "Go to the south-west part of Greenpath.",
+      "Get through the thorn-filled tunnel with its Durandas using Crystal Heart or Monarch Wings.",
+      "Talk to Sheo in his hut and accept the lesson."
+    ],
+    "needs": ["crystal_heart"],
+    "other": null,
+    "tip": "Each thorn hit costs a mask, so heal before the tunnel.",
+    "when": "mid",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "arts:dashslash": {
+    "area": "Kingdom's Edge",
+    "how": "Pay Nailmaster Oro 800 Geo at his hut in south-east Kingdom's Edge to learn Dash Slash.",
+    "steps": [
+      "Reach Kingdom's Edge by swimming through the flooded stagway below King's Station, or by Tram.",
+      "Head south-east, past the corridor with the Great Hoppers, to Oro's hut.",
+      "Pay Oro 800 Geo to learn Dash Slash."
+    ],
+    "needs": ["mantis_claw"],
+    "other": "800 Geo",
+    "tip": "Desolate Dive through the floor by the training dummy right of Oro's hut for the Quick Slash charm and a 420 Geo deposit.",
+    "when": "mid",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  }
+}

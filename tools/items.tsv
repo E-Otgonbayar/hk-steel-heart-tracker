@@ -1,0 +1,181 @@
+key	name	room	save check
+charms:c1	Gathering Swarm		gotCharm_1
+charms:c2	Wayward Compass		gotCharm_2
+charms:c3	Grubsong		gotCharm_3
+charms:c4	Stalwart Shell		gotCharm_4
+charms:c5	Baldur Shell		gotCharm_5
+charms:c6	Fury of the Fallen		gotCharm_6
+charms:c7	Quick Focus		gotCharm_7
+charms:c8	Lifeblood Heart		gotCharm_8
+charms:c9	Lifeblood Core		gotCharm_9
+charms:c10	Defender’s Crest		gotCharm_10
+charms:c11	Flukenest		gotCharm_11
+charms:c12	Thorns of Agony		gotCharm_12
+charms:c13	Mark of Pride		gotCharm_13
+charms:c14	Steady Body		gotCharm_14
+charms:c15	Heavy Blow		gotCharm_15
+charms:c16	Sharp Shadow		gotCharm_16
+charms:c17	Spore Shroom		gotCharm_17
+charms:c18	Longnail		gotCharm_18
+charms:c19	Shaman Stone		gotCharm_19
+charms:c20	Soul Catcher		gotCharm_20
+charms:c21	Soul Eater		gotCharm_21
+charms:c22	Glowing Womb		gotCharm_22
+charms:c23	Fragile Heart		gotCharm_23
+charms:c24	Fragile Greed		gotCharm_24
+charms:c25	Fragile Strength		gotCharm_25
+charms:c26	Nailmaster’s Glory		gotCharm_26
+charms:c27	Joni’s Blessing		gotCharm_27
+charms:c28	Shape of Unn		gotCharm_28
+charms:c29	Hiveblood		gotCharm_29
+charms:c30	Dream Wielder		gotCharm_30
+charms:c31	Dashmaster		gotCharm_31
+charms:c32	Quick Slash		gotCharm_32
+charms:c33	Spell Twister		gotCharm_33
+charms:c34	Deep Focus		gotCharm_34
+charms:c35	Grubberfly’s Elegy		gotCharm_35
+charms:c36	Kingsoul		gotCharm_36
+charms:c37	Sprintmaster		gotCharm_37
+charms:c38	Dreamshield		gotCharm_38
+charms:c39	Weaversong		gotCharm_39
+charms:c40	Grimmchild		gotCharm_40
+masks:sly1	Mask Shard		shop ['flag', 'slyShellFrag1']
+masks:sly2	Mask Shard		shop ['flag', 'slyShellFrag2']
+masks:sly3	Mask Shard		shop ['flag', 'slyShellFrag3']
+masks:sly4	Mask Shard		shop ['flag', 'slyShellFrag4']
+masks:grubfather	Mask Shard		reward ['min', 'grubRewards', 5]
+masks:seer	Mask Shard		reward ['flag', 'dreamReward7']
+masks:mourner	Mask Shard		reward ['flag', 'xunRewardGiven']
+masks:Room_Bretta	Mask Shard	Room_Bretta	world pickup "Heart Piece" in Room_Bretta
+masks:Crossroads_09	Mask Shard	Crossroads_09	world pickup "Heart Piece" in Crossroads_09
+masks:Crossroads_13	Mask Shard	Crossroads_13	world pickup "Heart Piece" in Crossroads_13
+masks:Fungus1_36	Mask Shard	Fungus1_36	world pickup "Heart Piece" in Fungus1_36
+masks:Fungus2_01	Mask Shard	Fungus2_01	world pickup "Heart Piece" in Fungus2_01
+masks:Fungus2_25	Mask Shard	Fungus2_25	world pickup "Heart Piece" in Fungus2_25
+masks:Waterways_04b	Mask Shard	Waterways_04b	world pickup "Heart Piece" in Waterways_04b
+masks:Mines_32	Mask Shard	Mines_32	world pickup "Heart Piece" in Mines_32
+masks:Hive_04	Mask Shard	Hive_04	world pickup "Heart Piece" in Hive_04
+vessels:sly1	Vessel Fragment		shop ['flag', 'slyVesselFrag1']
+vessels:sly2	Vessel Fragment		shop ['flag', 'slyVesselFrag2']
+vessels:seer	Vessel Fragment		reward ['flag', 'dreamReward5']
+vessels:basin	Vessel Fragment		reward ['flag', 'fountainVesselSummoned']
+vessels:stagnest	Vessel Fragment		world ['flag', 'vesselFragStagNest']
+vessels:Fungus1_13	Vessel Fragment	Fungus1_13	world pickup "Vessel Fragment" in Fungus1_13
+vessels:Crossroads_37	Vessel Fragment	Crossroads_37	world pickup "Vessel Fragment" in Crossroads_37
+vessels:Ruins2_09	Vessel Fragment	Ruins2_09	world pickup "Vessel Fragment" in Ruins2_09
+vessels:Deepnest_38	Vessel Fragment	Deepnest_38	world pickup "Vessel Fragment" in Deepnest_38
+nail:n1	Sharpened Nail		
+nail:n2	Channelled Nail		
+nail:n3	Coiled Nail		
+nail:n4	Pure Nail		
+ore:seer	Pale Ore		reward ['flag', 'dreamReward3']
+ore:grubfather	Pale Ore		reward ['min', 'grubRewards', 31]
+ore:colosseum	Pale Ore		reward ['flag', 'colosseumSilverCompleted']
+ore:Abyss_17	Pale Ore	Abyss_17	world ['scenere', 'Abyss_17', '^Shiny Item']
+ore:Mines_34	Pale Ore	Mines_34	world ['scenere', 'Mines_34', '^Shiny Item']
+ore:Deepnest_32	Pale Ore	Deepnest_32	world ['scenere', 'Deepnest_32', '^Shiny Item']
+equipment:dash	Mothwing Cloak		['flag', 'hasDash']
+equipment:walljump	Mantis Claw		['flag', 'hasWalljump']
+equipment:superdash	Crystal Heart		['flag', 'hasSuperDash']
+equipment:doublejump	Monarch Wings		['flag', 'hasDoubleJump']
+equipment:acid	Isma’s Tear		['flag', 'hasAcidArmour']
+equipment:shadowdash	Shade Cloak		['flag', 'hasShadowDash']
+equipment:kingsbrand	King’s Brand		['flag', 'hasKingsBrand']
+dream:dreamnail	Dream Nail		['flag', 'hasDreamNail']
+dream:awoken	Awoken Dream Nail		['flag', 'dreamNailUpgraded']
+dream:ascension	The Seer ascends (2400 Essence)		['flag', 'mothDeparted']
+spells:vs	Vengeful Spirit		['min', 'fireballLevel', 1]
+spells:ss	Shade Soul		['min', 'fireballLevel', 2]
+spells:dive	Desolate Dive		['min', 'quakeLevel', 1]
+spells:ddark	Descending Dark		['min', 'quakeLevel', 2]
+spells:wraiths	Howling Wraiths		['min', 'screamLevel', 1]
+spells:shriek	Abyss Shriek		['min', 'screamLevel', 2]
+arts:cyclone	Cyclone Slash		['flag', 'hasCyclone']
+arts:great	Great Slash		['flag', 'hasDashSlash']
+arts:dashslash	Dash Slash		['flag', 'hasUpwardSlash']
+bosses:gruz	Gruz Mother		['flag', 'killedBigFly']
+bosses:fk	False Knight		['flag', 'killedFalseKnight']
+bosses:mawlek	Brooding Mawlek		['flag', 'killedMawlek']
+bosses:hornet1	Hornet Protector		['flag', 'hornet1Defeated']
+bosses:mantis	Mantis Lords		['flag', 'killedMantisLord']
+bosses:soulmaster	Soul Master		['flag', 'killedMageLord']
+bosses:dung	Dung Defender		['flag', 'killedDungDefender']
+bosses:vessel	Broken Vessel		['flag', 'killedInfectedKnight']
+bosses:watchers	Watcher Knights		['flag', 'killedBlackKnight']
+bosses:nosk	Nosk		['flag', 'killedMimicSpider']
+bosses:uumuu	Uumuu		['flag', 'killedMegaJellyfish']
+bosses:hornet2	Hornet Sentinel		['flag', 'hornetOutskirtsDefeated']
+bosses:traitor	Traitor Lord		['flag', 'killedTraitorLord']
+bosses:collector	The Collector		['flag', 'killedJarCollector']
+bosses:hiveknight	Hive Knight		['flag', 'killedHiveKnight']
+dreamers:monomon	Monomon the Teacher		['flag', 'monomonDefeated']
+dreamers:lurien	Lurien the Watcher		['flag', 'lurienDefeated']
+dreamers:herrah	Herrah the Beast		['flag', 'hegemolDefeated']
+warriors:gorb	Gorb		['flag', 'killedGhostAladar']
+warriors:noeyes	No Eyes		['flag', 'killedGhostNoEyes']
+warriors:marmu	Marmu		['flag', 'killedGhostMarmu']
+warriors:xero	Xero		['flag', 'killedGhostXero']
+warriors:elderhu	Elder Hu		['flag', 'killedGhostHu']
+warriors:galien	Galien		['flag', 'killedGhostGalien']
+warriors:markoth	Markoth		['flag', 'killedGhostMarkoth']
+colosseum:bronze	Trial of the Warrior		['flag', 'colosseumBronzeCompleted']
+colosseum:silver	Trial of the Conqueror		['flag', 'colosseumSilverCompleted']
+colosseum:gold	Trial of the Fool		['flag', 'colosseumGoldCompleted']
+grimm:grimm	Troupe Master Grimm		['flag', 'killedGrimm']
+grimm:nkg	Nightmare King Grimm or Banishment		['any', ['flag', 'killedNightmareGrimm'], ['flag', 'destroyedNightmareLantern']]
+godhome:godtuner	Godtuner		['flag', 'hasGodfinder']
+godhome:p1	Pantheon of the Master		['door', 'bossDoorStateTier1']
+godhome:p2	Pantheon of the Artist		['door', 'bossDoorStateTier2']
+godhome:p3	Pantheon of the Sage		['door', 'bossDoorStateTier3']
+godhome:p4	Pantheon of the Knight		['door', 'bossDoorStateTier4']
+grubs:Crossroads_Acid	Grub	Crossroads_35	scenesGrubRescued has Crossroads_35
+grubs:Crossroads_Center	Grub	Crossroads_05	scenesGrubRescued has Crossroads_05
+grubs:Crossroads_Stag	Grub	Crossroads_03	scenesGrubRescued has Crossroads_03
+grubs:Crossroads_Spike	Grub	Crossroads_31	scenesGrubRescued has Crossroads_31
+grubs:Crossroads_Guarded	Grub	Crossroads_48	scenesGrubRescued has Crossroads_48
+grubs:Greenpath_Cornifer	Grub	Fungus1_06	scenesGrubRescued has Fungus1_06
+grubs:Greenpath_Journal	Grub	Fungus1_07	scenesGrubRescued has Fungus1_07
+grubs:Greenpath_MMC	Grub	Fungus1_13	scenesGrubRescued has Fungus1_13
+grubs:Greenpath_Stag	Grub	Fungus1_21	scenesGrubRescued has Fungus1_21
+grubs:Fog_Canyon	Grub	Fungus3_47	scenesGrubRescued has Fungus3_47
+grubs:Fungal_Bouncy	Grub	Fungus2_18	scenesGrubRescued has Fungus2_18
+grubs:Fungal_Spore_Shroom	Grub	Fungus2_20	scenesGrubRescued has Fungus2_20
+grubs:Deepnest_Mimic	Grub	Deepnest_36	scenesGrubRescued has Deepnest_36
+grubs:Deepnest_Nosk	Grub	Deepnest_31	scenesGrubRescued has Deepnest_31
+grubs:Deepnest_Spike	Grub	Deepnest_03	scenesGrubRescued has Deepnest_03
+grubs:Dark_Deepnest	Grub	Deepnest_39	scenesGrubRescued has Deepnest_39
+grubs:Beasts_Den	Grub	Deepnest_Spider_Town	scenesGrubRescued has Deepnest_Spider_Town
+grubs:Kingdoms_Edge_Oro	Grub	Deepnest_East_14	scenesGrubRescued has Deepnest_East_14
+grubs:Kingdoms_Edge_Camp	Grub	Deepnest_East_11	scenesGrubRescued has Deepnest_East_11
+grubs:Hive_External	Grub	Hive_03	scenesGrubRescued has Hive_03
+grubs:Hive_Internal	Grub	Hive_04	scenesGrubRescued has Hive_04
+grubs:Basin_Requires_Wings	Grub	Abyss_19	scenesGrubRescued has Abyss_19
+grubs:Basin_Requires_Dive	Grub	Abyss_17	scenesGrubRescued has Abyss_17
+grubs:Waterways_Main	Grub	Waterways_04	scenesGrubRescued has Waterways_04
+grubs:Ismas_Grove	Grub	Waterways_13	scenesGrubRescued has Waterways_13
+grubs:Waterways_Requires_Tram	Grub	Waterways_14	scenesGrubRescued has Waterways_14
+grubs:City_of_Tears_Left	Grub	Ruins1_05	scenesGrubRescued has Ruins1_05
+grubs:Soul_Sanctum	Grub	Ruins1_32	scenesGrubRescued has Ruins1_32
+grubs:Watchers_Spire	Grub	Ruins2_03	scenesGrubRescued has Ruins2_03
+grubs:City_of_Tears_Guarded	Grub	Ruins_House_01	scenesGrubRescued has Ruins_House_01
+grubs:Kings_Station	Grub	Ruins2_07	scenesGrubRescued has Ruins2_07
+grubs:Resting_Grounds	Grub	RestingGrounds_10	scenesGrubRescued has RestingGrounds_10
+grubs:Crystal_Peak_Below_Chest	Grub	Mines_04	scenesGrubRescued has Mines_04
+grubs:Crystallized_Mound	Grub	Mines_35	scenesGrubRescued has Mines_35
+grubs:Crystal_Peak_Spike	Grub	Mines_03	scenesGrubRescued has Mines_03
+grubs:Crystal_Peak_Mimic	Grub	Mines_16	scenesGrubRescued has Mines_16
+grubs:Crystal_Peak_Crushers	Grub	Mines_19	scenesGrubRescued has Mines_19
+grubs:Crystal_Heart	Grub	Mines_31	scenesGrubRescued has Mines_31
+grubs:Hallownest_Crown	Grub	Mines_24	scenesGrubRescued has Mines_24
+grubs:Howling_Cliffs	Grub	Fungus1_28	scenesGrubRescued has Fungus1_28
+grubs:Queens_Gardens_Stag	Grub	Fungus3_10	scenesGrubRescued has Fungus3_10
+grubs:Queens_Gardens_Marmu	Grub	Fungus3_48	scenesGrubRescued has Fungus3_48
+grubs:Queens_Gardens_Top	Grub	Fungus3_22	scenesGrubRescued has Fungus3_22
+grubs:Collector_1	Grub	Ruins2_11	scenesGrubRescued has Ruins2_11
+grubs:Collector_2	Grub	Ruins2_11	scenesGrubRescued has Ruins2_11
+grubs:Collector_3	Grub	Ruins2_11	scenesGrubRescued has Ruins2_11
+endings:thk	The Hollow Knight		ending
+endings:siblings	Sealed Siblings		ending
+endings:radiance	Dream No More		ending
+endings:void	Embrace the Void		ending
+endings:flower	Delicate Flower		ending

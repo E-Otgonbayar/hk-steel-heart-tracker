@@ -1,0 +1,830 @@
+{
+  "bosses:gruz": {
+    "area": "Forgotten Crossroads",
+    "how": "Wake Gruz Mother in the church east of the Crossroads Hot Spring and kill her.",
+    "steps": [
+      "Go down the Dirtmouth well and head to the south of the Crossroads. The church is just east of the Hot Spring.",
+      "Hit the sleeping Gruz Mother to start the fight.",
+      "Step aside or jump over her charges and hit her after each slam into the floor or a wall.",
+      "When she dies, a swarm of Gruzzers bursts out. Kill them or keep clear until they scatter."
+    ],
+    "needs": [],
+    "other": null,
+    "tip": "Learn Vengeful Spirit from the Snail Shaman first. A few casts take a big chunk off her health from a safe distance.",
+    "when": "early",
+    "risk": "Real fight: a death here ends a Steel Soul save. Her charges and slams each cost a mask, so heal only when she is far away.",
+    "safe": false,
+    "missable": null
+  },
+  "bosses:fk": {
+    "area": "Forgotten Crossroads",
+    "how": "Beat False Knight in the middle of the Forgotten Crossroads. He drops the City Crest and 200 Geo.",
+    "steps": [
+      "Go down the Dirtmouth well and head to the central hall below the Maggots' storeroom.",
+      "Keep out of reach of his mace and jump over the shockwaves from his slams.",
+      "When he falls over, the maggot pops out of the armour. Hit the head as many times as you can.",
+      "Keep moving during his rage, when debris falls from the ceiling. Repeat until the floor breaks.",
+      "Drop down, finish him off and pick up the City Crest."
+    ],
+    "needs": [],
+    "other": null,
+    "tip": "Save SOUL for Vengeful Spirit and fire it at the exposed head.",
+    "when": "early",
+    "risk": "Real fight: a death here ends a Steel Soul save. The mace slam and falling debris are the threats. Don't attack during his rage; just dodge.",
+    "safe": false,
+    "missable": null
+  },
+  "bosses:mawlek": {
+    "area": "Forgotten Crossroads",
+    "how": "Kill Brooding Mawlek behind a breakable wall in the northwest Crossroads, south of Grubhome. It guards a Mask Shard.",
+    "steps": [
+      "With the Mantis Claw, climb the shaft full of Gruzzers and Tiktiks south of the Grubfather's room.",
+      "Break the wall on the left into the Mawlek's room. It leaps in from the background.",
+      "Hit it a few times, then back off as soon as it raises a claw.",
+      "When it vomits a spray of blobs, move to the far side or stand in a gap. Run under its leaps and hit it as it lands.",
+      "Pick up the Mask Shard after it explodes."
+    ],
+    "needs": ["mantis_claw"],
+    "other": null,
+    "tip": "Mothwing Cloak lets you dash clear of the vomit before it lands. Longnail or Mark of Pride let you hit it from outside its claw range.",
+    "when": "mid",
+    "risk": "Real fight: a death here ends a Steel Soul save. Its spit always arcs to the side you are standing on, so keep moving.",
+    "safe": false,
+    "missable": null
+  },
+  "bosses:hornet1": {
+    "area": "Greenpath",
+    "how": "Beat Hornet in her Greenpath arena. The Mothwing Cloak waits just past it.",
+    "steps": [
+      "Kill the Elder Baldur that blocks the way into Greenpath from the Crossroads and work through the area.",
+      "Rest at a Greenpath bench before you meet her. She attacks when you enter her room.",
+      "Jump over her lunge and stay out of the line of her needle throw, which also hurts on the way back.",
+      "Back away from her Thread Storm, then hit her while she recovers.",
+      "When she yields, follow the path on to the Mothwing Cloak."
+    ],
+    "needs": [],
+    "other": null,
+    "tip": "Vengeful Spirit pushes her back and hits from range. Buy Sly's 150 Geo Mask Shard first for a sixth mask.",
+    "when": "early",
+    "risk": "Real fight: a death here ends a Steel Soul save. Each of her hits costs a mask and she is fast. Heal only when she is stunned or across the room.",
+    "safe": false,
+    "missable": null
+  },
+  "bosses:mantis": {
+    "area": "Fungal Wastes",
+    "how": "Beat the Mantis Lords in the throne room below the Mantis Village for Mark of Pride and the door to Deepnest.",
+    "steps": [
+      "Get the Mantis Claw in the Mantis Village in the west of the Fungal Wastes.",
+      "Go down through the village to the throne room and challenge the lord on the middle throne.",
+      "Phase 1 is one lord: dodge her dash and her drop from the ceiling, then punish.",
+      "Phase 2 is two lords at once. Focus one and keep the other in view.",
+      "When they bow, take Mark of Pride. The village door into Deepnest is now open."
+    ],
+    "needs": ["mantis_claw"],
+    "other": null,
+    "tip": "Get the Sharpened Nail, 6 masks and Quick Focus (Salubra) first. Fragile Strength has no downside in Steel Soul, since it only breaks on a death.",
+    "when": "mid",
+    "risk": "Real fight: a death here ends a Steel Soul save. Phase 2 is the danger. Heal only right after both lords finish an attack.",
+    "safe": false,
+    "missable": null
+  },
+  "bosses:soulmaster": {
+    "area": "City of Tears",
+    "how": "Fight through the Soul Sanctum in the west of the City of Tears and beat Soul Master for Desolate Dive.",
+    "steps": [
+      "Enter the Soul Sanctum on the west side of the City of Tears. It is full of Soul Twisters, and a Soul Warrior mini-boss guards it.",
+      "At the top, Soul Master teleports, fires orbs and slams down. Move away from the slam and dash through gaps between orbs.",
+      "When he seems beaten he crashes through the floor. Follow him down for a faster second phase.",
+      "Finish him to get Desolate Dive."
+    ],
+    "needs": ["city_crest", "mantis_claw"],
+    "other": null,
+    "tip": "Heal when he teleports far away. Save SOUL for Vengeful Spirit in the second phase, when his windows are shorter.",
+    "when": "mid",
+    "risk": "Real fight: a death here ends a Steel Soul save. His slam and homing orbs are the threat, and the Soul Twisters and Soul Warrior on the way are real fights too.",
+    "safe": false,
+    "missable": null
+  },
+  "bosses:dung": {
+    "area": "Royal Waterways",
+    "how": "Beat Dung Defender in the eastern Royal Waterways. He leaves Defender's Crest and opens the way to Isma's Grove.",
+    "steps": [
+      "Open the Waterways hatch next to Fountain Square in the City of Tears with a Simple Key, or come in from Kingdom's Edge with Crystal Heart.",
+      "Head east through the Waterways to his arena.",
+      "Watch the bouncing dung balls. Jump over him when he burrows and hit him when he surfaces or curls up.",
+      "At half health he bursts from the ground over and over for about 12 seconds. Keep moving and use Desolate Dive for its invulnerability.",
+      "Pick up Defender's Crest when he burrows away."
+    ],
+    "needs": [],
+    "other": "A Simple Key for the Waterways hatch, unless you enter from Kingdom's Edge with Crystal Heart.",
+    "tip": "The Channelled Nail and 6 or more masks make this comfortable. Heal when all the balls are on the far side.",
+    "when": "mid",
+    "risk": "Real fight: a death here ends a Steel Soul save. The frenzy at half health is the dangerous part. Stay airborne or dive through it.",
+    "safe": false,
+    "missable": null
+  },
+  "bosses:vessel": {
+    "area": "Ancient Basin",
+    "how": "Kill the Broken Vessel in the far west of the Ancient Basin. The Monarch Wings lie just past its room.",
+    "steps": [
+      "Reach the Ancient Basin from the Royal Waterways or by Tram from Deepnest.",
+      "Use Crystal Heart to cross the gap to the far west of the Basin.",
+      "Jump its dashing slashes and leaps. Kill or avoid the floating balloons it spawns.",
+      "During its Cascade, when blobs rise from the floor, cast Desolate Dive or wait in a gap.",
+      "After it falls, walk on to collect the Monarch Wings."
+    ],
+    "needs": ["crystal_heart"],
+    "other": "Ancient Basin access through the Royal Waterways or by Tram (Tram Pass).",
+    "tip": "Defender's Crest pops the balloons for you. Quick Focus lets you heal between its dashes.",
+    "when": "mid",
+    "risk": "Real fight: a death here ends a Steel Soul save. Its Cascade fills the room with blobs; Desolate Dive's invulnerability gets you through it.",
+    "safe": false,
+    "missable": null
+  },
+  "bosses:watchers": {
+    "area": "City of Tears",
+    "how": "Defeat six Watcher Knights, two at most at once, atop the Watcher's Spire. Drop the chandelier first to make it five.",
+    "steps": [
+      "Climb the Watcher's Spire, the tall tower in the upper City of Tears.",
+      "Before the arena, break the wall into a hidden space and cut the chandelier's support to crush one Watcher Knight.",
+      "Stay above them and hit from the air. They roll along the floor and bounce, and only spells hurt them while rolling.",
+      "A second knight wakes after 20 seconds, or at once if you kill the first quickly. Never let them pin you in a corner.",
+      "Win for 655 Geo, a Hallownest Seal and the way up to Lurien."
+    ],
+    "needs": ["city_crest", "mantis_claw"],
+    "other": null,
+    "tip": "Shaman Stone with Descending Dark: three casts kill one knight, and the dive's invulnerability keeps you safe.",
+    "when": "mid",
+    "risk": "Real fight: a death here ends a Steel Soul save. Two knights at once is the danger. Bring 7 or more masks and the Coiled Nail.",
+    "safe": false,
+    "missable": null
+  },
+  "bosses:nosk": {
+    "area": "Deepnest",
+    "how": "Follow the fake Knight through a hidden tunnel west of the Deepnest Hot Spring and kill Nosk in its lair for a Pale Ore.",
+    "steps": [
+      "In the room just west of the Deepnest Hot Spring, break the wall into a hidden Grub room.",
+      "Break the wall behind the Grub and follow the tunnels. Walls close behind you at the end.",
+      "In the lair, stand against either wall of the middle platform. Nosk's charges pass over you there.",
+      "Keep moving during its ceiling rain. After the fight, take the Pale Ore from the cave further on."
+    ],
+    "needs": ["mantis_claw"],
+    "other": "Monarch Wings or Crystal Heart to reach the hidden room.",
+    "tip": "Shade Cloak lets you dash through every charge. Desolate Dive answers most of its attacks.",
+    "when": "mid",
+    "risk": "Real fight: a death here ends a Steel Soul save. Its charge crosses the whole arena. Hug the middle platform's walls and heal on the left one.",
+    "safe": false,
+    "missable": null
+  },
+  "bosses:uumuu": {
+    "area": "Fog Canyon",
+    "how": "Survive Uumuu in the Teacher's Archives until Quirrel pops its shield, then hit its core. It guards Monomon.",
+    "steps": [
+      "Reach the Archives in central Fog Canyon through the acid passage from the Forgotten Crossroads, or the Shade Gate north of Queen's Station.",
+      "Climb through the Archives to the room before Monomon's chamber. Uumuu rises out of the acid.",
+      "Dodge its lightning bursts (the bottom platforms are always safe) and keep moving while sparks chase you.",
+      "When Quirrel breaks its membrane, hit it hard for about four seconds, then go back to dodging."
+    ],
+    "needs": [],
+    "other": "To reach the Archives: Isma's Tear, Crystal Heart, or Mothwing Cloak with Monarch Wings for the Crossroads passage; or Shade Cloak from Queen's Station.",
+    "tip": "Get Isma's Tear first so the acid under the arena can't hurt you. With Shaman Stone, three Abyss Shrieks kill it in one opening.",
+    "when": "late",
+    "risk": "Real fight: a death here ends a Steel Soul save. The lightning bursts are hard to read and the fight is long. Use the bottom platforms and heal only right after Quirrel's hit.",
+    "safe": false,
+    "missable": null
+  },
+  "bosses:hornet2": {
+    "area": "Kingdom's Edge",
+    "how": "Beat Hornet at the Cast-Off Shell in the far east of Kingdom's Edge to reach the King's Brand.",
+    "steps": [
+      "Reach Kingdom's Edge (through the flooded passage at the bottom of King's Station, or by Tram) and head to its far east.",
+      "Use the Monarch Wings to climb up to the Cast-Off Shell, where Hornet waits.",
+      "Dash over her lunges. Don't hit her while she holds her needle up to parry; she counters.",
+      "Break her spike traps with the Nail or spells before they pile up.",
+      "When she yields, walk into the shell and take the King's Brand."
+    ],
+    "needs": ["monarch_wings"],
+    "other": null,
+    "tip": "Shade Soul with Shaman Stone hits from range and clears traps. Grimmchild targets the traps for you.",
+    "when": "late",
+    "risk": "Real fight: a death here ends a Steel Soul save. She is fast and her traps stay out. Heal only while she is staggered or far away.",
+    "safe": false,
+    "missable": null
+  },
+  "bosses:traitor": {
+    "area": "Queen's Gardens",
+    "how": "Kill the Traitor Lord past a Shade Gate in the upper Queen's Gardens. This opens the path to the White Lady.",
+    "steps": [
+      "Get the Shade Cloak, then pass the Shade Gate to the building on the upper edge of the Gardens.",
+      "Kill the Mantis Traitors that ambush you. The Traitor Lord drops from the ceiling, so don't stand under him.",
+      "Stay close so he only dashes and dives. Shadow dash through those attacks.",
+      "If you stray far he throws scythes or slams out a floor-to-ceiling shockwave. Get through the shockwave with Shade Cloak or Desolate Dive."
+    ],
+    "needs": ["shade_cloak", "mantis_claw"],
+    "other": null,
+    "tip": "Rescue Cloth in the Ancient Basin beforehand and she joins this fight. Sharp Shadow turns your dodges into damage.",
+    "when": "late",
+    "risk": "Real fight: a death here ends a Steel Soul save. Most of his attacks take two masks. Bring 8 or more masks; Fragile Heart has no downside in Steel Soul.",
+    "safe": false,
+    "missable": null
+  },
+  "bosses:collector": {
+    "area": "City of Tears",
+    "how": "Unlock the Tower of Love with the Love Key and beat The Collector for the Collector's Map and three Grubs.",
+    "steps": [
+      "Get the Love Key from the Queen's Gardens (it needs Isma's Tear).",
+      "Go to the deep lift shaft between the City of Tears and Kingdom's Edge and open the Tower of Love's door.",
+      "Climb to the top. The Collector drops from the ceiling and throws jars that release Vengeflies, Baldurs and Aspid Hunters.",
+      "Kill the summons quickly, stay on the ground and walk under its hops.",
+      "At zero health it keeps laughing. Hit it 15 more times to finish it, then free the Grubs."
+    ],
+    "needs": ["love_key"],
+    "other": null,
+    "tip": "With the Coiled Nail its summons die in one hit. Cyclone Slash clears groups.",
+    "when": "late",
+    "risk": "Real fight: a death here ends a Steel Soul save. The summons pile up fast and the Collector gives no SOUL when hit. Clear adds first, then heal.",
+    "safe": false,
+    "missable": null
+  },
+  "bosses:hiveknight": {
+    "area": "The Hive",
+    "how": "Reach Hive Knight in the deepest chamber of the Hive, beside the dead Queen, and beat him for Hiveblood.",
+    "steps": [
+      "Take the Tram to Kingdom's Edge, head east and break the hidden wall where Hivelings patrol (Vengeful Spirit works).",
+      "Work through the Hive to its far eastern chamber. Hive Guardians smash the cracked floors for you.",
+      "Dash through his lunge and teleport slash. Leave the honey spike orbs before they burst.",
+      "When he spits out Hivelings, kill or dodge them as they dive in arcs.",
+      "Take Hiveblood after the fight."
+    ],
+    "needs": ["tram_pass"],
+    "other": null,
+    "tip": "Get the Shade Cloak first. Steady Body and Sharp Shadow are strong here.",
+    "when": "mid",
+    "risk": "Real fight: a death here ends a Steel Soul save. The Hiveling swarm with his other attacks is the danger. Heal during his stagger or at the start of a swarm.",
+    "safe": false,
+    "missable": null
+  },
+  "dreamers:monomon": {
+    "area": "Fog Canyon",
+    "how": "Beat Uumuu in the Teacher's Archives, then Dream Nail Monomon in her chamber and finish her in the dream.",
+    "steps": [
+      "Reach the Teacher's Archives in central Fog Canyon and beat Uumuu.",
+      "Go into the inner chamber with Quirrel and strike Monomon's body with the Dream Nail.",
+      "In the dream, hit Monomon until she falls, then Focus to absorb her and break her seal."
+    ],
+    "needs": ["dream_nail"],
+    "other": "Uumuu must be beaten first (a real fight). See Uumuu for how to reach the Archives.",
+    "tip": "The dream itself has no fight. Rest before Uumuu, not after.",
+    "when": "late",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "dreamers:lurien": {
+    "area": "City of Tears",
+    "how": "Beat the Watcher Knights, climb to the top of the Watcher's Spire and Dream Nail Lurien.",
+    "steps": [
+      "Climb the Watcher's Spire and beat the Watcher Knights.",
+      "Carry on up to Lurien's chamber at the top of the spire.",
+      "Dream Nail his body, hit him in the dream until he falls, then Focus to absorb him."
+    ],
+    "needs": ["dream_nail", "mantis_claw"],
+    "other": "The Watcher Knights must be beaten first (a real fight).",
+    "tip": "The dream itself has no fight.",
+    "when": "late",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "dreamers:herrah": {
+    "area": "Deepnest",
+    "how": "Enter the Beast's Den in the Distant Village, survive its spider maze and Dream Nail Herrah.",
+    "steps": [
+      "Go to the Distant Village in western Deepnest. Its hidden Stag Station is in the northeast.",
+      "Enter the largest building and sit on the bench the villagers offer. You get wrapped up and dropped into the Beast's Den.",
+      "Fight through the Stalking Devouts, Deephunters and Deeplings to Herrah's bed.",
+      "Dream Nail her, hit her in the dream until she falls, then Focus to absorb her."
+    ],
+    "needs": ["dream_nail", "mantis_claw"],
+    "other": null,
+    "tip": "Beat Hornet Sentinel first if you want to see Hornet at her mother's bedside afterwards. It doesn't affect completion.",
+    "when": "late",
+    "risk": "The Beast's Den is a real enemy gauntlet: a death ends a Steel Soul save. Take the Stalking Devouts one at a time and heal between rooms.",
+    "safe": false,
+    "missable": null
+  },
+  "warriors:gorb": {
+    "area": "Howling Cliffs",
+    "how": "Dream Nail Gorb's grave on the northeast hilltop of the Howling Cliffs and beat the spirit for 100 Essence.",
+    "steps": [
+      "Climb to Gorb's grave in the northeast of the Howling Cliffs.",
+      "Strike the spirit with the Dream Nail to start the fight.",
+      "Dodge the rings of eight spears (two rings below 70% health, three below 40%) and the single aimed spear.",
+      "Hit Gorb between rings or use spells from range. He teleports after being hit.",
+      "This is a dream: a death only wakes you at the grave and does not end a Steel Soul save."
+    ],
+    "needs": ["dream_nail", "mantis_claw"],
+    "other": null,
+    "tip": "Vengeful Spirit is the easy way to hit him. Shade Cloak lets you dash through the spear rings.",
+    "when": "mid",
+    "risk": null,
+    "safe": true,
+    "missable": null
+  },
+  "warriors:noeyes": {
+    "area": "Greenpath",
+    "how": "Find No Eyes in the dark Stone Sanctuary in southeast Greenpath and Dream Nail her. A safe dream fight.",
+    "steps": [
+      "Light your way with the Lumafly Lantern through the Stone Sanctuary in southeast Greenpath.",
+      "Mind the spike pits on the way: each hit costs a mask.",
+      "Dream Nail No Eyes at the end of the sanctuary.",
+      "Dodge the ghostly heads she sends drifting at you and chase her down to hit her.",
+      "This is a dream: a death only wakes you and does not end a Steel Soul save."
+    ],
+    "needs": ["dream_nail", "lumafly_lantern"],
+    "other": null,
+    "tip": "Keep moving so the heads can't box you in. Spells hit her while you stay out of the swarm.",
+    "when": "mid",
+    "risk": null,
+    "safe": true,
+    "missable": null
+  },
+  "warriors:marmu": {
+    "area": "Queen's Gardens",
+    "how": "Dream Nail Marmu's grave in the Queen's Gardens and knock her back each time she rolls at you.",
+    "steps": [
+      "Find Marmu's grave in the Queen's Gardens.",
+      "Strike the spirit with the Dream Nail to start.",
+      "She curls into a ball and rolls or flies at you. Hit her to bounce her away, or pogo on her from above.",
+      "This is a dream: a death only wakes you and does not end a Steel Soul save."
+    ],
+    "needs": ["dream_nail"],
+    "other": null,
+    "tip": "Downward strikes keep you above her. Longnail or Mark of Pride make the timing easier.",
+    "when": "mid",
+    "risk": null,
+    "safe": true,
+    "missable": null
+  },
+  "warriors:xero": {
+    "area": "Resting Grounds",
+    "how": "Dream Nail Xero's grave in the west of the Resting Grounds and beat him for 100 Essence.",
+    "steps": [
+      "Go to Xero's grave in the west part of the Resting Grounds.",
+      "Strike the spirit with the Dream Nail to start.",
+      "Dodge his flying nails, which also hurt on the way back. At half health he uses four nails and throws faster.",
+      "Hit him with Nail Arts or Vengeful Spirit when he comes close.",
+      "This is a dream: a death only wakes you and does not end a Steel Soul save."
+    ],
+    "needs": ["dream_nail"],
+    "other": null,
+    "tip": "Run off the platform to the far left of the area to heal where his nails don't reach.",
+    "when": "mid",
+    "risk": null,
+    "safe": true,
+    "missable": null
+  },
+  "warriors:elderhu": {
+    "area": "Fungal Wastes",
+    "how": "Dream Nail Elder Hu's spirit in the Fungal Wastes, near the Mantis Village, and beat him in the dream.",
+    "steps": [
+      "Find Elder Hu's resting place in the western Fungal Wastes, on the way toward the Mantis Village.",
+      "Strike the spirit with the Dream Nail to start.",
+      "Watch where his rings fall and move out from under them. Hit him between volleys.",
+      "This is a dream: a death only wakes you and does not end a Steel Soul save."
+    ],
+    "needs": ["dream_nail"],
+    "other": null,
+    "tip": "Stay mobile and strike him when he drifts low. Vengeful Spirit hits him from a safe distance.",
+    "when": "mid",
+    "risk": null,
+    "safe": true,
+    "missable": null
+  },
+  "warriors:galien": {
+    "area": "Deepnest",
+    "how": "Dream Nail Galien's corpse in western Deepnest and beat the spirit and his spinning scythe.",
+    "steps": [
+      "Reach Galien's corpse in the west part of Deepnest. The way there passes real Deepnest enemies, so arrive healthy.",
+      "Strike the spirit with the Dream Nail to start.",
+      "Dodge his big spinning scythe as it bounces around. Smaller scythes join as his health drops.",
+      "Hit Galien whenever the big scythe is far from you.",
+      "This is a dream: a death only wakes you and does not end a Steel Soul save."
+    ],
+    "needs": ["dream_nail", "mantis_claw"],
+    "other": null,
+    "tip": "Shade Cloak lets you dash through a scythe if you get boxed in.",
+    "when": "mid",
+    "risk": null,
+    "safe": true,
+    "missable": null
+  },
+  "warriors:markoth": {
+    "area": "Kingdom's Edge",
+    "how": "Pass the Shade Gate in eastern Kingdom's Edge and Dream Nail Markoth, the hardest Warrior Dream.",
+    "steps": [
+      "Get the Shade Cloak and go through the Shade Gate east of Kingdom's Edge's central cliff.",
+      "Strike Markoth's spirit with the Dream Nail to start.",
+      "He fires flying nails and spins a large shield around himself, adding a second shield later.",
+      "Shadow dash through the nails and slip past the shield to hit him.",
+      "This is a dream: a death only wakes you and does not end a Steel Soul save."
+    ],
+    "needs": ["dream_nail", "shade_cloak"],
+    "other": null,
+    "tip": "Spells reach past the shield. Practice is free here, so retry until it clicks.",
+    "when": "late",
+    "risk": null,
+    "safe": true,
+    "missable": null
+  },
+  "colosseum:bronze": {
+    "area": "Colosseum of Fools",
+    "how": "Pay Little Fool 100 Geo and survive the Trial of the Warrior for a Charm Notch and about 1000 Geo.",
+    "steps": [
+      "Climb the western chasm of Kingdom's Edge. A cavern in its northwest leads to the Colosseum; rest at the bench in the warriors' pit.",
+      "Pay Little Fool 100 Geo to unlock the trial (you pay only once).",
+      "Survive 11 waves: Shielded and Sturdy Fools, Sharp Baldurs, Primal Aspids, a Vengefly King and finally two Gruz Mothers.",
+      "Zote adds a harmless last wave if you saved him in Greenpath and Deepnest.",
+      "Win for the Charm Notch and the Geo."
+    ],
+    "needs": ["mantis_claw"],
+    "other": "100 Geo fee.",
+    "tip": "Bring the Channelled or Coiled Nail and 7 masks. On the spike-floor waves, use the highest platform to kill the Primal Aspids.",
+    "when": "mid",
+    "risk": "Real fight: the Colosseum is not a dream, so a death ends a Steel Soul save. Spike floors and Primal Aspids are the main threats. Heal between waves.",
+    "safe": false,
+    "missable": null
+  },
+  "colosseum:silver": {
+    "area": "Colosseum of Fools",
+    "how": "After the Warrior trial, pay 450 Geo and clear the Trial of the Conqueror's 17 waves for a Pale Ore.",
+    "steps": [
+      "Pay Little Fool 450 Geo once the Trial of the Warrior is done.",
+      "Expect spike floors and floorless rounds. Cling to walls with the Mantis Claw and use Nail Arts in the air.",
+      "On waves 6 and 7, hang on the upper side walls to avoid the Belflies; let them and the spikes kill the Heavy Fool.",
+      "The last wave is two Oblobbles. Beating them also counts toward unlocking the Pantheon of the Artist.",
+      "Collect the Pale Ore and about 2000 Geo."
+    ],
+    "needs": ["mantis_claw"],
+    "other": "450 Geo fee; Trial of the Warrior completed.",
+    "tip": "Dream Nail the Battle Obbles in wave 16 to fill your SOUL before the Oblobbles.",
+    "when": "late",
+    "risk": "Real fight: a death here ends a Steel Soul save. The spikes and floorless waves are the danger. Heal at least once between waves.",
+    "safe": false,
+    "missable": null
+  },
+  "colosseum:gold": {
+    "area": "Colosseum of Fools",
+    "how": "After the Conqueror trial, pay 800 Geo and survive the Trial of the Fool, which ends with God Tamer.",
+    "steps": [
+      "Pay Little Fool 800 Geo after finishing the Trial of the Conqueror.",
+      "Bring the Pure Nail, all Nail Arts, upgraded spells, 8 or more masks and at least 2 Soul Vessels.",
+      "Waves include Mantis Traitors, Volt Twisters, a Brooding Mawlek, Garpedes and a floorless spike section.",
+      "The final wave is God Tamer and her beast. With Weaversong, cling to a wall charging Crystal Heart and let the Weaverlings win.",
+      "Win for about 3000 Geo."
+    ],
+    "needs": ["mantis_claw"],
+    "other": "800 Geo fee; Trial of the Conqueror completed. Optional: it is only 1%, and Steel Heart lets you skip up to 12%.",
+    "tip": "Nailmaster's Glory with Cyclone Slash, Shaman Stone with Shade Soul, and Dream Wielder for SOUL are a strong set.",
+    "when": "late",
+    "risk": "Real fight and the riskiest content in a Steel Soul run: a death ends the save. If you are not confident, skip it; you can reach 100% without it.",
+    "safe": false,
+    "missable": null
+  },
+  "grimm:grimm": {
+    "area": "Dirtmouth",
+    "how": "Light the Nightmare Lantern, bring Grimm six Grimmkin flames, then beat Troupe Master Grimm in his Dirtmouth tent.",
+    "steps": [
+      "In the Howling Cliffs, break two walls to reach a large bug corpse. Dream Nail it, go back and hit the brazier under the lit torch.",
+      "Talk to Grimm in the big tent in Dirtmouth to get the Grimmchild, and equip it.",
+      "Kill the three Grimmkin Novices (their flames show on your map) and return to Grimm. Then do the same with three Grimmkin Masters.",
+      "Grimm now challenges you. Don't hit him while he bows; dodge his bats, dive-dash and uppercut fireballs.",
+      "At 75%, 50% and 25% health he puffs up and sprays fireballs. Stay near a wall and make small hops between pairs."
+    ],
+    "needs": ["dream_nail"],
+    "other": null,
+    "tip": "Shade Cloak lets you dash through most of his attacks. Each of his hits costs only one mask.",
+    "when": "late",
+    "risk": "Real fight: Grimm's tent is in the waking world, so a death ends a Steel Soul save. The Grimmkin you hunt for flames are real fights too.",
+    "safe": false,
+    "missable": null
+  },
+  "grimm:nkg": {
+    "area": "Dirtmouth",
+    "how": "Either beat Nightmare King Grimm in his dream or banish the Troupe with Brumm. Either one counts.",
+    "steps": [
+      "After Troupe Master Grimm, choose: collect three Nightmare flames from Grimmkin Nightmares (real fights), or talk to Brumm in the Distant Village.",
+      "Nightmare King: with Grimmchild equipped, Dream Nail the sleeping Grimm in his tent. A death in this dream only wakes you.",
+      "Banishment: meet Brumm at the Nightmare Lantern in the Howling Cliffs and smash the brazier with him. Don't leave the room between talking to him and breaking it.",
+      "Banishment takes away the Grimmchild. Talk to Nymm in Dirtmouth for Carefree Melody, which counts as the same charm."
+    ],
+    "needs": ["dream_nail"],
+    "other": "Troupe Master Grimm must be beaten first.",
+    "tip": "Banishment skips the three Grimmkin Nightmare fights, which are real deaths. The Nightmare King himself is a safe dream fight with 1500 health and two-mask hits.",
+    "when": "late",
+    "risk": "The Grimmkin Nightmares needed for the Nightmare King route are real fights. The Nightmare King fight is a dream.",
+    "safe": true,
+    "missable": null
+  },
+  "godhome:godtuner": {
+    "area": "Royal Waterways",
+    "how": "Open the Godseeker's golden coffin in the Junk Pit with a Simple Key. She drops the Godtuner.",
+    "steps": [
+      "Get a Simple Key (Sly sells one; others are in the Ancient Basin, the City of Tears and with the Pale Lurker).",
+      "In the Royal Waterways, cast Desolate Dive on the ground below the bench.",
+      "Go to the square area next to Flukemarm's room and break the roof in its northwest corner to enter the Junk Pit.",
+      "Use the Simple Key on the golden coffin. The Godseeker wakes and drops the Godtuner.",
+      "Dream Nail the Godseeker to enter Godhome."
+    ],
+    "needs": ["desolate_dive"],
+    "other": "A Simple Key for the coffin, plus a way into the Waterways (another Simple Key for the hatch, or the Kingdom's Edge route with Crystal Heart).",
+    "tip": "Flukemarm nearby is optional, but it is needed later to unlock the Pantheon of the Artist.",
+    "when": "mid",
+    "risk": null,
+    "safe": false,
+    "missable": null
+  },
+  "godhome:p1": {
+    "area": "Godhome",
+    "how": "Clear the Pantheon of the Master: ten boss fights in a row, ending with Brothers Oro & Mato.",
+    "steps": [
+      "Unlock it by beating, in the main game: Gruz Mother, False Knight, Massive Moss Charger, Hornet Protector, Gorb, Dung Defender, Soul Warrior and Brooding Mawlek.",
+      "Enter the first door: Vengefly King, Gruz Mother, False Knight, Massive Moss Charger, Hornet, then a hot spring and bench.",
+      "Then Gorb, Dung Defender, Soul Warrior, Brooding Mawlek and finally Oro & Mato.",
+      "Godhome is a dream: a death sends you back to Godhome and does not end a Steel Soul save."
+    ],
+    "needs": ["godtuner", "dream_nail"],
+    "other": "Massive Moss Charger (Greenpath) and Soul Warrior (Soul Sanctum) are real fights you must win first.",
+    "tip": "Masks refill when you enter or leave a pantheon. Use the Hall of Gods to practise single bosses.",
+    "when": "late",
+    "risk": null,
+    "safe": true,
+    "missable": null
+  },
+  "godhome:p2": {
+    "area": "Godhome",
+    "how": "Clear the Pantheon of the Artist: ten boss fights in a row, ending with Paintmaster Sheo.",
+    "steps": [
+      "Unlock it by beating: Xero, Crystal Guardian, Soul Master, the Oblobbles, Mantis Lords, Marmu, Nosk, Flukemarm and Broken Vessel.",
+      "Fights: Xero, Crystal Guardian, Soul Master, two Oblobbles, Mantis Lords, then a hot spring and bench.",
+      "Then Marmu, Nosk, Flukemarm, Broken Vessel and finally Paintmaster Sheo.",
+      "Godhome is a dream: a death does not end a Steel Soul save."
+    ],
+    "needs": ["godtuner", "dream_nail"],
+    "other": "The Oblobbles are the last wave of the Trial of the Conqueror, so that real trial must be won first. Crystal Guardian and Flukemarm are real fights too.",
+    "tip": "Paintmaster Sheo is the final fight. Learn his wind-ups in the Hall of Gods first; practice there is safe too.",
+    "when": "late",
+    "risk": null,
+    "safe": true,
+    "missable": null
+  },
+  "godhome:p3": {
+    "area": "Godhome",
+    "how": "Clear the Pantheon of the Sage: up to ten boss fights in a row, ending with Great Nailsage Sly.",
+    "steps": [
+      "Unlock it by beating: Hive Knight, Elder Hu, The Collector, Troupe Master Grimm, Galien, Uumuu and Hornet Sentinel.",
+      "Fights: Hive Knight, Elder Hu, The Collector, God Tamer, Troupe Master Grimm, then a hot spring and bench.",
+      "Then Galien, Grey Prince Zote (only if you beat him in Dirtmouth), Uumuu, Hornet Sentinel and finally Great Nailsage Sly.",
+      "Godhome is a dream: a death does not end a Steel Soul save."
+    ],
+    "needs": ["godtuner", "dream_nail"],
+    "other": "God Tamer needs no unlock. Here Uumuu has no Quirrel: hit the Oomas it summons into it to break its shield.",
+    "tip": "Great Nailsage Sly uses all three Nail Arts. Watch each wind-up and punish the recovery.",
+    "when": "late",
+    "risk": null,
+    "safe": true,
+    "missable": null
+  },
+  "godhome:p4": {
+    "area": "Godhome",
+    "how": "After Pantheons 1-3, clear the Pantheon of the Knight: ten boss fights ending with Pure Vessel.",
+    "steps": [
+      "Finish Pantheons 1 to 3, and beat Enraged Guardian, No Eyes, Traitor Lord, Markoth and the Watcher Knights in the main game.",
+      "Fights: Enraged Guardian, Lost Kin, No Eyes, Traitor Lord, White Defender, then a hot spring and bench.",
+      "Then Failed Champion, Markoth, six Watcher Knights, Soul Tyrant and finally Pure Vessel.",
+      "Godhome is a dream: a death does not end a Steel Soul save."
+    ],
+    "needs": ["godtuner", "dream_nail"],
+    "other": "Enraged Guardian (Crystal Peak, after the Crystal Guardian) is a real fight you must win first.",
+    "tip": "Shade Cloak and Quick Focus are close to essential for Pure Vessel. Several bosses here deal two masks per hit.",
+    "when": "late",
+    "risk": null,
+    "safe": true,
+    "missable": null
+  },
+  "endings:thk": {
+    "area": "Forgotten Crossroads",
+    "how": "With all three Dreamers gone, enter the Temple of the Black Egg and defeat the Hollow Knight while you do not have Void Heart.",
+    "steps": [
+      "Destroy Monomon, Lurien and Herrah. The temple near the Dirtmouth well, in the northeast Crossroads, opens.",
+      "Check the tracker shows 100% or more: Steel Heart is awarded on this first Steel Soul finish.",
+      "Rest at the bench inside the temple, then approach the Hollow Knight to start the fight.",
+      "Through three phases it adds lunges, counters and infection blasts. In the last phase it stabs itself, which gives you openings.",
+      "Beat it to see The Hollow Knight ending. Loading the save afterwards puts you back at the temple bench."
+    ],
+    "needs": ["dreamers"],
+    "other": "Only while you do not own Void Heart; with Void Heart this fight leads to Sealed Siblings instead.",
+    "tip": "Pure Nail, 9 masks, Quick Focus and Fragile Strength. Shade Cloak lets you dash through its lunges.",
+    "when": "late",
+    "risk": "Real fight: a death here ends a Steel Soul save. Its counters and dashing slashes are the threat. Heal after it finishes a long attack, never right next to it.",
+    "safe": false,
+    "missable": "Getting the Void Heart removes this ending from the save for good (only the achievement is lost)."
+  },
+  "endings:siblings": {
+    "area": "Forgotten Crossroads",
+    "how": "Defeat the Hollow Knight while you own Void Heart. When Hornet pins it, keep fighting instead of using the Dream Nail.",
+    "steps": [
+      "Join both White Fragments into Kingsoul: the White Lady past the Traitor Lord, and the Pale King in the White Palace.",
+      "Take Kingsoul to the Birthplace in the Abyss (King's Brand and Shade Cloak needed) to get Void Heart.",
+      "Fight the Hollow Knight in the Temple of the Black Egg. Near the end Hornet swoops in and pins it.",
+      "Don't Dream Nail it. Keep hitting or wait; it throws Hornet off and you finish it for Sealed Siblings."
+    ],
+    "needs": ["dreamers", "kings_brand", "shade_cloak"],
+    "other": "Void Heart. The White Palace (for the Pale King's fragment) needs the Awoken Dream Nail.",
+    "tip": "Get Steel Heart on a safer finish first. Each ending reloads to before the final fight, so you can come back for this one.",
+    "when": "late",
+    "risk": "Real fight: the Hollow Knight is fought awake, so a death ends the save. The White Palace, needed for Kingsoul, is also a real-death zone in Steel Soul.",
+    "safe": false,
+    "missable": null
+  },
+  "endings:radiance": {
+    "area": "Forgotten Crossroads",
+    "how": "Own Void Heart and the Awoken Dream Nail, Dream Nail the Hollow Knight while Hornet pins it, then defeat the Radiance.",
+    "steps": [
+      "Get the Awoken Dream Nail (1800 Essence at the Seer) and the Void Heart.",
+      "Fight the Hollow Knight. Near the end Hornet restrains it; Dream Nail it quickly to enter its dream.",
+      "Defeat the Radiance: dodge her beams, sword walls and orbs, then climb the platforms in her last phase.",
+      "Keep hitting her at the top of the climb until the Dream No More ending starts."
+    ],
+    "needs": ["dreamers", "kings_brand", "shade_cloak"],
+    "other": "Void Heart and the Awoken Dream Nail (1800 Essence).",
+    "tip": "Take Steel Heart with a safer ending first (The Hollow Knight or Sealed Siblings at 100%+), then come back. The save reloads to before the final fight.",
+    "when": "late",
+    "risk": "Real death: the Radiance is fought in a dream, but losing to her still ends a Steel Soul save. The Hollow Knight fight before her is real too.",
+    "safe": false,
+    "missable": null
+  },
+  "endings:void": {
+    "area": "Godhome",
+    "how": "Clear Pantheons 1-4, own Void Heart, then conquer the Pantheon of Hallownest and defeat Absolute Radiance.",
+    "steps": [
+      "Complete Pantheons 1 to 4 in Godhome.",
+      "Strike the structure above the Pantheon of the Knight to open the upper atrium.",
+      "With Void Heart, enter the Pantheon of Hallownest: nearly every Godhome boss in one run, with hot springs between sets.",
+      "Beat Absolute Radiance at the top for Embrace the Void.",
+      "Godhome is a dream: a death does not end a Steel Soul save."
+    ],
+    "needs": ["godtuner", "dream_nail"],
+    "other": "Void Heart; Pantheons 1-4 completed.",
+    "tip": "Don't give the Delicate Flower to the Godseeker if you want this version. Both versions give the same achievement.",
+    "when": "late",
+    "risk": null,
+    "safe": true,
+    "missable": "Giving the Delicate Flower to the Godseeker replaces this ending with Delicate Flower for good (same achievement)."
+  },
+  "endings:flower": {
+    "area": "Godhome",
+    "how": "Give a Delicate Flower to the Godseeker in the Junk Pit, then clear the Pantheon of Hallownest.",
+    "steps": [
+      "Take a Delicate Flower from the Grey Mourner in the Resting Grounds, or pick one at the Traitors' Child's grave once her quest is done.",
+      "Carry it to the Godseeker in the Junk Pit without taking damage. Stag rides and Dreamgate warps destroy it; Trams are safe.",
+      "Give her the flower, then clear Pantheons 1 to 4 and the Pantheon of Hallownest (Void Heart needed).",
+      "Beat Absolute Radiance for the Delicate Flower ending.",
+      "Godhome is a dream: a death does not end a Steel Soul save."
+    ],
+    "needs": ["godtuner", "dream_nail"],
+    "other": "Void Heart; Pantheons 1-4 completed; an unbroken Delicate Flower.",
+    "tip": "Do the Grey Mourner's grave delivery first for its Mask Shard. After that, new flowers grow at the grave once you rest at a bench.",
+    "when": "late",
+    "risk": null,
+    "safe": true,
+    "missable": null
+  },
+  "_route": [
+    {
+      "title": "Vengeful Spirit and False Knight",
+      "what": "Learn Vengeful Spirit from the Snail Shaman, then beat False Knight in the central Crossroads for the City Crest. Buy Sly's first Mask Shard when you can.",
+      "done": ["flag", "killedFalseKnight"]
+    },
+    {
+      "title": "Mothwing Cloak",
+      "what": "Beat Hornet in Greenpath and take the Mothwing Cloak just past her arena.",
+      "done": ["flag", "hasDash"]
+    },
+    {
+      "title": "Mantis Claw",
+      "what": "Cross the Fungal Wastes to the Mantis Village for the Mantis Claw. Buy Leg Eater's Fragile charms: in Steel Soul they only break on a death, so they have no downside.",
+      "done": ["flag", "hasWalljump"]
+    },
+    {
+      "title": "City of Tears: Sharpened Nail and Desolate Dive",
+      "what": "Open the City gate with the City Crest, pay the Nailsmith 250 Geo, then clear the Soul Sanctum and beat Soul Master.",
+      "done": ["flag", "killedMageLord"]
+    },
+    {
+      "title": "Dream Nail",
+      "what": "Get the Dream Nail in the Resting Grounds. Warrior Dreams are safe dream fights, so start gathering Essence for the Seer early.",
+      "done": ["flag", "hasDreamNail"]
+    },
+    {
+      "title": "Mantis Lords",
+      "what": "With 6 or more masks and Quick Focus, beat the Mantis Lords for Mark of Pride and the door to Deepnest.",
+      "done": ["flag", "killedMantisLord"]
+    },
+    {
+      "title": "Lumafly Lantern and Crystal Heart",
+      "what": "Buy the Lumafly Lantern from Sly so dark rooms are safe, then climb Crystal Peak for the Crystal Heart.",
+      "done": ["flag", "hasSuperDash"]
+    },
+    {
+      "title": "Monarch Wings",
+      "what": "Cross to the far west of the Ancient Basin with Crystal Heart, beat the Broken Vessel and take the Monarch Wings.",
+      "done": ["flag", "hasDoubleJump"]
+    },
+    {
+      "title": "Dung Defender and Isma's Tear",
+      "what": "Beat Dung Defender in the Royal Waterways, then dash through the spike tunnel at the east end to Isma's Grove.",
+      "done": ["flag", "hasAcidArmour"]
+    },
+    {
+      "title": "Tram Pass",
+      "what": "Take the Tram Pass from the Failed Tramway in Deepnest. Turn your first Pale Ore into the Channelled Nail.",
+      "done": ["flag", "hasTramPass"]
+    },
+    {
+      "title": "Lurien the Watcher",
+      "what": "With 7 or more masks and the Coiled Nail, beat the Watcher Knights and destroy Lurien at the top of the spire.",
+      "done": ["flag", "lurienDefeated"]
+    },
+    {
+      "title": "Monomon the Teacher",
+      "what": "Beat Uumuu in the Teacher's Archives (Isma's Tear keeps the acid harmless) and destroy Monomon.",
+      "done": ["flag", "monomonDefeated"]
+    },
+    {
+      "title": "Hornet Sentinel and the King's Brand",
+      "what": "Climb to the Cast-Off Shell in eastern Kingdom's Edge, beat Hornet and take the King's Brand.",
+      "done": ["flag", "hasKingsBrand"]
+    },
+    {
+      "title": "Herrah the Beast",
+      "what": "Survive the Beast's Den in Deepnest's Distant Village and destroy Herrah. The Black Egg Temple is now open, but finish the route first.",
+      "done": ["flag", "hegemolDefeated"]
+    },
+    {
+      "title": "Shade Cloak",
+      "what": "Open the Abyss gate at the bottom of the Ancient Basin with the King's Brand and climb to the Shade Cloak.",
+      "done": ["flag", "hasShadowDash"]
+    },
+    {
+      "title": "Traitor Lord",
+      "what": "Pass the Shade Gate in the Queen's Gardens and kill the Traitor Lord. Rescue Cloth in the Ancient Basin first so she helps.",
+      "done": ["flag", "killedTraitorLord"]
+    },
+    {
+      "title": "The Collector and the last bosses",
+      "what": "Use the Love Key on the Tower of Love and beat The Collector. Pick up Nosk and Hive Knight around now as well.",
+      "done": ["flag", "killedJarCollector"]
+    },
+    {
+      "title": "Pure Nail",
+      "what": "Collect all six Pale Ore and finish the Nailsmith's upgrades.",
+      "done": ["min", "nailSmithUpgrades", 4]
+    },
+    {
+      "title": "All Mask Shards",
+      "what": "Reach 9 masks. Every extra mask makes the remaining real fights safer.",
+      "done": ["min", "maxHealthBase", 9]
+    },
+    {
+      "title": "All Soul Vessels",
+      "what": "Fill all three Soul Vessels for more heals per fight.",
+      "done": ["min", "MPReserveMax", 99]
+    },
+    {
+      "title": "Troupe Master Grimm",
+      "what": "Light the Nightmare Lantern, gather six flames and beat Grimm in Dirtmouth. Afterwards, Banishment with Brumm avoids the real Grimmkin Nightmare fights.",
+      "done": ["flag", "killedGrimm"]
+    },
+    {
+      "title": "Colosseum: Warrior and Conqueror",
+      "what": "Clear the first two trials for a Charm Notch and a Pale Ore. The Trial of the Fool is optional; skip it if unsure.",
+      "done": ["flag", "colosseumSilverCompleted"]
+    },
+    {
+      "title": "The Seer ascends",
+      "what": "Reach 2400 Essence for the Awoken Dream Nail and the Seer's ascension. Warrior Dreams and dream bosses are safe Essence.",
+      "done": ["flag", "mothDeparted"]
+    },
+    {
+      "title": "Godhome: Pantheons 1 to 4",
+      "what": "Free the Godseeker in the Junk Pit with a Simple Key, enter Godhome and clear Pantheons 1 to 4. Godhome deaths are safe.",
+      "done": ["door", "bossDoorStateTier4"]
+    },
+    {
+      "title": "Beat the Hollow Knight at 100%+",
+      "what": "With 100% or more, defeat the Hollow Knight in the Temple of the Black Egg. Steel Heart is awarded on this finish.",
+      "done": ["flag", "killedHollowKnight"]
+    }
+  ]
+}
