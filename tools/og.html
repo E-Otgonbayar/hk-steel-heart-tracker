@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<!-- Link-preview card (Open Graph). Render it to docs/og.png at 1200x630:
+     msedge --headless --hide-scrollbars --window-size=1200,630 --screenshot=docs/og.png tools/og.html -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HK Steel Heart Tracker card</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus+SC&family=Inter:wght@400;600&display=block">
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body { position: relative; font-family: Inter, 'Segoe UI', sans-serif; color: #EAF0F6;
+    background: radial-gradient(70% 90% at 92% -10%, rgba(108, 182, 236, .30), transparent 60%), #0C1016; }
+  .silk { position: absolute; inset: auto 0 0 0; width: 1200px; height: 300px; color: #6CB6EC; opacity: .35; }
+  .top { position: absolute; left: 72px; top: 70px; display: flex; align-items: center; gap: 30px; }
+  .top img { width: 132px; height: 132px; filter: drop-shadow(0 10px 22px rgba(0, 0, 0, .45)); }
+  h1 { margin: 0; font: 400 86px/1 'Marcellus SC', Georgia, serif; }
+  .game { margin-top: 10px; font-size: 32px; color: #96A2B1; }
+  .scale { position: absolute; left: 72px; right: 72px; top: 330px; }
+  .total { height: 42px; border-radius: 14px; background: #222A33; overflow: hidden; position: relative; }
+  .total i { position: absolute; inset: 0 auto 0 0; width: 55.4%; border-radius: 14px; background: linear-gradient(90deg, #4FA3DD, #9FD3F5); }
+  .togo { position: absolute; left: 55.4%; top: 0; bottom: 0; display: flex; align-items: center; padding-left: 16px; font-size: 22px; font-weight: 600; color: #96A2B1; }
+  .track { display: flex; gap: 6px; height: 28px; margin-top: 12px; }
+  .track span { border-radius: 7px; background: #222A33; position: relative; overflow: hidden; }
+  .track span i { position: absolute; inset: 0 auto 0 0; background: #5AA9E0; border-radius: 7px; }
+  .track span.full i { background: #DDB467; }
+  .track span i { opacity: 1; }
+  .bell { position: absolute; left: 89.29%; top: -46px; height: 140px; border-left: 3px dashed #DDB467; }
+  .bell b { position: absolute; right: 10px; top: 0; white-space: nowrap; font-size: 22px; color: #DDB467; }
+  .foot { position: absolute; left: 72px; right: 72px; bottom: 64px; font-size: 27px; line-height: 1.45; color: #CBD5E0; }
+  .foot b { color: #EAF0F6; font-weight: 600; }
+</style>
+</head>
+<body>
+<svg class="silk" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M-20 230 C 180 150, 320 290, 520 200 S 860 80, 1040 170 S 1180 250, 1240 180" fill="none" stroke="currentColor" stroke-width="3"/>
+  <path d="M-20 262 C 220 200, 360 300, 600 240 S 900 150, 1240 220" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".5"/>
+</svg>
+<div class="top">
+  <img src="../docs/icons/icon.svg" alt="">
+  <div><h1>Steel Heart Tracker</h1><div class="game">Hollow Knight</div></div>
+</div>
+<div class="scale">
+  <div class="total"><i></i><span class="togo">38% to go</span></div>
+  <div class="track">
+    <span style="flex:14"><i style="width:57%"></i></span><span style="flex:6"><i style="width:50%"></i></span>
+    <span style="flex:3"><i style="width:67%"></i></span><span style="flex:3"><i style="width:33%"></i></span>
+    <span style="flex:40"><i style="width:70%"></i></span><span style="flex:4"><i style="width:50%"></i></span>
+    <span style="flex:3"><i style="width:33%"></i></span><span style="flex:4" class="full"><i style="width:100%"></i></span>
+    <span style="flex:15"><i style="width:60%"></i></span><span style="flex:3"><i style="width:33%"></i></span>
+    <span style="flex:7"><i style="width:57%"></i></span><span style="flex:3"><i style="width:33%"></i></span>
+    <span style="flex:2"><i style="width:0"></i></span><span style="flex:5"><i style="width:0"></i></span>
+  </div>
+  <div class="bell"><b>Steel Heart 100%</b></div>
+</div>
+<div class="foot">Reads your save and checks off <b>everything toward 112%</b>: charms, bosses, grubs,<br>
+  where to go next, what to buy, and a <b>safe-first plan</b> for Steel Soul.</div>
+</body>
+</html>

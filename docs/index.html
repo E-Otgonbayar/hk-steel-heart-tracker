@@ -7,7 +7,17 @@
 <title>HK Steel Heart Tracker</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Track every charm, upgrade, boss and grub you still need for 100% and the Steel Heart achievement in Hollow Knight. Reads your save file in the browser.">
-<meta name="theme-color" content="#0B0F18">
+<meta name="theme-color" content="#0D1117">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HK Steel Heart Tracker">
+<meta property="og:title" content="Steel Heart Tracker for Hollow Knight">
+<meta property="og:description" content="Reads your Hollow Knight save and checks off everything toward 112% and Steel Heart: charms, bosses, grubs, where to go next, what to buy, and a safe-first plan for Steel Soul.">
+<meta property="og:url" content="https://e-otgonbayar.github.io/hk-steel-heart-tracker/">
+<meta property="og:image" content="https://e-otgonbayar.github.io/hk-steel-heart-tracker/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="HK Steel Heart Tracker: a completion bar toward 112% with the Steel Heart mark at 100%">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icons/favicon.ico" sizes="32x32">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -16,280 +26,552 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus+SC&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
 <style>
-/* Layout: a night-blue ledger. Summary rail (completion ring, Steel Heart conditions,
-   category gauges) on the left; the item ledger on the right. Stacks on phones. */
+/* Hallownest: void black, pale white and soul blue, with geo gold for what is done and red kept for danger. A full-width header band carries
+   the completion figure and a long thread scale (your total, a bell at Steel Heart's 100%, and one stitched segment
+   per category); the tabbed ledger below uses the whole width. Light theme is the same idea on ivory. */
 :root {
-  --bg: #E7EAEE;
-  --panel: #F4F5F7;
-  --ink: #131720;
-  --muted: #586272;
-  --line: #CBD1D9;
-  --thread: #A2233A;
-  --thread-soft: #F0D8DC;
-  --soul: #2F69A8;
-  --soul-soft: #D8E5F3;
-  --on-soul: #FFFFFF;
-  --brass: #86671A;
-  --brass-soft: #ECE2C6;
-  --steel: #3B5266;
+  color-scheme: light;
+  --bg: #EEF1F4; --panel: #FBFCFD; --band: #E1E7ED; --ink: #10151C; --muted: #5A6572; --line: #D3DAE2;
+  --thread: #1E6EA8; --thread-soft: #DAE9F5; --brass: #8A6A1C; --brass-soft: #EFE6CC; --steel: #3E5A70;
+  --on-thread: #FFFFFF; --track: #D2DAE2; --danger: #B3261E; --danger-soft: #F6DCDA;
+  --pin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 16'%3E%3Cpath d='M6 0C2.7 0 0 2.6 0 5.9 0 10.3 6 16 6 16s6-5.7 6-10.1C12 2.6 9.3 0 6 0zm0 8.4a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z'/%3E%3C/svg%3E");
   --display: 'Marcellus SC', 'Trajan Pro', Georgia, serif;
   --body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0B0F18; --panel: #121826; --ink: #E3E8F0; --muted: #8E9AB0; --line: #243049;
-    --thread: #E25A6E; --thread-soft: #3A1C23; --soul: #8CBDF0; --soul-soft: #1A2A42; --on-soul: #0B0F18; --brass: #D6B05A; --brass-soft: #3A321D; --steel: #93AAC0;
     color-scheme: dark;
+    --bg: #080A0E; --panel: #11151B; --band: #0C1016; --ink: #EAF0F6; --muted: #96A2B1; --line: #222932;
+    --thread: #6CB6EC; --thread-soft: #12283A; --brass: #DDB467; --brass-soft: #30291A; --steel: #A2B8CB;
+    --on-thread: #08131D; --track: #222A33; --danger: #F0717A; --danger-soft: #3A181C;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0B0F18; --panel: #121826; --ink: #E3E8F0; --muted: #8E9AB0; --line: #243049;
-  --thread: #E25A6E; --thread-soft: #3A1C23; --soul: #8CBDF0; --soul-soft: #1A2A42; --on-soul: #0B0F18; --brass: #D6B05A; --brass-soft: #3A321D; --steel: #93AAC0;
   color-scheme: dark;
+  --bg: #080A0E; --panel: #11151B; --band: #0C1016; --ink: #EAF0F6; --muted: #96A2B1; --line: #222932;
+  --thread: #6CB6EC; --thread-soft: #12283A; --brass: #DDB467; --brass-soft: #30291A; --steel: #A2B8CB;
+  --on-thread: #08131D; --track: #222A33; --danger: #F0717A; --danger-soft: #3A181C;
 }
 
-body { background: var(--bg); color: var(--ink); font: 15px/1.5 var(--body); }
-.wrap { max-width: 1180px; margin: 0 auto; padding-block: 28px 64px;
-  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--body); overflow-x: clip; }
+html { scroll-padding-top: 140px; }
 h1, h2, h3 { font-family: var(--display); font-weight: 400; text-wrap: balance; margin: 0; }
 button, input { font: inherit; color: inherit; }
-:focus-visible { outline: 2px solid var(--soul); outline-offset: 2px; }
-code, .mono { font-family: var(--mono); font-size: 12px; }
+:focus-visible { outline: 2px solid var(--thread); outline-offset: 2px; }
+code, .mono { font-family: var(--mono); font-size: 13px; }
+a { color: inherit; }
+.inner, .wrap { max-width: 1240px; margin: 0 auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.wrap { padding-bottom: 64px; }
 
-/* ---------- header ---------- */
-.top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px 32px; align-items: end;
-  padding-bottom: 22px; border-bottom: 1px solid var(--line); }
-.brand h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.05; letter-spacing: .01em; }
-.brand h1 .game { display: block; font-size: .4em; letter-spacing: .22em; color: var(--soul); margin-top: 6px; }
-.brand p { margin: 6px 0 0; color: var(--muted); max-width: 62ch; }
-.thread { display: block; height: 2px; width: 120px; margin: 10px 0 0;
-  background: linear-gradient(90deg, var(--soul), transparent); }
-.load { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
+/* ---------- header band ---------- */
+.band.head { position: relative; overflow: hidden; background:
+  radial-gradient(120% 140% at 88% -10%, color-mix(in srgb, var(--thread) 22%, transparent), transparent 55%), var(--band);
+  border-bottom: 1px solid var(--line); padding: max(18px, env(safe-area-inset-top, 0px)) 0 18px; }
+.silk { position: absolute; inset: auto 0 0 0; width: 100%; height: 220px; color: var(--thread); opacity: .28; pointer-events: none; }
+.head .inner { position: relative; }
+.appbar { display: flex; justify-content: space-between; align-items: center; gap: 14px 24px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 14px; text-decoration: none; min-width: 0; }
+.title { display: flex; flex-direction: column; min-width: 0; }
+.brand h1 { font-size: clamp(26px, 3.6vw, 36px); line-height: 1.05; }
+.brand .game { font-size: 13px; color: var(--muted); letter-spacing: .02em; }
+.logo { width: clamp(44px, 6vw, 56px); height: auto; flex: none; filter: drop-shadow(0 4px 10px rgb(0 0 0 / .3)); }
+@media (prefers-reduced-motion: no-preference) {
+  .logo { transition: transform .35s cubic-bezier(.3, 1.6, .5, 1); }
+  .brand:hover .logo { transform: rotate(-8deg) scale(1.06); }
+}
+.load { display: flex; flex-direction: column; gap: 6px; align-items: flex-end; min-width: 0; }
 .btns { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
-.btn { border: 1px solid var(--line); background: var(--panel); padding: 8px 14px; border-radius: 6px; cursor: pointer; }
+.btn { border: 1px solid var(--line); background: var(--panel); padding: 10px 16px; border-radius: 999px; cursor: pointer; font-size: 15px; font-weight: 500; min-height: 44px; }
 .btn:hover { border-color: var(--muted); }
-.btn.primary { background: var(--soul); border-color: var(--soul); color: var(--on-soul); }
+.btn.primary { background: var(--thread); border-color: var(--thread); color: var(--on-thread); font-weight: 600; }
 .btn.primary:hover { filter: brightness(1.08); }
 .status { font-size: 13px; color: var(--muted); text-align: right; }
 .status b { color: var(--ink); font-weight: 600; }
 .live { color: var(--brass); }
 
-.drop { margin-top: 18px; border: 1.5px dashed var(--line); border-radius: 10px; padding: 14px 16px;
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 24px; color: var(--muted); font-size: 13px; }
-.drop.over { border-color: var(--soul); background: var(--soul-soft); }
+.hero { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px 40px; align-items: center; margin-top: 22px; }
+.ring .num { font-family: var(--display); font-size: clamp(64px, 9vw, 104px); line-height: .9; font-variant-numeric: tabular-nums; }
+.ring .num small { font-size: .4em; margin-left: 2px; color: var(--muted); }
+.ring .sub { font-size: 14px; color: var(--muted); margin-top: 8px; max-width: 30ch; }
+.hero-side { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; min-width: 0; }
+.conds { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px 26px; width: 100%; max-width: 760px; }
+@media (min-width: 1180px) { .conds { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; } }
+.cond { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: start; }
+.cond .t { font-weight: 600; font-size: 15px; }
+.cond .d { font-size: 13px; color: var(--muted); }
+.pip { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--line); margin-top: 1px; position: relative; background: var(--panel); }
+.pip.ok { border-color: var(--brass); background: var(--brass); }
+.pip.ok::after { content: ""; position: absolute; left: 5px; top: 1px; width: 5px; height: 10px; border: solid var(--panel); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.pip.bad { border-color: var(--thread); background: var(--thread-soft); }
+.pip.wait { border-color: var(--muted); border-style: dashed; }
+.wiki-ach { margin-left: 32px; }
+
+/* The thread scale */
+.hero .scale { grid-column: 1 / -1; }
+.scale { --th: 34px; --sh: 26px; position: relative; margin: 30px 0 0; }
+.total { position: relative; height: var(--th); border-radius: 12px; background: var(--track); overflow: hidden;
+  box-shadow: inset 0 2px 4px rgb(0 0 0 / .18); }
+.total i { position: absolute; inset: 0 auto 0 0; border-radius: 12px; background: linear-gradient(90deg, var(--thread), color-mix(in srgb, var(--thread) 70%, var(--brass)));
+  box-shadow: inset 0 -3px 0 rgb(0 0 0 / .15), inset 0 2px 0 rgb(255 255 255 / .18); }
+.togo { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; padding-left: 12px; font-size: 14px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.track { display: flex; gap: 4px; height: var(--sh); margin-top: 8px; }
+.stitch { position: relative; display: block; min-width: 0; height: 100%; border-radius: 6px; background: var(--track); text-decoration: none; }
+.stitch i { position: absolute; inset: 0 auto 0 0; border-radius: 6px; background: color-mix(in srgb, var(--thread) 82%, var(--track)); }
+.stitch.full i { background: var(--brass); }
+.track.notched .stitch::after { content: ""; position: absolute; inset: 0; border-radius: 6px; pointer-events: none;
+  background: repeating-linear-gradient(90deg, transparent 0 calc(100% / var(--n) - 2px), var(--band) calc(100% / var(--n) - 2px) calc(100% / var(--n))); }
+.stitch span { position: absolute; top: calc(100% + 6px); left: 0; font-size: 13px; color: var(--muted); white-space: nowrap; }
+.stitch.tight span { visibility: hidden; }
+.stitch:hover span, .stitch:focus-visible span { color: var(--ink); }
+.stitch:hover, .stitch:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.bell { position: absolute; top: -12px; height: calc(var(--th) + var(--sh) + 22px); width: 0; border-left: 2px dashed var(--brass); pointer-events: none; }
+.bell span { position: absolute; bottom: 100%; right: 6px; margin-bottom: -12px; font-size: 13px; font-weight: 600; color: var(--brass); white-space: nowrap; }
+.readout { margin: 32px 0 0; min-height: 1.55em; font-size: 14px; color: var(--muted); }
+.readout.on { color: var(--ink); font-weight: 500; }
+
+/* Every category in numbers */
+details.counts { margin-top: 18px; }
+details.counts > summary, details.drop > summary { cursor: pointer; font-size: 15px; font-weight: 600; color: var(--ink); list-style: none; width: fit-content;
+  min-height: 44px; display: flex; align-items: center; gap: 8px; }
+details.counts > summary::-webkit-details-marker, details.drop > summary::-webkit-details-marker { display: none; }
+details.counts > summary::before, details.drop > summary::before { content: ""; width: 8px; height: 8px; border: solid var(--thread); border-width: 0 2px 2px 0;
+  transform: rotate(-45deg); transition: transform .15s; margin-right: 2px; }
+details.counts[open] > summary::before, details.drop[open] > summary::before { transform: rotate(45deg); }
+.gauges { list-style: none; margin: 6px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 4px 22px; }
+.gauge a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5px 10px; text-decoration: none; padding: 10px 12px; margin: 0 -12px; border-radius: 10px; }
+.gauge a:hover, .gauge a:focus-visible { background: color-mix(in srgb, var(--panel) 75%, transparent); }
+.gauge a:hover .gname { color: var(--thread); }
+.gname { font-size: 15px; font-weight: 600; }
+.gauge .gval { font-size: 15px; font-variant-numeric: tabular-nums; color: var(--muted); }
+.gnote { grid-column: 1 / -1; font-size: 13px; color: var(--muted); }
+.bar { grid-column: 1 / -1; height: 12px; border-radius: 6px; background: var(--track); overflow: hidden; }
+.bar i { display: block; height: 100%; border-radius: 6px; background: var(--thread); }
+.gauge.full .bar i { background: var(--brass); }
+.gauge.full .gval, .gauge.full .gnote { color: var(--brass); }
+
+/* ---------- save help, slots, banners ---------- */
+details.drop { margin-top: 16px; border: 1.5px dashed var(--line); border-radius: 12px; padding: 2px 16px 4px; color: var(--muted); font-size: 14px; }
+details.drop[open] { padding-bottom: 14px; }
+.drop.over { border-color: var(--thread); background: var(--thread-soft); }
 .drop strong { color: var(--ink); font-weight: 600; }
+.drop-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 26px; margin-top: 6px; }
+.paths { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .path { display: flex; gap: 8px; align-items: center; min-width: 0; }
-.path code { overflow-wrap: anywhere; padding: 3px 6px; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; min-width: 0; }
-.copy { border: 0; background: none; color: var(--soul); cursor: pointer; padding: 2px 4px; font-size: 12px; flex: none; }
-.macpick { margin-top: 14px; padding: 14px 16px; border: 1px solid var(--soul); border-radius: 10px; background: var(--panel); font-size: 13px; color: var(--muted); }
-.macpick h3 { font-size: 17px; color: var(--ink); }
-.macpick a { color: var(--soul); }
+.path > span { flex: none; font-size: 13px; }
+.path code { overflow-wrap: anywhere; padding: 4px 7px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; min-width: 0; }
+.copy { border: 0; background: none; color: var(--thread); cursor: pointer; padding: 6px 8px; font-size: 13px; font-weight: 600; flex: none; }
+.macpick { margin-top: 14px; padding: 16px 18px; border: 1px solid var(--thread); border-radius: 12px; background: var(--panel); font-size: 14px; color: var(--muted); }
+.macpick h3 { font-size: 19px; color: var(--ink); }
+.macpick a { color: var(--thread); }
 .mp-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-.mp-x { border: 0; background: none; color: var(--muted); font-size: 22px; line-height: 1; cursor: pointer; padding: 4px 8px; }
+.mp-x { border: 0; background: none; color: var(--muted); font-size: 24px; line-height: 1; cursor: pointer; padding: 8px 12px; }
 .mp-why { margin: 6px 0 12px; }
 .mp-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
-.mp-opt { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; padding: 12px; border: 1px solid var(--line); border-radius: 8px; min-width: 0; }
-.mp-opt b { color: var(--ink); font-size: 14px; }
+.mp-opt { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; padding: 14px; border: 1px solid var(--line); border-radius: 10px; min-width: 0; }
+.mp-opt b { color: var(--ink); font-size: 15px; }
 .mp-opt p { margin: 0; }
 .mp-opt .path { width: 100%; }
-.mp-small { margin: 10px 0 0; font-size: 12px; }
+.mp-small { margin: 10px 0 0; font-size: 13px; }
 .mp-opt .mp-small { margin: 4px 0 0; }
-@media (max-width: 760px) { .mp-grid { grid-template-columns: minmax(0, 1fr); } }
 .slots { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
-.slot { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 4px 12px; cursor: pointer; font-size: 13px; }
+.slot { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 8px 14px; cursor: pointer; font-size: 14px; min-height: 40px; }
 .slot[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--bg); }
-.banner { margin-top: 14px; padding: 10px 14px; border-radius: 8px; background: var(--brass-soft); color: var(--ink); font-size: 13px; }
+.banner { margin-top: 14px; padding: 12px 16px; border-radius: 10px; background: var(--brass-soft); color: var(--ink); font-size: 14px; }
 .banner.err { background: var(--thread-soft); }
 
-/* ---------- main grid ---------- */
-.grid { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 32px; margin-top: 26px; align-items: start; }
-.rail { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 16px); display: flex; flex-direction: column; gap: 22px; }
-.ring { display: grid; place-items: center; position: relative; width: 190px; height: 190px; margin: 0 auto; }
-.ring svg { position: absolute; inset: 0; transform: rotate(-90deg); }
-.ring .num { font-family: var(--display); font-size: 54px; line-height: 1; font-variant-numeric: tabular-nums; }
-.ring .num small { font-size: 22px; }
-.ring .sub { font-size: 12px; color: var(--muted); text-align: center; margin-top: 4px; }
-.ring-center { text-align: center; }
-
-.conds { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
-.cond { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: start; }
-.cond .t { font-weight: 600; }
-.cond .d { font-size: 13px; color: var(--muted); }
-.pip { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--line); margin-top: 2px; position: relative; }
-.pip.ok { border-color: var(--brass); background: var(--brass); }
-.pip.ok::after { content: ""; position: absolute; left: 5px; top: 1px; width: 4px; height: 9px; border: solid var(--panel); border-width: 0 2px 2px 0; transform: rotate(45deg); }
-.pip.bad { border-color: var(--thread); background: var(--thread-soft); }
-.pip.wait { border-color: var(--steel); border-style: dashed; }
-
-.gauges { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
-.gauge a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; color: inherit; text-decoration: none; font-size: 13px; }
-.gauge a:hover .gname { color: var(--soul); }
-.gauge .gval { font-variant-numeric: tabular-nums; color: var(--muted); }
-.bar { grid-column: 1 / -1; height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
-.bar i { display: block; height: 100%; background: var(--brass); }
-.gauge.full .bar i { background: var(--steel); }
-.gauge.full .gval { color: var(--steel); }
-.rail h3 { font-size: 13px; letter-spacing: .08em; color: var(--muted); }
+/* ---------- tabs and tool bar ---------- */
+.tools-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; position: sticky; z-index: 5;
+  top: env(safe-area-inset-top, 0px); background: var(--bg); padding: 6px 0 12px; border-bottom: 1px solid var(--line); margin-top: 18px; }
+.tabs { flex: 1 0 100%; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--line); margin-bottom: 4px; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { flex: none; border: 0; background: none; color: var(--muted); font: 600 15px/1 var(--body); padding: 14px 14px 13px;
+  cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -1px; white-space: nowrap; min-height: 46px; }
+.tab:hover { color: var(--ink); }
+.tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--thread); }
+.tab-n { display: inline-block; margin-left: 7px; min-width: 22px; padding: 3px 7px; border-radius: 999px; font-size: 12px;
+  background: var(--line); color: var(--ink); text-align: center; font-variant-numeric: tabular-nums; }
+.tab[aria-selected="true"] .tab-n { background: var(--thread); color: var(--on-thread); }
+.tabs.searching .tab { opacity: .45; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--panel); }
+.seg button { border: 0; background: none; padding: 8px 16px; cursor: pointer; font-size: 14px; min-height: 40px; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.qwrap { position: relative; flex: 1 1 220px; min-width: 0; }
+.qwrap #q { width: 100%; }
+#qlist { position: absolute; z-index: 30; left: 0; right: 0; top: calc(100% + 6px); margin: 0; padding: 6px; list-style: none;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 22px 48px rgb(0 0 0 / .35);
+  max-height: min(64vh, 520px); overflow: auto; overscroll-behavior: contain; }
+.qopt { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 9px 12px; border-radius: 11px;
+  cursor: pointer; min-height: 52px; }
+.qopt[aria-selected="true"] { background: var(--thread-soft); }
+.qk { justify-self: center; width: 11px; height: 11px; transform: rotate(45deg); border: 2px solid var(--muted); }
+.qopt.done .qk { background: var(--brass); border-color: var(--brass); }
+.qopt.k-section .qk { transform: none; width: 16px; height: 12px; border: 0; border-block: 2px solid var(--thread);
+  background: linear-gradient(var(--thread), var(--thread)) center / 100% 2px no-repeat; }
+.qt { min-width: 0; }
+.qn { display: block; font-weight: 600; font-size: 16px; line-height: 1.3; }
+.qopt.done .qn { color: var(--muted); }
+.qn mark { background: none; color: var(--thread); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.qm { display: block; font-size: 13px; color: var(--muted); margin-top: 1px; }
+.qm b { font-family: var(--display); font-weight: 400; font-size: 14px; color: var(--ink); }
+.qdone { color: var(--brass); font-weight: 600; }
+.qgo { font-size: 13px; font-weight: 600; color: var(--thread); padding: 3px 10px; border: 1px solid currentColor; border-radius: 999px; visibility: hidden; }
+.qopt[aria-selected="true"] .qgo { visibility: visible; }
+.qnone { padding: 12px; font-size: 14px; color: var(--muted); }
+.qfoot { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; padding: 9px 12px 5px; margin-top: 4px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+kbd { font: 600 12px/1 var(--body); padding: 3px 6px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; color: var(--ink); background: var(--bg); }
+#q { flex: 1 1 200px; min-width: 0; border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 9px 16px; font-size: 16px; min-height: 40px; }
+.count { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tabpane > .cat:first-child, .tabpane > .focus:first-child { margin-top: 10px; }
 
 /* ---------- ledger ---------- */
-.tools-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; position: sticky;
-  top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding-block: 10px; border-bottom: 1px solid var(--line); }
-.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
-.seg button { border: 0; background: var(--panel); padding: 6px 12px; cursor: pointer; font-size: 13px; }
-.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
-#q { flex: 1 1 180px; min-width: 0; border: 1px solid var(--line); background: var(--panel); border-radius: 6px; padding: 6px 10px; font-size: 13px; }
-.count { font-size: 13px; color: var(--muted); }
-
-section.cat { padding-top: 26px; scroll-margin-top: 64px; }
-.cat-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap;
-  padding-bottom: 8px; border-bottom: 1px solid var(--line); }
-.cat-head h2 { font-size: 24px; }
+section.cat { padding-top: 30px; }
+.cat-head { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 16px; flex-wrap: wrap; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.cat-head h2 { font-size: clamp(24px, 3vw, 32px); line-height: 1.05; }
 .cat-head .tally { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 14px; }
-.cat-head .tally b { color: var(--ink); font-weight: 600; }
-.cat-note { color: var(--muted); font-size: 13px; margin: 8px 0 0; max-width: 75ch; }
-.sub-h { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 16px 0 2px; font-family: var(--body); font-weight: 600; }
+.cat-head .tally b { color: var(--ink); font-weight: 600; font-size: 16px; }
+.cat-note { color: var(--muted); font-size: 14px; margin: 10px 0 0; max-width: 78ch; }
+.sub-h { font-size: 13px; letter-spacing: .02em; color: var(--muted); margin: 22px 0 2px; font-family: var(--body); font-weight: 600; }
+.sub-n { font-weight: 400; margin-left: 6px; font-variant-numeric: tabular-nums; }
 
 ul.items { list-style: none; margin: 0; padding: 0; }
-.item { display: grid; grid-template-columns: 18px minmax(0, 1fr) minmax(0, 200px); gap: 4px 14px; padding: 11px 0; border-bottom: 1px solid var(--line); align-items: start; }
-.item .mk { width: 11px; height: 11px; transform: rotate(45deg); margin: 6px 0 0 3px; border: 1.5px solid var(--muted); }
+.item { display: grid; grid-template-columns: 20px minmax(0, 1fr) minmax(0, 200px); gap: 4px 16px; padding: 15px 10px; margin: 0 -10px;
+  border-bottom: 1px solid var(--line); align-items: start; border-radius: 8px; }
+.item:hover { background: color-mix(in srgb, var(--panel) 70%, transparent); }
+.item .mk { width: 12px; height: 12px; transform: rotate(45deg); margin: 7px 0 0 3px; border: 2px solid var(--muted); }
 .item.done .mk { background: var(--brass); border-color: var(--brass); }
 .item.unknown .mk { border-style: dashed; }
-.item .nm { font-weight: 600; }
-.item.done .nm { color: var(--muted); font-weight: 500; }
-.item .how { font-size: 13px; color: var(--muted); margin-top: 2px; }
-.item .req { font-size: 12px; color: var(--steel); margin-top: 3px; }
-.item .warn { font-size: 12px; color: var(--thread); margin-top: 3px; }
-.item .where { font-size: 13px; text-align: right; color: var(--muted); }
-.item .where code { display: inline-block; margin-top: 2px; color: var(--muted); }
-.chip { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .04em; padding: 1px 7px; border-radius: 999px;
-  border: 1px solid var(--line); color: var(--muted); margin-left: 6px; vertical-align: 2px; white-space: nowrap; }
+.item.done > div { opacity: .62; }
+.item .nm { font-weight: 600; font-size: 16px; line-height: 1.35; }
+/* Places read like labels on the game's map: region in the title face with a red pin, the exact spot after it. */
+.place { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; margin-top: 5px; }
+.place::before { content: ""; flex: none; align-self: center; width: 12px; height: 16px; margin-right: -2px; background: var(--thread);
+  -webkit-mask: var(--pin) center / contain no-repeat; mask: var(--pin) center / contain no-repeat; }
+.pl-r { font-family: var(--display); font-size: 19px; line-height: 1.2; color: var(--ink); text-decoration: none; }
+a.pl-r:hover, a.pl-r:focus-visible { color: var(--thread); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.pl-d { font-size: 14px; color: var(--muted); }
+.place.sm { margin-top: 1px; column-gap: 6px; }
+.place.sm::before { width: 10px; height: 13px; }
+.place.sm .pl-r { font-size: 16px; }
+.place.sm .pl-d { font-size: 13px; }
+ul.ready .place { flex-basis: 100%; }
+.item .how { font-size: 15px; color: var(--muted); margin-top: 3px; max-width: 70ch; }
+.item .req { font-size: 13px; color: var(--steel); margin-top: 4px; }
+.item .warn { font-size: 13px; color: var(--thread); margin-top: 4px; }
+.item .where { font-size: 14px; text-align: right; color: var(--muted); }
+.item .where code { display: inline-block; margin-top: 3px; color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+.chip { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px;
+  border: 1px solid var(--line); color: var(--muted); margin-left: 6px; vertical-align: 2px; white-space: nowrap; line-height: 1.5; }
 .chip.red { color: var(--thread); border-color: var(--thread); }
 .chip.blue { color: var(--steel); border-color: var(--steel); }
 .chip.yellow { color: var(--brass); border-color: var(--brass); }
-.chip.skill { color: var(--ink); border-color: var(--ink); }
+.chip.skill, .chip.crest { color: var(--ink); border-color: var(--ink); }
 .chip.req { color: var(--thread); border-color: var(--thread); }
 .chip.act { color: var(--bg); background: var(--steel); border-color: var(--steel); }
-.empty { color: var(--muted); font-size: 13px; padding: 12px 0; }
-
-footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; max-width: 80ch; }
-
-@media (max-width: 900px) {
-  .grid { grid-template-columns: minmax(0, 1fr); }
-  .rail { position: static; }
-  .top { grid-template-columns: minmax(0, 1fr); }
-  .load { align-items: flex-start; }
-  .btns { justify-content: flex-start; }
-  .status { text-align: left; }
-}
-@media (max-width: 640px) {
-  .drop { grid-template-columns: minmax(0, 1fr); }
-  .item { grid-template-columns: 18px minmax(0, 1fr); }
-  .item .where { grid-column: 2; text-align: left; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .bar i, .ring circle { transition: stroke-dashoffset .6s ease, width .6s ease; }
-}
-
-footer a { color: var(--soul); }
-.links { display: flex; gap: 6px; justify-content: flex-end; flex-wrap: wrap; margin-top: 6px; }
-.lk { font-size: 12px; font-weight: 600; text-decoration: none; color: var(--steel); border: 1px solid var(--line); border-radius: 5px; padding: 2px 8px; white-space: nowrap; }
+.chip.dlc { color: var(--steel); border-color: var(--steel); border-style: dashed; }
+.chip.t0 { color: var(--muted); border-color: var(--line); }
+.chip.t1 { color: var(--steel); border-color: var(--steel); }
+.chip.t2 { color: var(--brass); border-color: var(--brass); }
+.chip.unl { color: var(--bg); background: var(--brass); border-color: var(--brass); }
+.empty { color: var(--muted); font-size: 15px; padding: 16px 0; }
+.links { display: flex; gap: 6px; justify-content: flex-end; flex-wrap: wrap; margin-top: 8px; }
+.lk { display: inline-flex; align-items: center; min-height: 36px; font-size: 14px; font-weight: 600; text-decoration: none; color: var(--steel); border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px; white-space: nowrap; background: var(--panel); }
 .lk:hover { border-color: var(--steel); }
 .lk.map { color: var(--brass); }
 .lk.map:hover { border-color: var(--brass); }
-@media (max-width: 640px) { .links { justify-content: flex-start; } }
-.rail-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-.rail-h .lk { font-family: var(--body); letter-spacing: 0; }
-.brand-row { display: flex; align-items: center; gap: 14px; }
-.logo { width: clamp(44px, 7vw, 62px); height: auto; flex: none; filter: drop-shadow(0 3px 6px rgb(0 0 0 / .25)); }
-@media (prefers-reduced-motion: no-preference) {
-  .logo { transition: transform .35s cubic-bezier(.3, 1.6, .5, 1); }
-  .brand-row:hover .logo { transform: rotate(-8deg) scale(1.06); }
-}
 
 /* ---------- guides ---------- */
-.gate { font-size: 12px; font-weight: 600; margin-top: 3px; }
+.gate { font-size: 13px; font-weight: 600; margin-top: 4px; }
 .gate.ready { color: var(--brass); }
 .gate.locked { color: var(--muted); }
-details.guide { margin-top: 6px; }
-details.guide summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--steel); width: fit-content; list-style: none; }
+details.guide { margin-top: 8px; }
+details.guide summary { cursor: pointer; font-size: 15px; font-weight: 600; color: var(--thread); width: fit-content; list-style: none; min-height: 40px; display: flex; align-items: center; }
 details.guide summary::-webkit-details-marker { display: none; }
 details.guide summary::before { content: "▸"; display: inline-block; width: 1em; transition: transform .15s; }
 details.guide[open] summary::before { transform: rotate(90deg); }
-.gbody { margin-top: 6px; padding: 10px 12px; border-left: 2px solid var(--brass); background: var(--panel); border-radius: 0 6px 6px 0; font-size: 13px; }
-.gneeds { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 6px; }
-.glabel { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-right: 2px; }
-.need { font-size: 12px; font-weight: 600; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--line); }
+.gbody { margin-top: 6px; padding: 12px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; font-size: 15px; }
+.gneeds { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; }
+.glabel { font-size: 13px; color: var(--muted); margin-right: 2px; }
+.need { font-size: 13px; font-weight: 600; padding: 1px 9px; border-radius: 999px; border: 1px solid var(--line); }
 .need.yes { color: var(--brass); border-color: var(--brass); }
 .need.yes::before { content: "✓ "; }
 .need.no { color: var(--thread); border-color: var(--thread); }
-.gother { font-size: 12px; color: var(--muted); }
-.gsteps { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 3px; }
-.gtip { margin: 8px 0 0; color: var(--muted); }
+.gother { font-size: 13px; color: var(--muted); }
+.gsteps { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 5px; }
+.gtip { margin: 10px 0 0; color: var(--muted); }
 .gtip b { color: var(--ink); font-weight: 600; margin-right: 4px; }
 .item.flash { background: var(--brass-soft); transition: background .4s; }
+details.guide.fold { margin-top: 10px; }
+details.guide.fold > summary { font-size: 15px; }
+.guide.fishing p { margin: 0 0 6px; font-size: 14px; }
 
-/* ---------- what to focus on ---------- */
-section.focus { padding-top: 22px; }
-.fgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
-.fcard { border: 1px solid var(--line); background: var(--panel); border-radius: 10px; padding: 14px 16px; min-width: 0; }
+/* ---------- next steps ---------- */
+section.focus { padding-top: 26px; }
+.focus .cat-head h2 { font-size: clamp(24px, 3vw, 32px); }
+.fgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+.fcard { border: 1px solid var(--line); background: var(--panel); border-radius: 14px; padding: 18px 20px; min-width: 0; }
 .fcard.wide { grid-column: 1 / -1; }
-.fcard h3 { font-family: var(--body); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; }
+.fgrid.flow { display: flex; flex-wrap: wrap; }
+.fgrid.flow > .fcard { flex: 1 1 250px; }
+.fgrid.flow > .fcard.wide { flex-basis: 100%; }
+.nb { font-family: var(--body); font-weight: 600; }
+.fcard h3 { font-family: var(--body); font-size: 13px; font-weight: 600; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; }
 .fcount { font-variant-numeric: tabular-nums; color: var(--brass); }
-.ft { font-family: var(--display); font-size: 20px; margin: 6px 0 2px; }
-.fd { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
-.jump { color: var(--ink); font-weight: 600; text-decoration-color: var(--brass); text-underline-offset: 3px; }
-.jump:hover { color: var(--soul); }
-details.route { margin-top: 8px; font-size: 13px; }
-details.route summary { cursor: pointer; color: var(--steel); font-weight: 600; }
-details.route ol { margin: 8px 0 0; padding-left: 22px; display: flex; flex-direction: column; gap: 2px; color: var(--muted); }
+.ft { font-family: var(--display); font-size: 26px; line-height: 1.1; margin: 8px 0 4px; }
+.fd { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
+.jump { color: var(--ink); font-weight: 600; text-decoration-color: var(--thread); text-underline-offset: 3px; }
+.jump:hover { color: var(--thread); }
+details.route { margin-top: 10px; font-size: 14px; }
+details.route summary { cursor: pointer; color: var(--thread); font-weight: 600; }
+details.route ol { margin: 8px 0 0; padding-left: 24px; display: flex; flex-direction: column; gap: 3px; color: var(--muted); }
 details.route li.rdone { text-decoration: line-through; text-decoration-color: var(--brass); }
 details.route li.rnext { color: var(--ink); font-weight: 600; }
-ul.ready { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 18px; }
+ul.ready { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 22px; }
 ul.ready li { min-width: 0; display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; }
-.rmeta { font-size: 12px; color: var(--muted); }
-.fwarn { margin: 10px 0 0; padding: 10px 14px; border-radius: 8px; background: var(--thread-soft); font-size: 13px; }
-@media (max-width: 640px) { .fgrid, ul.ready { grid-template-columns: minmax(0, 1fr); } }
+.rmeta { font-size: 13px; color: var(--muted); }
+.fwarn { margin: 12px 0 0; padding: 12px 16px; border-radius: 10px; background: var(--thread-soft); font-size: 14px; }
 
-/* ---------- achievements ---------- */
-.chip.unl { color: var(--bg); background: var(--brass); border-color: var(--brass); }
+/* ---------- fishing ---------- */
+.fishhead { border: 1px solid var(--line); background: var(--panel); border-radius: 14px; padding: 18px 20px 14px; margin-top: 14px;
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px 26px; align-items: center; }
+.fh-num b { font-family: var(--body); font-weight: 600; font-size: 46px; line-height: 1; font-variant-numeric: tabular-nums; }
+.fh-num span { display: block; color: var(--muted); font-size: 13px; }
+.fh-bar { position: relative; padding-bottom: 52px; }
+.bar.big { height: 22px; border-radius: 11px; }
+.bar.big i { border-radius: 11px; }
+.ms-list { list-style: none; margin: 0; padding: 0; position: absolute; left: 0; right: 0; top: 0; }
+.ms { position: absolute; top: -3px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; width: 96px; }
+.ms:last-child { transform: translateX(-100%); align-items: flex-end; }
+.ms-dot { width: 28px; height: 28px; border-radius: 50%; background: var(--panel); border: 3px solid var(--track); }
+.ms.got .ms-dot { border-color: var(--brass); background: var(--brass); }
+.ms-l { margin-top: 4px; font-size: 12px; color: var(--muted); text-align: center; line-height: 1.25; }
+.ms:last-child .ms-l { text-align: right; }
+.ms.got .ms-l { color: var(--ink); }
+.fh-stats { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; }
+.fstat { color: var(--muted); }
+.fstat.ok { color: var(--ink); }
+.fstat i { font-style: normal; color: var(--muted); font-size: 13px; }
+.fwait { grid-column: 1 / -1; margin: 4px 0 0; padding: 10px 14px; border-radius: 10px; background: var(--brass-soft); font-size: 14px; }
+.fishguide { display: grid; gap: 4px; margin-top: 10px; }
+.fgrid.spots .fcard h3 { font-size: 20px; color: var(--ink); font-family: var(--display); font-weight: 400; align-items: baseline; justify-content: flex-start; flex-wrap: wrap; }
+.fgrid.spots .fcard h3::before { content: ""; flex: none; align-self: center; width: 12px; height: 16px; background: var(--thread); -webkit-mask: var(--pin) center / contain no-repeat; mask: var(--pin) center / contain no-repeat; }
+.fgrid.spots .fcard h3 .fcount { margin-left: auto; }
+.fgrid.spots .fcount { font-family: var(--body); font-size: 13px; font-weight: 600; }
+.fishlist-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 26px; }
+.fishlist-head .sub-h { margin: 0; font-size: 15px; color: var(--ink); }
+ul.spots { list-style: none; margin: 8px 0 0; padding: 0; font-size: 14px; }
+ul.spots li { padding: 2px 0; }
+ul.spots b { display: inline-block; min-width: 42px; font-variant-numeric: tabular-nums; color: var(--thread); }
+ul.spots .sa { font-family: var(--display); font-size: 16px; color: var(--ink); margin-right: 4px; }
+a.sa { text-decoration: none; }
+a.sa:hover, a.sa:focus-visible { color: var(--thread); text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---------- toasts, footer ---------- */
 .item.fresh { animation: freshGlow 2.4s ease-out 2; }
 @keyframes freshGlow { 0% { background: var(--brass-soft); } 100% { background: transparent; } }
 .toasts { position: fixed; z-index: 50; display: flex; flex-direction: column; gap: 10px; align-items: flex-end;
-  right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); pointer-events: none; }
-.toast { display: flex; gap: 12px; align-items: center; max-width: min(360px, calc(100vw - 32px)); padding: 12px 16px; border-radius: 10px;
-  background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-left: 4px solid var(--brass); box-shadow: 0 10px 28px rgb(0 0 0 / .35); }
-.toast .tt { font-family: var(--display); font-size: 17px; }
-.toast .td { font-size: 13px; color: var(--muted); }
+  right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(76px + env(safe-area-inset-bottom, 0px)); pointer-events: none; }
+.totop { position: fixed; z-index: 40; right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  min-height: 48px; padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+  font-size: 15px; font-weight: 600; cursor: pointer; box-shadow: 0 8px 24px rgb(0 0 0 / .25); }
+.totop:hover { border-color: var(--thread); color: var(--thread); }
+.toast { display: flex; gap: 12px; align-items: center; max-width: min(380px, calc(100vw - 32px)); padding: 14px 18px; border-radius: 14px;
+  background: var(--panel); color: var(--ink); border: 1px solid var(--line); box-shadow: 0 14px 34px rgb(0 0 0 / .35); }
+.toast .tt { font-family: var(--display); font-size: 19px; }
+.toast .td { font-size: 14px; color: var(--muted); }
 .toast .tmk { width: 14px; height: 14px; flex: none; transform: rotate(45deg); background: var(--brass); }
 .toast.out { opacity: 0; transform: translateY(8px); transition: opacity .5s, transform .5s; }
+footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; max-width: 86ch; }
+footer a { color: var(--thread); }
+
 @media (prefers-reduced-motion: no-preference) {
+  .bar i, .stitch i, .total i { transition: width .6s ease; }
   .toast { animation: toastIn .35s cubic-bezier(.3, 1.4, .5, 1); }
   @keyframes toastIn { from { opacity: 0; transform: translateY(16px) scale(.96); } }
 }
 @media (prefers-reduced-motion: reduce) { .item.fresh { animation: none; background: var(--brass-soft); } }
 
-/* ---------- tabs ---------- */
-.tabs { flex: 1 0 100%; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin: -2px 0 4px;
-  border-bottom: 1px solid var(--line); }
-.tabs::-webkit-scrollbar { display: none; }
-.tab { flex: none; border: 0; background: none; color: var(--muted); font: 600 14px/1 var(--body); padding: 10px 12px 11px;
-  cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; min-height: 40px; }
-.tab:hover { color: var(--ink); }
-.tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--soul); }
-.tab-n { display: inline-block; margin-left: 6px; min-width: 20px; padding: 2px 6px; border-radius: 999px; font-size: 11px;
-  background: var(--line); color: var(--ink); text-align: center; }
-.tabs.searching .tab { opacity: .45; }
-.tabpane > .cat:first-child, .tabpane > .focus:first-child { margin-top: 18px; }
-.sub-n { font-weight: 400; letter-spacing: 0; text-transform: none; margin-left: 6px; }
+/* ---------- narrow screens ---------- */
+@media (max-width: 860px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .ring { order: 1; } .hero .scale { order: 2; margin-bottom: 8px; } .hero-side { order: 3; }
+  .load { align-items: flex-start; width: 100%; }
+  .btns { justify-content: flex-start; }
+  .status { text-align: left; }
+  .wiki-ach { margin-left: 0; }
+}
+@media (max-width: 640px) {
+  .drop-body, .mp-grid { grid-template-columns: minmax(0, 1fr); }
+  .item { grid-template-columns: 20px minmax(0, 1fr); padding: 14px 8px; margin: 0 -8px; }
+  .item .where { grid-column: 2; text-align: left; }
+  .links { justify-content: flex-start; }
+  .fgrid, ul.ready { grid-template-columns: minmax(0, 1fr); }
+  .scale { --th: 28px; --sh: 22px; }
+  .readout { margin-top: 30px; font-size: 13px; }
+  .tools-bar { gap: 8px; padding-bottom: 10px; }
+  .seg button { padding: 8px 12px; }
+  .qwrap { flex: 1 1 120px; position: static; }
+  #qlist { top: calc(100% - 4px); max-height: 60vh; }
+  .qgo { display: none; }
+  .count:not(.found) { display: none; }
+  .gauges { gap: 0 16px; }
+  .gname, .gauge .gval { font-size: 14px; }
+  .fishhead { grid-template-columns: minmax(0, 1fr); }
+  .ms { width: 44px; }
+  .ms-t { display: none; }
+  .fh-bar { padding-bottom: 28px; }
+  .gauges { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .silk { height: 160px; }
+}
+
+/* ---------- by area ---------- */
+.area-pick { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; margin-top: 14px; }
+.area-chip { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3px; align-content: start; text-align: left;
+  padding: 11px 14px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); cursor: pointer; min-height: 64px; }
+.area-chip:hover { border-color: var(--muted); }
+.area-chip[aria-pressed="true"] { border-color: var(--thread); box-shadow: inset 0 0 0 1px var(--thread); background: var(--thread-soft); }
+.ac-n { font-family: var(--display); font-size: 18px; line-height: 1.15; display: flex; align-items: baseline; gap: 7px; min-width: 0; }
+.ac-n::before { content: ""; flex: none; align-self: center; width: 10px; height: 13px; background: var(--thread); -webkit-mask: var(--pin) center / contain no-repeat; mask: var(--pin) center / contain no-repeat; }
+.ac-c { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; padding-left: 17px; }
+.ac-c b { color: var(--ink); font-weight: 600; }
+.ac-c i { font-style: normal; color: var(--brass); font-weight: 600; }
+.ac-bar { height: 6px; border-radius: 3px; background: var(--track); overflow: hidden; margin-top: 5px; }
+.ac-bar i { display: block; height: 100%; background: var(--brass); border-radius: 3px; }
+.area-chip.clear { opacity: .7; }
+.area-more { border: 1px dashed var(--line); background: none; border-radius: 12px; min-height: 64px; cursor: pointer; font-size: 15px; font-weight: 600; color: var(--thread); }
+.area-more:hover { border-color: var(--thread); }
+.area-detail { padding-top: 34px; }
+.area-head { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 16px; flex-wrap: wrap; }
+.area-name { font-size: clamp(30px, 4.4vw, 46px); line-height: 1.05; display: flex; align-items: center; gap: 12px; }
+.area-name::before { content: ""; flex: none; width: 20px; height: 27px; background: var(--thread); -webkit-mask: var(--pin) center / contain no-repeat; mask: var(--pin) center / contain no-repeat; }
+.area-head .tally { font-size: 15px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.area-head .tally b { color: var(--ink); font-size: 17px; }
+.area-detail > .bar.big { margin: 12px 0 4px; }
+.area-detail > .bar.big i { background: var(--brass); }
+.area-link { text-decoration: none; }
+.area-link:hover { color: var(--thread); }
+.qopt.k-area .qk { transform: none; width: 12px; height: 16px; border: 0; background: var(--thread); -webkit-mask: var(--pin) center / contain no-repeat; mask: var(--pin) center / contain no-repeat; }
+@media (max-width: 640px) {
+  .area-pick { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+  .area-chip { padding: 10px 12px; min-height: 58px; }
+  .ac-n { font-size: 16px; }
+}
+
+/* ---------- Steel Soul danger ---------- */
+.chip.fight { color: var(--thread); border-color: color-mix(in srgb, var(--thread) 55%, var(--line)); border-style: dashed; }
+.chip.danger { color: var(--on-thread); background: var(--thread); border-color: var(--thread); }
+ol.tiers { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 18px; counter-reset: tier; }
+.tier { position: relative; padding-left: 46px; counter-increment: tier; }
+.tier::before { content: counter(tier); position: absolute; left: 0; top: 0; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+  font: 600 15px/1 var(--body); border: 2px solid var(--brass); color: var(--brass); }
+.tier.fight::before { border-color: var(--thread); color: var(--thread); border-style: dashed; }
+.tier.danger::before { border-color: var(--thread); background: var(--thread); color: var(--on-thread); }
+.tier:not(:last-child)::after { content: ""; position: absolute; left: 15px; top: 38px; bottom: -14px; border-left: 2px dotted var(--line); }
+.tier h4 { margin: 4px 0 0; font: 600 17px/1.3 var(--body); display: flex; align-items: center; gap: 8px; }
+.tier-n { font-size: 13px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tier .fd { margin-top: 2px; }
+.tier ul.ready { margin-top: 8px; }
+@media (max-width: 640px) { .tier { padding-left: 40px; } .tier::before { width: 28px; height: 28px; font-size: 14px; } .tier:not(:last-child)::after { left: 13px; top: 34px; } }
+
+/* ---------- shopping list ---------- */
+.wallet { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px 28px; align-items: center; margin-top: 16px; padding: 18px 20px;
+  border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+.w-big b { display: block; font: 600 46px/1 var(--body); font-variant-numeric: tabular-nums; }
+.w-big span { display: block; font-size: 14px; color: var(--muted); max-width: 22ch; margin-top: 4px; }
+.w-bar .bar.big i { background: var(--brass); }
+.w-bar .fd b { color: var(--ink); }
+.shops { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; margin-top: 16px; align-items: start; }
+.shop { border: 1px solid var(--line); background: var(--panel); border-radius: 14px; padding: 16px 18px; min-width: 0; }
+.shop-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.shop-head h3 { font-size: 22px; line-height: 1.1; }
+.shop-sum { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.shop-sum b { color: var(--ink); font-size: 16px; }
+ul.buys { list-style: none; margin: 10px 0 0; padding: 0; }
+.buy { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 10px 0; border-top: 1px solid var(--line); }
+.buy .mk { width: 10px; height: 10px; transform: rotate(45deg); margin: 7px 0 0 3px; border: 2px solid var(--muted); }
+.buy.done .mk { background: var(--brass); border-color: var(--brass); }
+.buy.done .buy-main, .buy.done .price { opacity: .6; }
+.buy .gate, .buy .req { margin-top: 2px; }
+.price { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.buy.now .price { color: var(--brass); }
+.qopt.k-shop .qk { transform: none; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--brass); background: none; }
+@media (max-width: 640px) {
+  .wallet { grid-template-columns: minmax(0, 1fr); }
+  .w-big b { font-size: 40px; }
+  .shops { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- since last time ---------- */
+.since { margin-top: 18px; padding: 18px 20px; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--brass) 45%, var(--line));
+  background: linear-gradient(135deg, var(--brass-soft), var(--panel) 70%); }
+.since.quiet, .since.first { background: var(--panel); border-color: var(--line); }
+.since-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 14px; flex-wrap: wrap; }
+.since-head h3 { font-size: 22px; }
+.since-when { font-size: 14px; color: var(--muted); }
+.since-big { margin: 6px 0 0; font-size: 16px; color: var(--muted); }
+.since-big b { font: 600 34px/1 var(--body); color: var(--ink); margin-right: 4px; font-variant-numeric: tabular-nums; }
+ul.since-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 6px 20px; }
+ul.since-list li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; min-width: 0; }
+ul.since-list a { font-weight: 600; color: var(--ink); text-decoration-color: var(--brass); text-underline-offset: 3px; }
+ul.since-list a:hover { color: var(--thread); }
+details.since-log { margin-top: 12px; }
+details.since-log > summary, details.sl-more > summary { cursor: pointer; font-weight: 600; color: var(--thread); font-size: 14px; width: fit-content; }
+details.since-log ol { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+details.since-log li { display: grid; grid-template-columns: 130px 120px minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; font-size: 14px; }
+.sl-when { color: var(--muted); font-variant-numeric: tabular-nums; }
+.sl-bar { height: 8px; border-radius: 4px; background: var(--track); overflow: hidden; }
+.sl-bar i { display: block; height: 100%; background: var(--brass); }
+.sl-what b { color: var(--ink); }
+details.sl-more { grid-column: 1 / -1; }
+details.sl-more:not([open]) { grid-column: auto; }
+@media (max-width: 640px) {
+  details.since-log li { grid-template-columns: minmax(0, 1fr) 90px; }
+  .sl-what { grid-column: 1 / -1; }
+}
+.since + .cat-head { margin-top: 28px; }
+
+/* ---------- first visit, update notice ---------- */
+.demo-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: 18px; padding: 14px 18px;
+  border-radius: 14px; border: 1px solid color-mix(in srgb, var(--thread) 45%, var(--line)); background: var(--thread-soft); }
+.demo-bar p { margin: 0; flex: 1 1 360px; font-size: 15px; }
+.db-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.db-actions a { color: var(--thread); font-weight: 600; }
+.toast.update { pointer-events: auto; align-items: flex-start; }
+.toast.update .tmk { margin-top: 6px; background: var(--thread); }
+.t-act { display: flex; gap: 8px; margin-top: 10px; }
+.t-act .btn { min-height: 40px; padding: 8px 16px; font-size: 14px; }
+
+/* ---------- wishes ---------- */
+.wprog { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 6px; font-size: 14px; color: var(--muted); }
+.wprog b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.wprog .ok b { color: var(--brass); }
+.wreward { margin-top: 4px; font-size: 14px; color: var(--muted); }
+.wreward b { color: var(--ink); font-weight: 600; }
+.wreward a { color: var(--brass); font-weight: 600; }
+
+/* ---------- Hollow Knight: danger in red, soul blue for progress ---------- */
+.chip.req, .chip.fight { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 60%, var(--line)); }
+.chip.danger { color: #fff; background: var(--danger); border-color: var(--danger); }
+.item .warn, .need.no { color: var(--danger); border-color: var(--danger); }
+.pip.bad { border-color: var(--danger); background: var(--danger-soft); }
+.fwarn { background: var(--danger-soft); }
+.tier.fight::before { border-color: var(--danger); color: var(--danger); }
+.tier.danger::before { border-color: var(--danger); background: var(--danger); color: #fff; }
+.place::before, .area-name::before, .ac-n::before, .fgrid.spots .fcard h3::before, .qopt.k-area .qk { background: var(--thread); }
 
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <div class="brand">
-      <div class="brand-row"><svg class="logo" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="100 100 824 824">
+<header class="band head">
+  <svg class="silk" viewBox="0 0 1200 260" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path d="M-20 196 C 180 120, 320 250, 520 170 S 860 60, 1040 140 S 1180 210, 1240 150" fill="none" stroke="currentColor" stroke-width="2"/>
+    <path d="M-20 222 C 220 170, 360 262, 600 206 S 900 120, 1240 190" fill="none" stroke="currentColor" stroke-width="1" opacity=".5"/>
+  </svg>
+  <div class="inner">
+    <div class="appbar">
+      <a class="brand" href="#next"><svg class="logo" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="100 100 824 824">
 <defs>
 <linearGradient id="shtBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgb(34, 46, 72)"/><stop offset="1" stop-color="rgb(9, 12, 22)"/></linearGradient>
 <linearGradient id="shtBrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgb(176, 214, 246)"/><stop offset="1" stop-color="rgb(84, 136, 204)"/></linearGradient>
@@ -299,31 +581,46 @@ ul.ready li { min-width: 0; display: flex; flex-wrap: wrap; gap: 2px 8px; align-
 <circle cx="512" cy="512" r="262" fill="none" stroke="rgb(40, 54, 82)" stroke-width="58"/>
 <path d="M512 250 A262 262 0 1 1 285.1 381.0" fill="none" stroke="url(#shtBrass)" stroke-width="58" stroke-linecap="round"/>
 <path d="M512 362 L662 512 L512 662 L362 512 Z" fill="url(#shtRed)"/>
-</svg><h1>Steel Heart Tracker <span class="game">Hollow Knight</span></h1></div>
-      <span class="thread"></span>
-      <p>Everything Hollow Knight counts toward completion (112% at most), checked against your save. Steel Heart needs 100% and any ending in Steel Soul mode, without dying.</p>
-    </div>
-    <div class="load">
-      <div class="btns">
-        <button class="btn" id="install" type="button" hidden>Install app</button>
-        <button class="btn" id="reopen" type="button" hidden>Reopen last save</button>
-        <button class="btn primary" id="open" type="button">Open save file</button>
+</svg><span class="title"><h1>Steel Heart Tracker</h1><span class="game">Hollow Knight</span></span></a>
+      <div class="load">
+        <div class="btns">
+          <button class="btn" id="install" type="button" hidden>Install app</button>
+          <button class="btn" id="reopen" type="button" hidden>Reopen last save</button>
+          <button class="btn primary" id="open" type="button">Open save file</button>
+        </div>
+        <div class="status" id="status"></div>
+        <div class="status" id="install-hint" hidden>To install it as an app: in Safari choose <b>File › Add to Dock</b>.</div>
+        <input type="file" id="file" accept=".dat,.json" multiple hidden>
       </div>
-      <div class="status" id="status"></div>
-      <div class="status" id="install-hint" hidden>To install it as an app: in Safari choose <b>File › Add to Dock</b>.</div>
-      <input type="file" id="file" accept=".dat,.json" multiple hidden>
     </div>
-  </header>
-
-  <div class="drop" id="drop">
-    <div><strong>Drop a save here</strong> or use Open save file. Pick your slot, <code>user1.dat</code> to <code>user4.dat</code>, and also <code>shared.dat</code> from the same folder (Ctrl- or Cmd-click to pick both): it holds the achievements your account has unlocked. The files stay on your computer: they are read in this page and never uploaded.
-      <span id="live-note" hidden> In this browser the page keeps watching the files, updates while you play, pops up new achievements, and remembers the files for next time.</span></div>
-    <div style="display:flex;flex-direction:column;gap:6px;min-width:0">
-      <div class="path" id="path-win"><span>Windows</span><code>%USERPROFILE%\AppData\LocalLow\Team Cherry\Hollow Knight</code><button class="copy" type="button">Copy</button></div>
-      <div class="path" id="path-mac"><span>Mac</span><code>~/Library/Application Support/unity.Team Cherry.Hollow Knight</code><button class="copy" type="button">Copy</button></div>
-      <div>Paste the path into the file dialog (Windows: the address bar; Mac: press Cmd+Shift+G). The saves are right in that folder.</div>
+    <div class="hero">
+      <div class="ring" id="ring"></div>
+      <div class="hero-side">
+        <ol class="conds" id="conds"></ol>
+        <a class="lk wiki-ach" href="https://hollowknight.wiki/w/Achievements_(Hollow_Knight)" target="_blank" rel="noopener">Steel Heart on the wiki ↗</a>
+      </div>
+      <div class="scale" id="scale"></div>
     </div>
+    <details class="counts" id="counts" open><summary>Every category in numbers</summary><ul class="gauges" id="gauges"></ul></details>
   </div>
+</header>
+<div class="wrap">
+  <div class="demo-bar" id="demo-bar" hidden>
+    <p><b>This is an example save.</b> Everything on this page is a made-up Steel Soul run. Open your own save to see your progress; it stays on your computer.</p>
+    <div class="db-actions"><button class="btn primary" type="button" id="demo-open">Open your save</button><a href="#drop" id="demo-help">Where is my save?</a></div>
+  </div>
+  <details class="drop" id="drop" open>
+    <summary>Where are my save files?</summary>
+    <div class="drop-body">
+      <div><strong>Drop a save here</strong> or use Open save file. Pick your slot, <code>user1.dat</code> to <code>user4.dat</code>, and also <code>shared.dat</code> from the same folder (Ctrl- or Cmd-click to pick both): it holds the achievements your account has unlocked. The files stay on your computer: they are read in this page and never uploaded.
+        <span id="live-note" hidden> In this browser the page keeps watching the files, updates while you play, pops up new achievements, and remembers the files for next time.</span></div>
+      <div class="paths">
+        <div class="path" id="path-win"><span>Windows</span><code>%USERPROFILE%\AppData\LocalLow\Team Cherry\Hollow Knight</code><button class="copy" type="button">Copy</button></div>
+        <div class="path" id="path-mac"><span>Mac</span><code>~/Library/Application Support/unity.Team Cherry.Hollow Knight</code><button class="copy" type="button">Copy</button></div>
+        <div>Paste the path into the file dialog (Windows: the address bar; Mac: press Cmd+Shift+G). The saves are right in that folder.</div>
+      </div>
+    </div>
+  </details>
   <div class="macpick" id="macpick" hidden>
     <div class="mp-top"><h3>Open your save on a Mac</h3><button class="mp-x" id="mp-close" type="button" aria-label="Close">×</button></div>
     <p class="mp-why">Chrome and Edge never let a web page open files inside <code>~/Library</code>, where the game keeps its saves. Pick one of these instead:</p>
@@ -348,31 +645,29 @@ ul.ready li { min-width: 0; display: flex; flex-wrap: wrap; gap: 2px 8px; align-
   <div class="slots" id="slots" hidden></div>
   <div class="banner" id="banner" hidden></div>
 
-  <div class="grid">
-    <aside class="rail">
-      <div class="ring" id="ring"></div>
-      <div><h3 class="rail-h">STEEL HEART <a class="lk" href="https://hollowknight.wiki/w/Achievements_(Hollow_Knight)" target="_blank" rel="noopener">Achievements on the wiki ↗</a></h3><ul class="conds" id="conds" style="margin-top:10px"></ul></div>
-      <div><h3>WHAT COUNTS</h3><ul class="gauges" id="gauges" style="margin-top:10px"></ul></div>
-    </aside>
-    <main>
-      <div class="tools-bar">
-        <nav class="tabs" id="tabs" role="tablist" aria-label="Sections"></nav>
-        <div class="seg" id="filter" role="group" aria-label="Show">
-          <button type="button" data-f="missing" aria-pressed="true">To do</button>
-          <button type="button" data-f="all" aria-pressed="false">Everything</button>
-        </div>
-        <input id="q" type="search" placeholder="Search items, areas, rooms" aria-label="Search">
-        <span class="count" id="count"></span>
+  <main>
+    <div class="tools-bar">
+      <nav class="tabs" id="tabs" role="tablist" aria-label="Sections"></nav>
+      <div class="seg" id="filter" role="group" aria-label="Show">
+        <button type="button" data-f="missing" aria-pressed="true">To do</button>
+        <button type="button" data-f="all" aria-pressed="false">Everything</button>
       </div>
-      <div id="ledger"></div>
-    </main>
-  </div>
+      <div class="qwrap">
+        <input id="q" type="search" placeholder="Search items, areas, rooms" aria-label="Search, then press Enter to go to the best match"
+          role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="qlist" autocomplete="off" enterkeyhint="go">
+        <ul id="qlist" role="listbox" aria-label="Matches" hidden></ul>
+      </div>
+      <span class="count" id="count"></span>
+    </div>
+    <div id="ledger"></div>
+  </main>
 
   <footer>
     Built from the game's own code (version 1.5): completion = 40 charms + 15 bosses + 7 Warrior Dreams + 3 Dreamers + 3 Colosseum trials + spells + nail arts + equipment (2% each) + Dream Nail, Awoken Dream Nail and the Seer + nail upgrades + whole masks + whole soul vessels + Grimm + Godtuner and Pantheons 1-4 = 112% at most. Where-to-find hints are summarised from the community wiki and guides and may be imprecise. A hollow diamond with a dashed edge means the save does not record that one on its own; the category total above it is still exact.
     Fan-made and not affiliated with Team Cherry. <a href="https://github.com/E-Otgonbayar/hk-steel-heart-tracker">Source and install guide on GitHub</a>.
   </footer>
 </div>
+<button class="totop" id="totop" type="button" aria-label="Back to the top" hidden>↑ Top</button>
 <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
 <script>
 /* ---------- Hollow Knight save reader (no libraries) ----------
@@ -5236,6 +5531,7 @@ function evaluate(save) {
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
 const state = { slots: [], active: -1, filter: 'missing', q: '', sample: true, timer: 0, open: new Set(),
+  shut: new Set(),
   record: null, achPrev: {}, fresh: new Set() };
 try { const f = localStorage.getItem('hkshk-filter'); if (f === 'all' || f === 'missing') state.filter = f; } catch (e) {}
 
@@ -5314,10 +5610,129 @@ function toast(title, text) {
   setTimeout(() => t.remove(), 7600);
 }
 
+// A lasting notice with a Reload button when a new version of the site is ready.
+function showUpdate() {
+  if ($('#update-toast')) return;
+  const t = document.createElement('div');
+  t.className = 'toast update';
+  t.id = 'update-toast';
+  const files = state.slots.some(s => s.handle);
+  t.innerHTML = `<span class="tmk" aria-hidden="true"></span><div><div class="tt">New version ready</div>
+    <div class="td">Reload to get it.${files ? ' Your save reopens with one click.' : ''}</div>
+    <div class="t-act"><button class="btn primary" type="button" id="update-go">Reload</button><button class="btn" type="button" id="update-later">Later</button></div></div>`;
+  $('#toasts').appendChild(t);
+  $('#update-go').addEventListener('click', () => location.reload());
+  $('#update-later').addEventListener('click', () => t.remove());
+}
+
+/* ---------- since last time ---------- */
+// For each save (by file name) this browser keeps what was collected the last time the page saw it, and a short log of
+// earlier visits. Nothing leaves the browser. A save that suddenly lost many things or play time is treated as a
+// different save (another account's user1.dat, a restored backup) and starts fresh.
+const PROG_KEY = 'hkshk-progress';
+const progress = { base: {}, rec: {}, sid: Date.now() };
+// open or closed state of a fold, by key, with a default when the user has not touched it
+const foldAttr = (key, dflt) => ` data-key="${key}"${state.open.has(key) || (dflt && !state.shut.has(key)) ? ' open' : ''}`;
+function snapOf(m) {
+  const got = m.cats.flatMap(k => k.items).filter(i => i.status === true).map(i => i.key);
+  // achievements as this save alone shows them: shared.dat is account-wide and would look like progress
+  evalAchievements(m, null).filter(a => a.got).forEach(a => got.push('ach:' + a.id));
+  // A fingerprint: the game appends each room to scenesVisited the first time you enter it, so the first few
+  // stay the same for one save over time and differ between two runs.
+  const fp = { v: (m.c.pd.scenesVisited || []).slice(0, 6) };
+  return { at: Date.now(), pct: Math.round(m.total), play: Math.round(m.c.num('playTime')), got, fp };
+}
+const sameRun = (a, b) => !a || !b || ['v'].every(k => {
+  const x = a[k] || [], y = b[k] || [], n = Math.min(x.length, y.length);
+  return x.slice(0, n).join('|') === y.slice(0, n).join('|');
+});
+function trackProgress(slot) {
+  if (state.sample || !slot || !slot.model) return null;
+  const now = snapOf(slot.model), have = new Set(now.got);
+  let db = {};
+  try { db = JSON.parse(localStorage.getItem(PROG_KEY) || '{}') || {}; } catch (e) { db = {}; }
+  // Up to 4 saves can share a file name (a restored backup, a second computer): keep each apart and
+  // continue the one this save fits (nothing much lost, no play time lost).
+  let recs = db[slot.name];
+  recs = Array.isArray(recs) ? recs : recs ? [recs] : [];
+  const fits = r => r && r.last && sameRun(r.last.fp, now.fp) && r.last.got.filter(k => !have.has(k)).length <= 5 && now.play + 60 >= r.last.play;
+  const prev = progress.rec[slot.name];
+  let rec = recs.find(r => prev && r.born === prev.born && fits(r))
+    || recs.filter(fits).sort((x, y) => y.last.at - x.last.at)[0];
+  if (!rec) {
+    rec = { born: now.at, log: [] };
+    recs = [rec, ...recs.sort((x, y) => ((y.last || {}).at || 0) - ((x.last || {}).at || 0))].slice(0, 4);
+  }
+  if (!rec.born) rec.born = rec.last ? rec.last.at : now.at;
+  const key = slot.name + '|' + rec.born;
+  if (!(key in progress.base)) progress.base[key] = rec.last || null;      // how it stood when this visit began
+  progress.rec[slot.name] = rec;
+  const base = progress.base[key];
+  const had = new Set(base ? base.got : []);
+  const gained = base ? now.got.filter(k => !had.has(k)) : [];
+  if (gained.length) {
+    const entry = { sid: progress.sid, from: base.at, to: now.at, pctFrom: base.pct, pctTo: now.pct, playFrom: base.play, playTo: now.play, gained };
+    const i = rec.log.findIndex(e => e.sid === progress.sid);
+    if (i >= 0) rec.log[i] = entry; else rec.log.push(entry);
+    rec.log = rec.log.slice(-30);
+  }
+  rec.last = now;
+  db[slot.name] = recs;
+  try { localStorage.setItem(PROG_KEY, JSON.stringify(db)); } catch (e) { /* storage full or blocked: show this visit only */ }
+  return { base, now, gained, log: rec.log.filter(e => e.sid !== progress.sid).reverse() };
+}
+
+const fmtPlay = sec => { const t = Math.round(sec / 60), h = Math.floor(t / 60), mn = t % 60; return h ? `${h} h ${String(mn).padStart(2, '0')} m` : `${mn} m`; };
+const fmtWhen = t => new Date(t).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+function ago(t) {
+  const d = (Date.now() - t) / 1000;
+  if (d < 90) return 'just now';
+  if (d < 3600) return `${Math.round(d / 60)} minutes ago`;
+  if (d < 86400 * 1.5) return `${Math.round(d / 3600)} hours ago`;
+  return `${Math.round(d / 86400)} days ago`;
+}
+
+// Names for what was gained: items with their region when the name is shared (Mask Shard), bosses, achievements.
+function gainedList(m, keys, max) {
+  const items = new Map(m.cats.flatMap(k => k.items).map(i => [i.key, i]));
+  const ach = new Map((m.ach || []).map(a => ['ach:' + a.id, a]));
+  const shown = keys.slice(0, max).map(k => {
+    const it = items.get(k), a = ach.get(k);
+    if (it) {
+      const r = regionsOf(it.area || it.region)[0];
+      const kind = it.cat === 'bosses' ? 'Boss' : CAT_LABEL[it.cat];
+      return `<li><a href="#${rowId(it)}" data-goto="${esc(rowId(it))}">${esc(it.name)}</a>${kind && kind !== it.name ? `<span class="rmeta">${esc(kind)}</span>` : ''}${r ? `<span class="rmeta">${esc(r)}</span>` : ''}</li>`;
+    }
+    if (a) return `<li><a href="#ach-${esc(a.id.toLowerCase())}" data-goto="ach-${esc(a.id.toLowerCase())}">${esc(a.name)}</a><span class="rmeta">Achievement</span></li>`;
+    return '';
+  }).join('');
+  return `<ul class="since-list">${shown}</ul>${keys.length > max ? `<p class="fd">…and ${keys.length - max} more.</p>` : ''}`;
+}
+
+function renderSince(m) {
+  const slot = state.slots[state.active], pr = slot && slot.progress;
+  if (!pr) return '';
+  if (!pr.base) return `<div class="since first"><p class="fd"><b>Progress log is on.</b> This browser now remembers this save. Next time you open it, you’ll see here what you collected in between, session by session.</p></div>`;
+  const log = pr.log;
+  const logHtml = log.length ? `<details class="since-log"${foldAttr('since-log')}><summary>Earlier sessions (${log.length})</summary><ol>${log.map(e => `<li>
+      <span class="sl-when">${esc(fmtWhen(e.to))}</span>
+      <span class="sl-bar" title="${e.pctTo}%"><i style="width:${(100 * e.pctTo / MAX_PCT).toFixed(1)}%"></i></span>
+      <span class="sl-what"><b>+${e.gained.length}</b> · ${e.pctFrom}% → ${e.pctTo}%${e.playTo > e.playFrom ? ` · ${fmtPlay(e.playTo - e.playFrom)} played` : ''}</span>
+      <details class="sl-more"${foldAttr('sl-' + e.sid)}><summary>What</summary>${gainedList(m, e.gained, 30)}</details></li>`).join('')}</ol></details>` : '';
+  const played = pr.now.play - pr.base.play;
+  if (!pr.gained.length) return `<div class="since quiet"><div class="since-head"><h3>Since last time</h3><span class="since-when">${esc(fmtWhen(pr.base.at))} · ${esc(ago(pr.base.at))}</span></div>
+      <p class="fd">Nothing new on this save since then.${log[0] ? ` Last session (${esc(fmtWhen(log[0].to))}) you got ${log[0].gained.length} ${log[0].gained.length === 1 ? 'thing' : 'things'}, ${log[0].pctFrom}% → ${log[0].pctTo}%.` : ''}</p>${logHtml}</div>`;
+  return `<div class="since"><div class="since-head"><h3>Since last time</h3>
+      <span class="since-when">${esc(fmtWhen(pr.base.at))} · ${esc(ago(pr.base.at))}${played > 30 ? ` · ${fmtPlay(played)} played` : ''}</span></div>
+    <p class="since-big"><b>+${pr.gained.length}</b> ${pr.gained.length === 1 ? 'thing' : 'things'}${pr.now.pct !== pr.base.pct ? ` · completion ${pr.base.pct}% → ${pr.now.pct}%` : ''}</p>
+    ${gainedList(m, pr.gained, 14)}${logHtml}</div>`;
+}
+
 function render() {
   const slot = state.slots[state.active];
   const m = slot.model;
   m.ach = evalAchievements(m, state.record);
+  SEARCH_IDX.delete(m);                            // achievement marks may have changed
   // Pop a notice for every achievement that appeared since the last read of this slot (live watching).
   const got = new Set(m.ach.filter(a => a.got).map(a => a.id));
   const ctx = slot.name + '|' + (state.record ? state.record.name : '');
@@ -5329,6 +5744,8 @@ function render() {
     }
   }
   state.achPrev[ctx] = got;
+  slot.progress = trackProgress(slot);
+  $('#demo-bar').hidden = !state.sample;
   renderSlots();
   renderRail(m);
   renderLedger(m);
@@ -5347,17 +5764,14 @@ function renderSlots() {
     `<button class="slot" type="button" data-i="${i}" aria-pressed="${i === state.active}">${esc(slotLabel(s))}</button>`).join('');
 }
 
+// Short names for the thread scale in the header.
+const SCALE_NAME = { equipment: 'Equipment', spells: 'Spells', arts: 'Arts', dream: 'Dream', charms: 'Charms', masks: 'Masks',
+  vessels: 'Vessels', nail: 'Nail', bosses: 'Bosses', dreamers: 'Dreamers', warriors: 'Warriors', colosseum: 'Colosseum', grimm: 'Grimm', godhome: 'Godhome' };
+
 function renderRail(m) {
-  const pct = Math.min(100, m.total);
-  const C = 2 * Math.PI * 84;
-  $('#ring').innerHTML = `
-    <svg viewBox="0 0 190 190" aria-hidden="true">
-      <circle cx="95" cy="95" r="84" fill="none" stroke="var(--line)" stroke-width="8"/>
-      <circle cx="95" cy="95" r="84" fill="none" stroke="${pct >= 100 ? 'var(--steel)' : 'var(--brass)'}" stroke-width="8"
-        stroke-linecap="round" stroke-dasharray="${C.toFixed(2)}" stroke-dashoffset="${(C * (1 - pct / 100)).toFixed(2)}"/>
-    </svg>
-    <div class="ring-center"><div class="num">${Math.round(m.total)}<small>%</small></div>
-      <div class="sub">of 100% needed<br>(${MAX_PCT}% is the most)${Math.round(m.stored) !== Math.round(m.total) && m.stored ? `<br>game’s last count: ${Math.round(m.stored)}%` : ''}</div></div>`;
+  const left = 100 - Math.round(m.total);
+  $('#ring').innerHTML = `<div class="num">${Math.round(m.total)}<small>%</small></div>
+    <div class="sub">completion · ${MAX_PCT}% is the most${Math.round(m.stored) !== Math.round(m.total) && m.stored ? ` · game’s last count ${Math.round(m.stored)}%` : ''}</div>`;
 
   const steel = m.perm === 1 ? ['ok', 'Steel Soul save, alive', 'One real death ends the run. Dream fights (Warrior Dreams, dream bosses, Godhome) are safe; the White Palace and the Radiance are not.']
     : m.perm === 2 ? ['bad', 'Steel Soul save, shattered', 'This run died. It can’t earn Steel Heart any more.']
@@ -5378,19 +5792,203 @@ function renderRail(m) {
   $('#conds').innerHTML = conds.map(([k, t, d]) =>
     `<li class="cond"><span class="pip ${k}"></span><div><div class="t">${esc(t)}</div><div class="d">${esc(d)}</div></div></li>`).join('');
 
-  const gauge = (href, name, val, w, full) => `<li class="gauge${full ? ' full' : ''}"><a href="#${href}"><span class="gname">${esc(name)}</span>
-      <span class="gval">${val}</span><span class="bar"><i style="width:${Math.min(100, w).toFixed(1)}%"></i></span></a></li>`;
-  $('#gauges').innerHTML = m.cats.map(k => gauge(k.id, k.title + (k.helper ? ' (helper)' : ''), `${k.count} / ${k.max}`, 100 * k.count / k.max, k.full)).join('')
-    + gauge('dream', 'Essence', `${m.essence} / 2400`, 100 * m.essence / 2400, m.essence >= 2400 || m.c.flag('mothDeparted'))
-    + (() => { const a = m.ach || [], d = a.filter(x => x.got).length; return gauge('achievements', 'Achievements', `${d} / ${a.length}`, 100 * d / Math.max(1, a.length), d === a.length); })();
+  // The thread: your total on a 0–112% line with a mark at Steel Heart's 100%; under it one segment per category,
+  // as wide as it is worth, filled as far as you have it. fitScale() hides labels that don't fit.
+  const segs = m.cats.filter(k => k.pctMax > 0);
+  const at = v => (100 * Math.min(Math.max(v, 0), MAX_PCT) / MAX_PCT).toFixed(2);
+  const togo = left > 0 ? `${left}% to go` : '';
+  $('#scale').innerHTML = `<div class="total" role="img" aria-label="${Math.round(m.total)}% of ${MAX_PCT}%. Steel Heart needs 100%.">
+      <i style="width:${at(m.total)}%"></i>${togo ? `<span class="togo" style="left:${at(m.total)}%">${togo}</span>` : ''}</div>
+    <div class="track">${segs.map(k => {
+      const got = Math.max(0, k.pct), rest = k.pctMax - got;
+      const tip = `${k.title}: ${k.count} of ${k.max} ${k.unit}, ${got} of ${k.pctMax}%${rest ? ` · ${rest}% left` : ' · done'}`;
+      return `<a class="stitch${k.full ? ' full' : ''}" href="#${k.id}" style="flex:${k.pctMax} 1 0;--n:${k.pctMax}" data-tip="${esc(tip)}" aria-label="${esc(tip)}">
+        <i style="width:${(100 * got / k.pctMax).toFixed(1)}%"></i><span>${esc(SCALE_NAME[k.id] || k.title)}</span></a>`;
+    }).join('')}</div>
+    <div class="bell" style="left:${at(100)}%"><span>Steel Heart 100%</span></div>
+    <p class="readout" id="readout">${SCALE_HINT}</p>`;
+  requestAnimationFrame(fitScale);
+
+  const gauge = (href, name, val, w, full, note) => `<li class="gauge${full ? ' full' : ''}"><a href="#${href}"><span class="gname">${esc(name)}</span>
+      <span class="gval">${val}</span><span class="bar"><i style="width:${Math.min(100, w).toFixed(1)}%"></i></span>
+      <span class="gnote">${full ? 'Done' : esc(note)}</span></a></li>`;
+  const a = m.ach || [], ad = a.filter(x => x.got).length;
+  $('#gauges').innerHTML = m.cats.map(k => gauge(k.id, k.title, `${k.count} / ${k.max}`, 100 * k.count / k.max, k.full,
+      k.helper ? 'Helper, not part of completion' : `${k.pctMax - Math.max(0, k.pct)}% left of ${k.pctMax}%`)).join('')
+    + gauge('dream', 'Essence', `${m.essence} / 2400`, 100 * m.essence / 2400, m.essence >= 2400 || m.c.flag('mothDeparted'), `${Math.max(0, 2400 - m.essence)} more for the Seer`)
+    + gauge('achievements', 'Achievements', `${ad} / ${a.length}`, 100 * ad / Math.max(1, a.length), ad === a.length, `${a.length - ad} left`);
+}
+
+const SCALE_HINT = `Each piece is one category, as wide as the % it is worth. ${matchMedia('(pointer: coarse)').matches ? 'Tap' : 'Click'} one to open its list.`;
+
+// Hide labels that don't fit their segment, the "to go" label if the gap is too small, and draw a notch per 1%
+// only when there is room for it (segments are sized by %, so one check covers them all).
+function fitScale() {
+  const sc = $('#scale'), track = sc && sc.querySelector('.track');
+  if (!track || !track.clientWidth) return;
+  track.querySelectorAll('.stitch').forEach(st => {
+    const sp = st.querySelector('span');
+    st.classList.remove('tight');
+    if (sp.scrollWidth + 8 > st.clientWidth) st.classList.add("tight");
+  });
+  track.classList.toggle('notched', track.clientWidth / MAX_PCT >= 8);
+  const tg = sc.querySelector('.togo'), bell = sc.querySelector('.bell');
+  if (tg && bell) {
+    tg.hidden = false;
+    const room = bell.getBoundingClientRect().left - tg.getBoundingClientRect().left;
+    tg.hidden = tg.offsetWidth + 16 > room;
+  }
 }
 
 function matches(it) {
   if (state.filter === 'missing' && it.status === true) return false;
   if (!state.q) return true;
   const g = it.guide ? [(it.guide.steps || []).join(' '), it.guide.other, it.guide.tip].join(' ') : '';
-  const hay = [it.name, it.area, it.room, it.how, it.source, it.warn, g].join(' ').toLowerCase();
-  return state.q.toLowerCase().split(/\s+/).every(w => hay.includes(w));
+  const hay = [it.name, it.area, it.room, it.how, it.source, it.warn, g].join(' ');
+  return hit(hay);
+}
+
+/* ---------- search ---------- */
+// Fold text for matching: no case, accents, apostrophes or punctuation ("Hunter’s March" = "hunters march").
+const fold = x => String(x || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’'`]/g, '')
+  .toLowerCase().replace(/[^a-z0-9%]+/g, ' ').trim();
+function hit(hay) {
+  const h = fold(hay), words = fold(state.q).split(' ').filter(Boolean);
+  return words.length > 0 && words.every(w => h.includes(w));
+}
+
+// Everything the search box can jump to: items, endings, achievements, merchants, areas and the sections themselves.
+const SEARCH_IDX = new WeakMap();
+function searchIndex(m) {
+  if (SEARCH_IDX.has(m)) return SEARCH_IDX.get(m);
+  const out = [];
+  const tabName = id => ((TABS.find(t => t.id === id) || {}).label || '') + ' tab';
+  for (const k of m.cats) {
+    const tab = TAB_OF_CAT[k.id];
+    out.push({ kind: 'section', name: k.title, target: k.id, tab, meta: `${tabName(tab)} · ${k.count} / ${k.max}` });
+    for (const it of k.items) out.push({ kind: 'item', name: it.name, area: it.area || '', meta: CAT_LABEL[it.cat] || k.title,
+      done: it.status === true, key: it.key, target: rowId(it), tab, extra: [it.room, it.how].join(' ') });
+  }
+  m.endings.forEach(e => out.push({ kind: 'item', name: e.name, area: '', meta: 'Ending', done: e.status === true, key: e.key, target: rowId(e), tab: 'bosses', extra: e.how || '' }));
+  (m.ach || []).forEach(a => out.push({ kind: 'item', name: a.name, area: '', meta: 'Achievement', done: !!a.got,
+    target: 'ach-' + a.id.toLowerCase(), tab: 'achievements', extra: a.desc }));
+  shopList(m).merchants.forEach(mc => out.push({ kind: 'shop', name: mc.name, area: mc.home, target: mc.slug, tab: 'shops',
+    meta: `Merchant · ${mc.todo.length ? `${mc.todo.length} to buy, ${fmt(mc.left)} Geo` : 'all bought'}` }));
+  areaList(m).forEach(a => out.push({ kind: 'area', name: a.name, area: '', target: a.name, tab: 'areas',
+    meta: `Area · ${a.left ? `${a.left} left${a.ready ? `, ${a.ready} you can get now` : ''}` : 'all done'}` }));
+  [['focus', 'What to focus on next', 'next'], ['endings', 'Endings', 'bosses'], ['achievements', 'Achievements', 'achievements']]
+    .forEach(([target, name, tab]) => out.push({ kind: 'section', name, target, tab, meta: tabName(tab) }));
+  out.forEach(e => { e.fn = fold(e.name); e.fa = fold(e.area); e.fx = fold(e.meta + ' ' + (e.extra || '')); });
+  SEARCH_IDX.set(m, out);
+  return out;
+}
+
+// One typo allowed in a word of four letters or more.
+function near(a, b) {
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0, j = 0, d = 0;
+  while (i < a.length && j < b.length) {
+    if (a[i] === b[j]) { i++; j++; continue; }
+    if (++d > 1) return false;
+    if (a.length > b.length) i++; else if (b.length > a.length) j++; else { i++; j++; }
+  }
+  return d + (a.length - i) + (b.length - j) <= 1;
+}
+
+function scoreEntry(e, q, words) {
+  const n = e.fn, nw = n.split(' '), fa = ' ' + e.fa, fx = ' ' + e.fx;
+  const word = (h, w) => h.includes(' ' + w);   // a word that starts with w
+  let s = 0;
+  if (n === q) s = 100;
+  else if (n.startsWith(q)) s = 90;
+  else if (words.every(w => nw.some(x => x.startsWith(w)))) s = 80;
+  else if (n.includes(q)) s = 70;
+  else if (words.every(w => n.includes(w))) s = 60;
+  else if (words.every(w => n.includes(w) || word(fa, w))) s = 45;
+  else if (words.every(w => n.includes(w) || word(fa, w) || word(fx, w))) s = 25;
+  else if (words.every(w => w.length >= 4 ? nw.some(x => near(w, x.slice(0, w.length + 1)) || near(w, x)) : nw.some(x => x.startsWith(w)))) s = 18;
+  if (!s) return 0;
+  return s + (e.kind !== 'item' ? 6 : 0) - (e.done ? 4 : 0);
+}
+
+function suggest(qRaw) {
+  const q = fold(qRaw), words = q.split(' ').filter(Boolean);
+  if (!q || !state.slots[state.active]) return [];
+  return searchIndex(state.slots[state.active].model)
+    .map(e => [scoreEntry(e, q, words), e]).filter(x => x[0] > 0)
+    .sort((a, b) => b[0] - a[0] || a[1].name.length - b[1].name.length)
+    .slice(0, 8).map(x => x[1]);
+}
+
+// Mark the typed words inside a name.
+function markName(name, qRaw) {
+  let html = esc(name);
+  fold(qRaw).split(' ').filter(w => w.length > 1).forEach(w => {
+    const i = html.toLowerCase().indexOf(w);
+    if (i >= 0 && !/<[^>]*$/.test(html.slice(0, i))) html = html.slice(0, i) + '<mark>' + html.slice(i, i + w.length) + '</mark>' + html.slice(i + w.length);
+  });
+  return html;
+}
+
+const sug = { list: [], active: -1 };
+function renderSuggest() {
+  const box = $('#qlist'), q = $('#q').value.trim();
+  sug.list = suggest(q);
+  sug.active = sug.list.length ? 0 : -1;
+  if (!q) return closeSuggest();
+  const fine = matchMedia('(pointer: fine)').matches;
+  box.innerHTML = (sug.list.length ? sug.list.map((e, i) => {
+    const p = splitPlace(e.area);
+    const meta = esc(e.meta) + (p ? ` · <b>${esc(p[0])}</b>${p[1] ? ' ' + esc(p[1]) : ''}` : '') + (e.done ? ' · <span class="qdone">collected</span>' : '');
+    return `<li role="option" id="qo-${i}" class="qopt k-${e.kind}${e.done ? ' done' : ''}" data-i="${i}" aria-selected="${i === sug.active}">
+      <span class="qk" aria-hidden="true"></span><span class="qt"><span class="qn">${markName(e.name, q)}</span><span class="qm">${meta}</span></span>
+      <span class="qgo" aria-hidden="true">${e.kind === 'item' ? 'Go' : 'Open'}</span></li>`;
+  }).join('') : `<li class="qnone">No item or section is called “${esc(q)}”. The list below shows anything that mentions it.</li>`)
+    + (fine && sug.list.length ? '<li class="qfoot" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> choose · <kbd>Enter</kbd> go there · <kbd>Esc</kbd> close</li>' : '');
+  box.hidden = false;
+  $('#q').setAttribute('aria-expanded', 'true');
+  $('#q').setAttribute('aria-activedescendant', sug.active >= 0 ? 'qo-' + sug.active : '');
+}
+function closeSuggest() {
+  sug.list = []; sug.active = -1;
+  $('#qlist').hidden = true;
+  $('#q').setAttribute('aria-expanded', 'false');
+  $('#q').removeAttribute('aria-activedescendant');
+}
+function moveSuggest(d) {
+  if (!sug.list.length) return;
+  sug.active = (sug.active + d + sug.list.length) % sug.list.length;
+  document.querySelectorAll('#qlist .qopt').forEach((o, i) => o.setAttribute('aria-selected', i === sug.active));
+  const o = $('#qo-' + sug.active);
+  if (o) { o.scrollIntoView({ block: 'nearest' }); $('#q').setAttribute('aria-activedescendant', o.id); }
+}
+
+// Go to a suggestion: clear the search, open the right tab, show the row (switching to "Everything" if it is
+// already collected), open its guide, scroll to it and flash it.
+function goTo(e) {
+  closeSuggest();
+  if (e.kind === 'area') { $('#q').value = ''; state.q = ''; $('#q').blur(); return openArea(e.target); }
+  state.q = ''; $('#q').value = '';
+  if (e.key) state.open.add(e.key);
+  const m = state.slots[state.active].model;
+  renderLedger(m);
+  if (TABS.some(t => t.id === e.target)) { showTab(e.target, true); $('#q').blur(); return; }
+  let el = document.getElementById(e.target);
+  if (!el && e.kind === 'item' && state.filter === 'missing') {
+    state.filter = 'all';
+    try { localStorage.setItem('hkshk-filter', 'all'); } catch (err) {}
+    document.querySelectorAll('#filter button').forEach(x => x.setAttribute('aria-pressed', x.dataset.f === 'all'));
+    renderLedger(m);
+    el = document.getElementById(e.target);
+  }
+  if (!el) { showTab(e.tab, true); $('#q').blur(); return; }
+  const pane = el.closest('.tabpane');
+  if (pane) showTab(pane.dataset.tab);
+  $('#q').blur();
+  el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  if (e.kind === 'item') { el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 1800); }
+  el.setAttribute('tabindex', '-1');
+  el.focus({ preventScroll: true });
 }
 
 const rowId = it => 'it-' + String(it.key || it.name).replace(/[^a-z0-9]+/gi, '-').toLowerCase();
@@ -5418,24 +6016,256 @@ function guideBlock(it) {
     </div></details>`;
 }
 
+/* ---------- Steel Soul: how risky each thing is ---------- */
+// 0 safe (pickups, shops, dream fights), 1 a real fight, 2 the fights players find hardest.
+const HARD_TOP = new Set(['colosseum:gold', 'grimm:grimm', 'bosses:traitor', 'colosseum:silver', 'bosses:collector', 'bosses:hiveknight']);
+function danger(it) {
+  if (it.safe || !it.risk) return 0;
+  return HARD_TOP.has(it.key) ? 2 : 1;
+}
+const POWER_CATS = ['masks', 'vessels', 'nail'];
+const steelSoul = () => { const sl = state.slots[state.active]; return !!(sl && sl.model && sl.model.perm === 1); };
+const DANGER_CHIP = ['', '<span class="chip fight">real fight</span>', '<span class="chip danger">dangerous</span>'];
+const dangerChip = it => DANGER_CHIP[danger(it)];
+
+// Places: shown like a map label on the game's map, region first and the exact spot after it.
+const REGIONS = ['Dirtmouth', 'King’s Pass', 'Forgotten Crossroads', 'Greenpath', 'Fog Canyon', 'Fungal Wastes', 'City of Tears',
+  'Royal Waterways', 'Crystal Peak', 'Resting Grounds', 'Howling Cliffs', 'Ancient Basin', 'Kingdom’s Edge', 'The Hive', 'Deepnest',
+  'Queen’s Gardens', 'The Abyss', 'White Palace', 'Godhome', 'Colosseum of Fools'];
+const normPlace = x => x.replace(/[’']/g, "'").toLowerCase();
+const REGION_SET = new Set(REGIONS.map(normPlace));
+const isRegion = x => REGION_SET.has(normPlace(x.trim()));
+
+function splitPlace(str) {
+  const s = String(str || '').trim();
+  if (!s) return null;
+  const m = s.match(/^([^(,;]+?)\s*\(([^)]*)\)\s*[,;]?\s*(.*)$/);              // "Region (spot), more"
+  if (m) return [m[1], [m[2], m[3]].filter(Boolean).join(', ')];
+  const parts = s.split(/\s*[,;]\s*/);
+  if (parts.length === 2 && isRegion(parts[1]) && !isRegion(parts[0])) return [parts[1], parts[0]];   // "Spot, Region"
+  if (parts.length > 1 && parts.every(isRegion)) return [s, ''];                // a list of regions
+  const pre = REGIONS.find(r => normPlace(s).startsWith(normPlace(r) + ' '));   // "Region wishwall"
+  if (pre) return [s.slice(0, pre.length), s.slice(pre.length).trim()];
+  return parts.length > 1 ? [parts[0], parts.slice(1).join(', ')] : [s, ''];
+}
+
+function placeTag(str, small) {
+  const p = splitPlace(str);
+  if (!p) return '';
+  const r = regionsOf(str)[0];
+  return `<div class="place${small ? ' sm' : ''}"><a class="pl-r" href="#areas" data-area="${esc(r)}" title="Everything in ${esc(r)}">${esc(p[0])}</a>${p[1] ? `<span class="pl-d">${esc(p[1])}</span>` : ''}</div>`;
+}
+
+/* ---------- shopping list ---------- */
+// Relics Lemm buys in the City of Tears: money you can raise at any time.
+const RELIC_VALUE = { trinket1: 200, trinket2: 450, trinket3: 800, trinket4: 1200 };
+const RELIC_NAME = { trinket1: 'Wanderer’s Journal', trinket2: 'Hallownest Seal', trinket3: 'King’s Idol', trinket4: 'Arcane Egg' };
+const fmt = n => Number(n).toLocaleString('en-US');
+const RE_BUY_FROM = /\bBuy (?:it |them )?from (?:the )?([A-Z][a-z]+(?: [A-Z][a-z]+)*)(?:’s|'s)?\b[^.]*?\bfor ([\d,]+) Geo/;
+const RE_BUY_OWN = /\bBuy ([A-Z][a-z]+(?: [A-Z][a-z]+)*)(?:’s|'s) [^.]*?\bfor ([\d,]+) Geo/;
+const RE_BUY_HIS = /\bto ([A-Z][a-z]+(?: [A-Z][a-z]+)*)\b[^.]*?\bbuy [^.]*?\bfor ([\d,]+) Geo/;
+const RE_BRING = /\bBring ([\d,]+) Geo(?: and (\d+) Pale Ore)? to (?:the )?([A-Z][a-z]+(?: [A-Z][a-z]+)*)\b/;
+const RE_PAY = /\bPay (?:the )?([A-Z][a-z]+(?: [A-Z][a-z]+)*)\b[^.]*?([\d,]+) Geo/;
+const RE_FOUNTAIN = /\bDrop a total of ([\d,]+) Geo into the fountain/i;
+
+// What an item costs, read from its summary ("Buy it from Salubra … for 250 Geo", "Bring 800 Geo and 1 Pale Ore to the
+// Nailsmith") or, when the summary names no price, from its guide steps.
+function purchasesOf(it) {
+  const out = [], seen = new Set();
+  const add = (merchant, price, ore, step) => {
+    const k = merchant + '|' + price;
+    if (seen.has(k)) return;
+    seen.add(k);
+    out.push({ merchant, price: Number(String(price).replace(/,/g, '')), ore: Number(ore) || 0, step: !!step });
+  };
+  const texts = [[it.how || '', false], ...((it.guide && it.guide.steps) || []).map(t => [t, true])];
+  for (const [t, step] of texts) {
+    if (step && /\b(or|instead)\b/i.test(t)) continue;           // another way exists: not a must-buy
+    let x;
+    if ((x = t.match(RE_FOUNTAIN))) add('The fountain', x[1], 0, step);
+    else if ((x = t.match(RE_BRING))) add(x[3], x[1], x[2], step);
+    else if ((x = t.match(RE_BUY_FROM))) add(x[1], x[2], 0, step);
+    else if ((x = t.match(RE_BUY_OWN))) add(x[1], x[2], 0, step);
+    else if ((x = t.match(RE_BUY_HIS))) add(x[1], x[2], 0, step);
+    else if ((x = t.match(RE_PAY))) add(x[1], x[2], 0, step);
+    if (!step && out.length) break;
+  }
+  return out;
+}
+
+const SHOP_IDX = new WeakMap();
+function shopList(m) {
+  if (SHOP_IDX.has(m)) return SHOP_IDX.get(m);
+  const entries = [];
+  m.cats.forEach(k => k.items.forEach(it => purchasesOf(it).forEach(p => entries.push({ ...p, it, done: it.status === true, ready: !!it.ready }))));
+  const by = new Map();
+  entries.forEach(e => { if (!by.has(e.merchant)) by.set(e.merchant, []); by.get(e.merchant).push(e); });
+  const sum = list => list.reduce((t, e) => t + e.price, 0);
+  const merchants = [...by.entries()].map(([name, list]) => {
+    const todo = list.filter(e => !e.done), now = todo.filter(e => e.ready);
+    const regions = {};
+    list.filter(e => !e.step).forEach(e => regionsOf(e.it.area).slice(0, 1).forEach(r => { regions[r] = (regions[r] || 0) + 1; }));
+    const home = Object.entries(regions).sort((a, b) => b[1] - a[1])[0];
+    return { name, slug: 'shop-' + normPlace(name).replace(/[^a-z0-9]+/g, '-'), list, todo, now, left: sum(todo), nowSum: sum(now), home: home ? home[0] : '' };
+  }).sort((a, b) => (b.nowSum - a.nowSum) || (b.left - a.left) || a.name.localeCompare(b.name));
+  const todo = entries.filter(e => !e.done), now = todo.filter(e => e.ready);
+  const relics = Object.keys(RELIC_VALUE).map(k => [k, m.c.num(k)]).filter(x => x[1] > 0);
+  const out = {
+    entries, merchants, todo, now, need: sum(todo), needNow: sum(now),
+    ore: todo.reduce((t, e) => t + e.ore, 0), oreHave: m.c.num('ore'),
+    carried: m.c.num('geo'), relics, relicValue: relics.reduce((t, [k, n]) => t + n * RELIC_VALUE[k], 0),
+  };
+  out.have = out.carried + out.relicValue;
+  SHOP_IDX.set(m, out);
+  return out;
+}
+
+function renderShops(m) {
+  const sh = shopList(m);
+  if (!sh.entries.length) return '';
+  const showDone = state.filter === 'all';
+  const pct = (a, b) => (b ? Math.min(100, 100 * a / b) : 100).toFixed(1);
+  const relTxt = sh.relics.length ? ` and ${sh.relics.map(([k, n]) => `${n} ${RELIC_NAME[k]}${n > 1 ? 's' : ''}`).join(', ')} that Lemm in the City of Tears buys for ${fmt(sh.relicValue)}` : '';
+  const row = e => `<li class="buy${e.done ? ' done' : ''}${e.ready ? ' now' : ''}">
+      <span class="mk" aria-hidden="true"></span>
+      <div class="buy-main">${focusLink(e.it, e.it.name)}${CAT_LABEL[e.it.cat] && CAT_LABEL[e.it.cat] !== e.it.name ? ` <span class="rmeta">${esc(CAT_LABEL[e.it.cat])}</span>` : ''}
+        ${e.ore ? `<span class="chip">+ ${e.ore} Pale Ore</span>` : ''}
+        ${e.done ? '<div class="gate">Bought</div>' : gateLine(e.it)}</div>
+      <span class="price">${fmt(e.price)}</span></li>`;
+  const card = mc => {
+    const list = mc.list.filter(e => showDone || !e.done).sort((a, b) => (a.done - b.done) || (b.ready - a.ready) || (a.price - b.price));
+    if (!list.length) return '';
+    return `<div class="shop" id="${mc.slug}"><div class="shop-head"><h3>${esc(mc.name)}</h3>
+        <span class="shop-sum">${mc.todo.length ? `<b>${fmt(mc.left)}</b> for ${mc.todo.length}` : 'All bought'}</span></div>
+      ${mc.home ? placeTag(mc.home, true) : ''}
+      ${mc.nowSum && mc.nowSum !== mc.left ? `<p class="fd">${fmt(mc.nowSum)} of that you can buy now.</p>` : ''}
+      <ul class="buys">${list.map(row).join('')}</ul></div>`;
+  };
+  return `<section class="cat" id="shopping"><div class="cat-head"><h2>Shopping list</h2>
+      <span class="tally"><b>${sh.todo.length}</b> things to buy · ${fmt(sh.need)} Geo</span></div>
+    <div class="wallet">
+      ${!sh.todo.length ? `<div class="w-big"><b>All bought</b><span>Everything with a price on the list is yours</span></div>
+        <div class="w-bar"><p class="fd">You carry <b>${fmt(sh.carried)}</b> Geo${relTxt}.</p></div>`
+      : `<div class="w-big"><b>${fmt(sh.now.length ? sh.needNow : sh.need)}</b><span>${sh.now.length
+          ? `Geo buys the ${sh.now.length} ${sh.now.length === 1 ? 'thing' : 'things'} you can get now`
+          : 'Geo for the whole list. Nothing on it can be bought yet'}</span></div>
+      <div class="w-bar"><div class="bar big"><i style="width:${pct(sh.have, sh.now.length ? sh.needNow : sh.need)}%"></i></div>
+        <p class="fd">You carry <b>${fmt(sh.carried)}</b> Geo${relTxt}: ${fmt(sh.have)} in all.
+          ${sh.now.length ? (sh.have >= sh.needNow ? 'Enough for everything you can buy now.' : `${fmt(sh.needNow - sh.have)} short for all of it.`)
+            : 'Each item below says what opens it.'}
+          ${sh.now.length && sh.need > sh.needNow ? `${fmt(sh.need)} for everything on the list.` : ''}${sh.ore ? ` The Nailsmith also needs ${sh.ore} Pale Ore; you have ${sh.oreHave}.` : ''}</p></div>`}
+    </div>
+    <p class="cat-note">Everything that counts toward completion and has a price, from the guides: shops, the Nailsmith, Oro and the Ancient Basin fountain. Leg Eater sells for less while you wear Defender’s Crest. Tap a name for its full guide.</p>
+    <div class="shops">${sh.merchants.map(card).join('')}</div></section>`;
+}
+
+// The regions a place belongs to; an item listed in two regions shows in each.
+const AREA_ALIAS = {};
+function regionsOf(str) {
+  const p = splitPlace(str);
+  if (!p) return [];
+  const parts = p[0].split(/\s*(?:,|\band\b)\s*/).filter(Boolean);           // "Howling Cliffs and Dirtmouth": both
+  return parts.map(r => {
+    const n = normPlace(r);
+    return REGIONS.find(x => normPlace(x) === n) || REGIONS.find(x => n.includes(normPlace(x))) || r;
+  });
+}
+
+// Every region with what is in it (charms, items, bosses), most you can get right now first.
+const AREA_IDX = new WeakMap();
+function areaList(m) {
+  if (AREA_IDX.has(m)) return AREA_IDX.get(m);
+  const map = new Map();
+  const put = (it, cat) => regionsOf(it.area).forEach(name => {
+    const key = normPlace(name);
+    if (!map.has(key)) map.set(key, { key, name, things: [] });
+    map.get(key).things.push({ it, cat });
+  });
+  m.cats.forEach(k => k.items.forEach(it => put(it, k.id)));
+  const list = [...map.values()];
+  list.forEach(a => {
+    a.total = a.things.length;
+    a.left = a.things.filter(t => t.it.status !== true).length;
+    a.ready = a.things.filter(t => t.it.status !== true && t.it.ready).length;
+  });
+  list.sort((x, y) => (y.ready - x.ready) || (y.left - x.left) || x.name.localeCompare(y.name));
+  AREA_IDX.set(m, list);
+  return list;
+}
+
+function areaRow(t) {
+  const kind = CAT_LABEL[t.cat];
+  const it = { ...t.it, kindLabel: kind === t.it.name ? '' : kind };
+  const html = itemRow(it);
+  return html.replace(' id="it-', ' id="ar-');              // the same row also lives in its own tab
+}
+
+function renderAreas(m) {
+  const list = areaList(m);
+  if (!list.length) return '';
+  const sel = list.find(a => a.key === state.area) || list.find(a => a.left) || list[0];
+  const withLeft = list.filter(a => a.left).length;
+  let shown = state.areaAll ? list : list.filter(a => a.left).slice(0, matchMedia('(max-width: 640px)').matches ? 6 : 12);
+  if (!shown.includes(sel)) shown = [...shown, sel];
+  const chip = a => `<button type="button" class="area-chip${a.left ? '' : ' clear'}" data-area="${esc(a.name)}" aria-pressed="${a === sel}">
+      <span class="ac-n">${esc(a.name)}</span>
+      <span class="ac-c">${a.left ? `<b>${a.left}</b> left${a.ready ? ` · <i>${a.ready} now</i>` : ''}` : 'All done'}</span>
+      <span class="ac-bar"><i style="width:${(100 * (a.total - a.left) / a.total).toFixed(1)}%"></i></span></button>`;
+  const order = (x, y) => (CAT_ORDER[x.cat] - CAT_ORDER[y.cat]) || x.it.name.localeCompare(y.it.name);
+  const safeFirst = steelSoul();
+  const now = sel.things.filter(t => t.it.status !== true && t.it.ready)
+    .sort((x, y) => (safeFirst ? danger(x.it) - danger(y.it) : 0) || order(x, y));
+  const later = sel.things.filter(t => t.it.status !== true && !t.it.ready).sort(order);
+  const done = state.filter === 'all' ? sel.things.filter(t => t.it.status === true).sort(order) : [];
+  const group = (title, rows, note) => rows.length ? `<h3 class="sub-h">${title}<span class="sub-n">${rows.length}</span></h3>
+      ${note ? `<p class="cat-note">${note}</p>` : ''}<ul class="items">${rows.map(areaRow).join('')}</ul>` : '';
+  return `<section class="cat" id="area-pick"><div class="cat-head"><h2>By area</h2>
+      <span class="tally"><b>${withLeft}</b> of ${list.length} areas still have something</span></div>
+    <p class="cat-note">Pick an area to see everything you still need there, charms, items and bosses, with what you can get right now first. Tap a place name anywhere on the page to come here.</p>
+    <div class="area-pick" role="group" aria-label="Areas">${shown.map(chip).join('')}
+      ${list.length > shown.length || state.areaAll ? `<button type="button" class="area-more" id="areaall">${state.areaAll ? 'Show fewer' : `All ${list.length} areas`}</button>` : ''}</div></section>
+  <section class="cat area-detail" id="area-detail">
+    <div class="area-head"><h2 class="area-name">${esc(sel.name)}</h2>
+      <span class="tally">${sel.left ? `<b>${sel.left}</b> left · ` : ''}${sel.total - sel.left} of ${sel.total} done</span></div>
+    <div class="bar big"><i style="width:${(100 * (sel.total - sel.left) / sel.total).toFixed(1)}%"></i></div>
+    ${group('You can get these now', now, safeFirst && now.some(t => danger(t.it)) ? 'Safest first: in Steel Soul do the pickups before the fights.' : '')}
+    ${group('Come back later', later, 'Each one says what it needs first.')}
+    ${group('Already done', done)}
+    ${!now.length && !later.length && !done.length ? '<p class="empty">Nothing left here. Pick another area, or choose Everything to see what you collected.</p>' : ''}
+  </section>`;
+}
+
+function openArea(name, near) {
+  state.area = normPlace(String(name || ''));
+  try { localStorage.setItem('hkshk-area', state.area); } catch (e) {}
+  if (state.q) { state.q = ''; $('#q').value = ''; closeSuggest(); }
+  renderLedger(state.slots[state.active].model);
+  showTab('areas');
+  const d = $('#area-detail');
+  if (d && !near) { d.setAttribute('tabindex', '-1'); d.focus({ preventScroll: true }); }
+  if (d) d.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: near ? 'nearest' : 'start' });
+}
+
 const SOURCE_LABEL = { shop: 'shop', reward: 'reward', world: 'world' };
 function itemRow(it) {
   const st = it.status === true ? 'done' : it.status === false ? 'missing' : 'unknown';
-  const chips = (it.source ? `<span class="chip">${esc(SOURCE_LABEL[it.source] || it.source)}</span>` : '')
+  const chips = (it.kindLabel ? `<span class="chip">${esc(it.kindLabel)}</span>` : '')
+    + (it.source ? `<span class="chip">${esc(SOURCE_LABEL[it.source] || it.source)}</span>` : '')
     + (it.w > 1 ? `<span class="chip">${it.w}%</span>` : '')
-    + (it.risk ? '<span class="chip req">real fight</span>' : '')
+    + dangerChip(it)
     + (it.safe ? '<span class="chip blue">dream: safe to die</span>' : '')
     + (it.missable ? '<span class="chip act">missable</span>' : '');
   return `<li class="item ${st}" id="${rowId(it)}" title="${st === 'unknown' ? 'The save does not record this one on its own' : ''}">
     <span class="mk" aria-label="${st}"></span>
     <div><div class="nm">${esc(it.name)}${chips}</div>
+      ${placeTag(it.area)}
       ${gateLine(it)}
       ${it.how ? `<div class="how">${esc(it.how)}</div>` : ''}
       ${it.note ? `<div class="req">${esc(it.note)}</div>` : ''}
       ${it.warn && it.status !== true ? `<div class="warn">${esc(it.warn)}</div>` : ''}
       ${it.missable && it.status !== true ? `<div class="req">Missable: ${esc(it.missable)}</div>` : ''}
       ${guideBlock(it)}</div>
-    <div class="where">${esc(it.area || '')}${it.room ? `<br><code>${esc(it.room)}</code>` : ''}${linkRow(it)}</div></li>`;
+    <div class="where">${it.room ? `<code title="Room name in the game files">${esc(it.room)}</code>` : ''}${linkRow(it)}</div></li>`;
 }
 
 /* ---------- what to focus on next ---------- */
@@ -5459,7 +6289,7 @@ function focusLink(it, text) {
 function renderFocus(m) {
   const all = m.cats.flatMap(k => k.items);
   const todo = all.filter(i => i.status === false && i.guide);
-  if (!todo.length && !m.route.some(r => !r.status)) return '';
+  if (!todo.length && !m.route.some(r => !r.status)) return renderSince(m);
   const cards = [];
 
   // 1. Next milestone on the main route
@@ -5468,7 +6298,7 @@ function renderFocus(m) {
     const done = m.route.filter(r => r.status).length;
     cards.push(`<div class="fcard"><h3>Next on the main route <span class="fcount">${done} / ${m.route.length}</span></h3>
       ${next ? `<p class="ft">${esc(next.title)}</p><p class="fd">${esc(next.what || '')}</p>` : '<p class="ft">Main route complete</p>'}
-      <details class="route"><summary>See the whole route</summary><ol>${m.route.map(r =>
+      <details class="route"${foldAttr('route')}><summary>See the whole route</summary><ol>${m.route.map(r =>
         `<li class="${r.status ? 'rdone' : r === next ? 'rnext' : ''}">${esc(r.title)}</li>`).join('')}</ol></details></div>`);
   }
 
@@ -5498,23 +6328,58 @@ function renderFocus(m) {
       <p class="fd">Steel Heart needs 100%, not ${MAX_PCT}%. ${risky.length
         ? `${risky.length} real ${risky.length === 1 ? 'fight is' : 'fights are'} still on your list (${riskyPct}% in all)${riskyPct <= spare ? ': you could skip every one of them and still reach 100%.' : '. Skip the ones you fear most, up to ' + spare + '%.'}`
         : 'No risky fights left on your list.'}</p>
-      ${risky.length ? `<ul class="ready">${risky.slice(0, 6).map(r => `<li>${focusLink(r.i)}<span class="rmeta">${r.p ? r.p + '%' : 'needed for an item'}${r.i.area ? ' · ' + esc(r.i.area) : ''}</span></li>`).join('')}</ul>` : ''}</div>`);
+      ${risky.length ? `<ul class="ready">${risky.slice(0, 6).map(r => `<li>${focusLink(r.i)}<span class="rmeta">${r.p ? r.p + '%' : 'needed for an item'}</span>${placeTag(r.i.area, true)}</li>`).join('')}</ul>` : ''}</div>`);
   }
 
-  // 4. Missing things you can get right now, in a sensible order
+  // 4. Missing things you can get right now. In Steel Soul: one plan in three steps, safest first.
   const whenN = i => ({ early: 1, mid: 2, late: 3 }[i.guide && i.guide.when] || 2);
-  const ready = todo.filter(i => i.ready).sort((a, b) => (whenN(a) - whenN(b)) || (CAT_ORDER[a.cat] - CAT_ORDER[b.cat]));
-  if (ready.length) {
+  const steel = m.perm === 1;
+  const ready = todo.filter(i => i.ready)
+    .sort((a, b) => (steel ? (danger(a) - danger(b)) || (!POWER_CATS.includes(a.cat) - !POWER_CATS.includes(b.cat)) : 0)
+      || (whenN(a) - whenN(b)) || (CAT_ORDER[a.cat] - CAT_ORDER[b.cat]));
+  const readyLi = (i, chip) => `<li>${focusLink(i)}${CAT_LABEL[i.cat] && CAT_LABEL[i.cat] !== i.name ? `<span class="rmeta">${esc(CAT_LABEL[i.cat])}</span>` : ''}${chip === false ? '' : dangerChip(i)}${placeTag(i.area, true)}</li>`;
+  if (ready.length && steel) {
+    const POWER = { masks: ['Mask Shard', 'Mask Shards'], vessels: ['Vessel Fragment', 'Vessel Fragments'], nail: ['nail upgrade', 'nail upgrades'] };
+    const tiers = [0, 1, 2].map(d => ready.filter(i => danger(i) === d));
+    const power = Object.keys(POWER).map(k => [k, tiers[0].filter(i => i.cat === k).length]).filter(x => x[1]);
+    const and = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : a[0];
+    const powerTxt = and(power.map(([k, n]) => `${n === 1 ? (k === 'nail' ? 'the' : 'a') : n} ${POWER[k][n === 1 ? 0 : 1]}`));
+    const masks = m.c.num('maxHealthBase'), vessels = Math.min(3, Math.floor(m.c.num('MPReserveMax') / 33)), nail = m.c.num('nailSmithUpgrades');
+    const TIER = [
+      ['safe', 'Safe now', 'Pickups, shops, charms and dream fights. Nothing here can end the run.', 8],
+      ['fight', 'Real fights', 'A death here ends the run. Do these once the safe list is empty.', 6],
+      ['danger', 'Leave for last', 'The fights players find hardest. Go in with every mask and nail upgrade you can get, or skip them: only 100% is needed.', 6],
+    ];
+    cards.push(`<div class="fcard wide plan"><h3>Safe-first plan for Steel Soul <span class="fcount">${ready.length} you can get now</span></h3>
+      <p class="fd">You have ${masks} masks, ${vessels} soul ${vessels === 1 ? 'vessel' : 'vessels'} and nail upgrade ${nail} of 4.${power.length && (tiers[1].length || tiers[2].length)
+        ? ` Before any fight, grab ${powerTxt} you can reach safely: more health, soul and damage make every fight safer.` : ''}</p>
+      <ol class="tiers">${TIER.map(([cls, title, note, max], d) => tiers[d].length ? `<li class="tier ${cls}">
+        <h4>${title} <span class="tier-n">${tiers[d].length}</span></h4><p class="fd">${note}</p>
+        <ul class="ready">${tiers[d].slice(0, max).map(i => readyLi(i, false)).join('')}</ul>
+        ${tiers[d].length > max ? `<p class="fd">…and ${tiers[d].length - max} more.</p>` : ''}</li>` : '').join('')}</ol></div>`);
+  } else if (ready.length) {
     const shown = ready.slice(0, 10);
     cards.push(`<div class="fcard wide"><h3>You can get these now <span class="fcount">${ready.length}</span></h3>
-      <ul class="ready">${shown.map(i => `<li>${focusLink(i)}<span class="rmeta">${esc(CAT_LABEL[i.cat] || '')}${i.area ? ' · ' + esc(i.area) : ''}</span>
-        ${i.risk ? '<span class="chip req">real fight</span>' : ''}</li>`).join('')}</ul>
+      <ul class="ready">${shown.map(readyLi).join('')}</ul>
       ${ready.length > shown.length ? `<p class="fd">…and ${ready.length - shown.length} more. Rows marked “You can get this now” below.</p>` : ''}</div>`);
   }
 
-  return `<section class="focus" id="focus"><div class="cat-head"><h2>What to focus on next</h2>
+  // 5. Shopping: what the things you can buy now cost, against the Geo you carry
+  const sh = shopList(m);
+  if (sh.now.length) cards.push(`<div class="fcard"><h3>Shopping <span class="fcount">${sh.now.length} to buy now</span></h3>
+      <p class="ft"><span class="nb">${fmt(sh.needNow)}</span> Geo</p>
+      <p class="fd">You carry ${fmt(sh.have)}${sh.relicValue ? ' with relics' : ''}: ${sh.have >= sh.needNow ? 'enough for all of it' : `${fmt(sh.needNow - sh.have)} short`}. <a href="#shops">Shopping list</a></p></div>`);
+
+  // 6. The area with the most you can get right now
+  const bestArea = areaList(m).find(a => a.ready);
+  if (bestArea) cards.push(`<div class="fcard"><h3>Best area to visit <span class="fcount">${bestArea.ready} now</span></h3>
+      <p class="ft"><a class="area-link" href="#areas" data-area="${esc(bestArea.name)}">${esc(bestArea.name)}</a></p>
+      <p class="fd">${bestArea.ready} ${bestArea.ready === 1 ? 'thing' : 'things'} you can get there right now${bestArea.left > bestArea.ready ? `, ${bestArea.left - bestArea.ready} more for later` : ''}.
+        <a href="#areas" data-area="${esc(bestArea.name)}">See the area</a></p></div>`);
+
+  return `<section class="focus" id="focus">${renderSince(m)}<div class="cat-head"><h2>What to focus on next</h2>
     <span class="tally">Based on what this save has</span></div>
-    <div class="fgrid">${cards.join('')}</div></section>`;
+    <div class="fgrid flow">${cards.filter(c => !c.includes('fcard wide')).join('')}${cards.filter(c => c.includes('fcard wide')).join('')}</div></section>`;
 }
 
 function linkRow(it) {
@@ -5527,6 +6392,8 @@ function linkRow(it) {
 /* ---------- tabs ---------- */
 const TABS = [
   { id: 'next', label: 'Next steps' },
+  { id: 'areas', label: 'By area' },
+  { id: 'shops', label: 'Shops' },
   { id: 'upgrades', label: 'Abilities & upgrades', cats: ['equipment', 'spells', 'arts', 'dream', 'nail', 'ore'] },
   { id: 'charms', label: 'Charms', cats: ['charms'] },
   { id: 'masks', label: 'Masks & vessels', cats: ['masks', 'vessels'] },
@@ -5538,6 +6405,8 @@ const TABS = [
 const TAB_OF_CAT = Object.fromEntries(TABS.flatMap(t => (t.cats || []).map(c => [c, t.id])));
 try { const t = (location.hash || '').slice(1) || localStorage.getItem('hkshk-tab'); if (TABS.some(x => x.id === t)) state.tab = t; } catch (e) {}
 state.tab = state.tab || 'next';
+try { state.area = localStorage.getItem('hkshk-area') || ''; } catch (e) { state.area = ''; }
+state.areaAll = false;
 
 function showTab(id, scroll) {
   if (!TABS.some(t => t.id === id)) return;
@@ -5564,7 +6433,7 @@ function scrollTabIntoView() {
 }
 function updateCount() {
   const panes = [...document.querySelectorAll('#ledger .tabpane')].filter(p => !p.hidden);
-  const n = panes.reduce((s, p) => s + p.querySelectorAll('li.item').length, 0);
+  const n = panes.reduce((s, p) => s + p.querySelectorAll('li.item, li.buy').length, 0);
   $('#count').textContent = state.q ? `${n} found` : state.tab === 'next' ? '' : state.filter === 'missing' ? `${n} left here` : `${n} shown`;
 }
 
@@ -5631,10 +6500,20 @@ function renderLedger(m) {
     ${ach.length ? `<ul class="items">${ach.map(achRow).join('')}</ul>` : '<p class="empty">All unlocked.</p>'}</section>`,
     (m.ach || []).length - gotN);
 
+  add('areas', state.q ? '' : renderAreas(m));
+  add('shops', state.q ? '' : renderShops(m), shopList(m).todo.length);
   add('next', state.q ? '' : (renderFocus(m) || '<p class="empty">Nothing left on the main route. Check the other tabs for anything still missing.</p>'));
 
+  const ae = document.activeElement;
+  let refocus = null;
+  if (ae && ae !== document.body && (ae.closest('#ledger') || ae.closest('#tabs'))) {
+    const tag = ae.tagName.toLowerCase() + (ae.classList[0] ? '.' + CSS.escape(ae.classList[0]) : '');
+    const attr = ['data-area', 'data-tab', 'data-key', 'data-goto'].find(x => ae.hasAttribute(x));
+    refocus = ae.id ? '#' + CSS.escape(ae.id) : attr ? `${tag}[${attr}="${CSS.escape(ae.getAttribute(attr))}"]` : null;
+  }
   $('#tabs').innerHTML = TABS.map(t => `<button class="tab" type="button" role="tab" data-tab="${t.id}" aria-selected="${t.id === state.tab}">${esc(t.label)}${left[t.id] ? `<span class="tab-n">${left[t.id]}</span>` : ''}</button>`).join('');
   $('#ledger').innerHTML = TABS.map(t => `<div class="tabpane" data-tab="${t.id}" role="tabpanel"${!state.q && t.id !== state.tab ? ' hidden' : ''}>${panes[t.id] || ''}</div>`).join('');
+  if (refocus) { const el = document.querySelector(refocus); if (el) el.focus({ preventScroll: true }); }
   $('#tabs').classList.toggle('searching', !!state.q);
   updateCount();
   scrollTabIntoView();
@@ -5795,6 +6674,7 @@ const HandleStore = {
     try {
       const db = await this.open();
       db.transaction('handles', 'readwrite').objectStore('handles').put(handles, 'last');
+      if (canPickHandles) setTimeout(reopenLabel, 50);
     } catch (e) { /* storage blocked: nothing to remember */ }
   },
   async load() {
@@ -5808,14 +6688,18 @@ const HandleStore = {
   },
 };
 
-async function setupReopen() {
-  if (!canPickHandles) return;
+async function reopenLabel() {
   const hs = await HandleStore.load();
-  if (!hs || !hs.length) return;
   const btn = $('#reopen');
+  if (!hs || !hs.length) { btn.hidden = true; return; }
   btn.textContent = `Reopen ${hs.map(h => h.name).join(', ')}`;
   btn.hidden = false;
-  btn.addEventListener('click', async () => {
+}
+async function setupReopen() {
+  if (!canPickHandles) return;
+  await reopenLabel();
+  $('#reopen').addEventListener('click', async () => {
+    const hs = (await HandleStore.load()) || [];
     const ok = [];
     for (const h of hs) {
       try {
@@ -5840,7 +6724,16 @@ function setupApp() {
     document.head.appendChild(l);
   }
   if (PWA && web) {
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+    if ('serviceWorker' in navigator) {
+      // A page left open while playing keeps running the old version: say so when a new one takes over.
+      const hadController = !!navigator.serviceWorker.controller;
+      navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadController) showUpdate(); });
+      navigator.serviceWorker.register('sw.js').then(reg => {
+        const check = () => reg.update().catch(() => {});
+        setInterval(check, 30 * 60 * 1000);
+        document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') check(); });
+      }).catch(() => {});
+    }
   }
   let deferred = null;
   const btn = $('#install');
@@ -5887,7 +6780,62 @@ function init() {
     renderLedger(state.slots[state.active].model);
   }));
   document.querySelectorAll('#filter button').forEach(x => x.setAttribute('aria-pressed', x.dataset.f === state.filter));
-  $('#q').addEventListener('input', e => { state.q = e.target.value.trim(); renderLedger(state.slots[state.active].model); });
+  $('#q').addEventListener('input', e => { state.q = e.target.value.trim(); renderLedger(state.slots[state.active].model); renderSuggest(); });
+  $('#q').addEventListener('focus', () => { if ($('#q').value.trim()) renderSuggest(); });
+  $('#q').addEventListener('blur', () => setTimeout(closeSuggest, 150));
+  $('#qlist').addEventListener('mousedown', e => e.preventDefault());       // keep focus while clicking a suggestion
+  $('#qlist').addEventListener('click', e => { const o = e.target.closest('.qopt'); if (o) goTo(sug.list[Number(o.dataset.i)]); });
+  $('#qlist').addEventListener('mousemove', e => {
+    const o = e.target.closest('.qopt');
+    if (o && Number(o.dataset.i) !== sug.active) moveSuggest(Number(o.dataset.i) - sug.active);
+  });
+  $('#q').addEventListener('keydown', e => {
+    const open = !$('#qlist').hidden;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      if (!open && $('#q').value.trim()) renderSuggest(); else moveSuggest(e.key === 'ArrowDown' ? 1 : -1);
+      e.preventDefault();
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      if (!$('#q').value.trim()) return;
+      if (!sug.list.length) sug.list = suggest($('#q').value.trim());
+      if (sug.list.length) goTo(sug.list[Math.max(0, sug.active)]);
+    } else if (e.key === 'Escape') {
+      if (open) { e.preventDefault(); closeSuggest(); }
+      else if ($('#q').value) { e.preventDefault(); $('#q').value = ''; $('#q').dispatchEvent(new Event('input')); closeSuggest(); }
+    }
+  });
+  if (matchMedia('(pointer: fine)').matches) $('#q').placeholder = 'Search, then Enter to jump (press / to start)';
+  else if (matchMedia('(max-width: 640px)').matches) $('#q').placeholder = 'Search';
+  document.addEventListener('keydown', e => {
+    if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+    const t = e.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    e.preventDefault(); $('#q').focus(); $('#q').select();
+  });
+  // Thread scale: show what a piece is worth on hover or keyboard focus; refit labels when the width or the fonts change.
+  const showTip = e => { const st = e.target.closest && e.target.closest('.stitch'); const r = $('#readout');
+    if (r) { r.textContent = st ? st.dataset.tip : SCALE_HINT; r.classList.toggle('on', !!st); } };
+  $('#scale').addEventListener('mouseover', showTip);
+  $('#scale').addEventListener('focusin', showTip);
+  $('#scale').addEventListener('mouseleave', showTip);
+  $('#scale').addEventListener('focusout', e => showTip({ target: e.relatedTarget && $('#scale').contains(e.relatedTarget) ? e.relatedTarget : document.body }));
+  const scaleRO = new ResizeObserver(() => fitScale());
+  scaleRO.observe($('#scale'));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitScale());
+  if (matchMedia('(max-width: 640px)').matches) $('#counts').open = false;
+  // The example save: a clear bar with the way to open your own
+  $('#demo-open').addEventListener('click', openFiles);
+  $('#demo-help').addEventListener('click', e => {
+    e.preventDefault();
+    $('#drop').open = true;
+    $('#drop').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+  });
+  // Back to the top once the header is out of sight.
+  const topIO = new IntersectionObserver(([en]) => { $('#totop').hidden = en.isIntersecting; });
+  topIO.observe($('.head'));
+  $('#totop').addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
   const drop = $('#drop');
   ['dragenter', 'dragover'].forEach(t => document.addEventListener(t, e => { e.preventDefault(); drop.classList.add('over'); }));
   ['dragleave', 'drop'].forEach(t => document.addEventListener(t, e => { e.preventDefault(); if (t === 'drop' || !e.relatedTarget) drop.classList.remove('over'); }));
@@ -5914,10 +6862,10 @@ function init() {
   // Remember which guides are open across re-renders (filter, search, live updates)
   $('#ledger').addEventListener('toggle', e => {
     const d = e.target;
-    if (!d.classList || !d.classList.contains('guide')) return;
-    if (d.open) state.open.add(d.dataset.key); else state.open.delete(d.dataset.key);
+    if (!d.tagName || d.tagName !== 'DETAILS' || !d.dataset.key) return;
+    if (d.open) { state.open.add(d.dataset.key); state.shut.delete(d.dataset.key); } else { state.open.delete(d.dataset.key); state.shut.add(d.dataset.key); }
   }, true);
-  // "What to focus on" links: open that item's guide and scroll to it
+  // "What to focus on" links: open that item's guide and scroll to it (the row lands just under the bar)
   $('#ledger').addEventListener('click', e => {
     const a = e.target.closest('a.jump');
     if (!a) return;
@@ -5928,7 +6876,7 @@ function init() {
     if (row) {
       const pane = row.closest('.tabpane');
       if (pane && pane.hidden) showTab(pane.dataset.tab);
-      row.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+      row.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
       row.classList.add('flash');
       setTimeout(() => row.classList.remove('flash'), 1600);
     }
@@ -5936,6 +6884,16 @@ function init() {
   // Tabs: click, in-page links into another tab (side panel, focus cards), back/forward
   $('#tabs').addEventListener('click', e => { const b = e.target.closest('.tab'); if (b) showTab(b.dataset.tab); });
   document.addEventListener('click', e => {
+    const gt = e.target.closest('[data-goto]');
+    if (gt) {
+      e.preventDefault();
+      const en = searchIndex(state.slots[state.active].model).find(x => x.target === gt.dataset.goto);
+      if (en) goTo(en);
+      return;
+    }
+    const ar = e.target.closest('[data-area]');
+    if (ar) { e.preventDefault(); openArea(ar.dataset.area, ar.classList.contains('area-chip')); return; }
+    if (e.target.closest('#areaall')) { state.areaAll = !state.areaAll; renderLedger(state.slots[state.active].model); return; }
     const a = e.target.closest('a[href^="#"]');
     if (!a || a.classList.contains('jump')) return;
     const id = a.getAttribute('href').slice(1);
