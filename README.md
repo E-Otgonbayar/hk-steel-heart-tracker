@@ -21,7 +21,7 @@ Track everything you still need for **completion** and the **Steel Heart** achie
 
    **On a Mac**, Chrome and Edge refuse files in that folder ("contains system files"). The tracker then offers **Open live copy** (set up once with the Mac installer, updates while you play) or **Read once**. See **[Mac help](MAC.md)**.
 
-3. Start with **What to focus on next** at the top. It reads your save and shows:
+3. The page has tabs: **Next steps**, Abilities & upgrades, Charms, Masks & vessels, Bosses & endings, Trials & Godhome, Grubs (grouped by area) and Achievements, each showing how many things are left. Search looks through all of them. Start with **Next steps**: it reads your save and shows:
    - the next step on a 25-step main route for a careful Steel Soul run,
    - the ability that would open the most items you're missing,
    - a **Steel Soul plan**: Steel Heart needs 100%, but the game counts up to 112%, so you can leave out 12%. It lists the risky real fights still on your list, hardest first (Trial of the Fool, Troupe Master Grimm, Traitor Lord…), so you can choose what to skip,

@@ -472,22 +472,79 @@ function linkRow(it) {
   return a.length ? `<div class="links">${a.join('')}</div>` : '';
 }
 
-function renderLedger(m) {
-  let shown = 0;
-  const parts = m.cats.map(k => {
-    const rows = k.items.filter(matches);
-    shown += rows.length;
-    let body = rows.length ? `<ul class="items">${rows.map(itemRow).join('')}</ul>` : '';
-    if (!body) body = `<p class="empty">${k.full ? 'All collected.' : 'Nothing matches the filter.'}</p>`;
-    const tally = k.pctMax ? `<b>${k.count}</b> / ${k.max} ${esc(k.unit)} · ${Math.max(0, k.pct)} of ${k.pctMax}%`
-      : `<b>${k.count}</b> / ${k.max} ${esc(k.unit)} · helper, 0%`;
-    return `<section class="cat" id="${k.id}"><div class="cat-head"><h2>${esc(k.title)}</h2>
-      <span class="tally">${tally}</span></div>
-      ${k.note ? `<p class="cat-note">${esc(k.note)}</p>` : ''}${body}</section>`;
-  });
+/* ---------- tabs ---------- */
+const TABS = [
+  { id: 'next', label: 'Next steps' },
+  { id: 'upgrades', label: 'Abilities & upgrades', cats: ['equipment', 'spells', 'arts', 'dream', 'nail', 'ore'] },
+  { id: 'charms', label: 'Charms', cats: ['charms'] },
+  { id: 'masks', label: 'Masks & vessels', cats: ['masks', 'vessels'] },
+  { id: 'bosses', label: 'Bosses & endings', cats: ['bosses', 'dreamers', 'warriors'] },
+  { id: 'trials', label: 'Trials & Godhome', cats: ['colosseum', 'grimm', 'godhome'] },
+  { id: 'grubs', label: 'Grubs', cats: ['grubs'] },
+  { id: 'achievements', label: 'Achievements' },
+];
+const TAB_OF_CAT = Object.fromEntries(TABS.flatMap(t => (t.cats || []).map(c => [c, t.id])));
+try { const t = (location.hash || '').slice(1) || localStorage.getItem('hkshk-tab'); if (TABS.some(x => x.id === t)) state.tab = t; } catch (e) {}
+state.tab = state.tab || 'next';
 
-  const endRows = m.endings.filter(e => state.filter !== 'missing' || e.status !== true);
-  parts.push(`<section class="cat" id="endings"><div class="cat-head"><h2>Endings</h2>
+function showTab(id, scroll) {
+  if (!TABS.some(t => t.id === id)) return;
+  state.tab = id;
+  try { localStorage.setItem('hkshk-tab', id); } catch (e) {}
+  try { if (location.hash.slice(1) !== id) history.replaceState(null, '', '#' + id); } catch (e) { /* sandboxed frame */ }
+  document.querySelectorAll('#tabs .tab').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === id));
+  document.querySelectorAll('#ledger .tabpane').forEach(p => { p.hidden = !state.q && p.dataset.tab !== id; });
+  updateCount();
+  scrollTabIntoView();
+  if (scroll) $('#tabs').scrollIntoView({ block: 'nearest' });
+}
+// Bring any element into view, switching to the tab that holds it first.
+function revealElement(el) {
+  const pane = el.closest('.tabpane');
+  if (pane && pane.hidden) showTab(pane.dataset.tab);
+  el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+}
+// Keep the selected tab visible in the sideways-scrolling tab bar (phones).
+function scrollTabIntoView() {
+  const bar = $('#tabs'), b = bar && bar.querySelector('.tab[aria-selected="true"]');
+  if (b && (b.offsetLeft < bar.scrollLeft || b.offsetLeft + b.offsetWidth > bar.scrollLeft + bar.clientWidth))
+    bar.scrollLeft = Math.max(0, b.offsetLeft - 16);
+}
+function updateCount() {
+  const panes = [...document.querySelectorAll('#ledger .tabpane')].filter(p => !p.hidden);
+  const n = panes.reduce((s, p) => s + p.querySelectorAll('li.item').length, 0);
+  $('#count').textContent = state.q ? `${n} found` : state.tab === 'next' ? '' : state.filter === 'missing' ? `${n} left here` : `${n} shown`;
+}
+
+function catSection(k) {
+  const rows = k.items.filter(matches);
+  let body = '';
+  if (k.id === 'grubs' && rows.length) {
+    // Grubs by area, so you can sweep one place at a time
+    const areas = [...new Set(k.items.map(i => i.area || 'Elsewhere'))].sort();
+    body = areas.map(a => {
+      const r = rows.filter(i => (i.area || 'Elsewhere') === a);
+      const all = k.items.filter(i => (i.area || 'Elsewhere') === a), d = all.filter(i => i.status === true).length;
+      return r.length ? `<h3 class="sub-h">${esc(a)} <span class="sub-n">${d} / ${all.length}</span></h3><ul class="items">${r.map(itemRow).join('')}</ul>` : '';
+    }).join('');
+  } else if (rows.length) {
+    body = `<ul class="items">${rows.map(itemRow).join('')}</ul>`;
+  }
+  if (!body) body = `<p class="empty">${k.full ? 'All collected.' : 'Nothing matches the filter.'}</p>`;
+  const tally = k.pctMax ? `<b>${k.count}</b> / ${k.max} ${esc(k.unit)} · ${Math.max(0, k.pct)} of ${k.pctMax}%`
+    : `<b>${k.count}</b> / ${k.max} ${esc(k.unit)} · helper, 0%`;
+  return `<section class="cat" id="${k.id}"><div class="cat-head"><h2>${esc(k.title)}</h2>
+    <span class="tally">${tally}</span></div>
+    ${k.note ? `<p class="cat-note">${esc(k.note)}</p>` : ''}${body}</section>`;
+}
+
+function renderLedger(m) {
+  const panes = {}, left = {};
+  const add = (tab, html, todo) => { panes[tab] = (panes[tab] || '') + html; left[tab] = (left[tab] || 0) + (todo || 0); };
+  for (const k of m.cats) if (TAB_OF_CAT[k.id]) add(TAB_OF_CAT[k.id], catSection(k), k.items.filter(i => i.status !== true).length);
+
+  const endRows = m.endings.filter(e => (state.filter !== 'missing' || e.status !== true) && (!state.q || matches(e)));
+  add('bosses', `<section class="cat" id="endings"><div class="cat-head"><h2>Endings</h2>
     <span class="tally">${m.endings.filter(e => e.status === true).length} / ${m.endings.length} seen on this save</span></div>
     <p class="cat-note">${esc(ENDING_NOTE)}</p>
     ${endRows.length ? `<ul class="items">${endRows.map(itemRow).join('')}</ul>` : '<p class="empty">All seen.</p>'}</section>`);
@@ -499,7 +556,6 @@ function renderLedger(m) {
     const hay = [a.name, a.desc, a.prog].join(' ').toLowerCase();
     return state.q.toLowerCase().split(/\s+/).every(w => hay.includes(w));
   });
-  shown += ach.length;
   const rec = state.record;
   const achNote = rec
     ? `Ticks come from the game’s own record of what this account has unlocked (${esc(rec.name)}, read at ${esc(rec.loadedAt)}${rec.handle ? ', watched live' : ''}). New unlocks pop up here once the game saves.`
@@ -517,13 +573,19 @@ function renderLedger(m) {
       <div class="where"></div></li>`;
   };
   const gotN = (m.ach || []).filter(a => a.got).length;
-  parts.push(`<section class="cat" id="achievements"><div class="cat-head"><h2>Achievements</h2>
+  add('achievements', `<section class="cat" id="achievements"><div class="cat-head"><h2>Achievements</h2>
     <span class="tally"><b>${gotN}</b> / ${(m.ach || []).length} ${rec ? 'unlocked' : 'done'}</span></div>
     <p class="cat-note">${achNote}</p>
-    ${ach.length ? `<ul class="items">${ach.map(achRow).join('')}</ul>` : '<p class="empty">All unlocked.</p>'}</section>`);
+    ${ach.length ? `<ul class="items">${ach.map(achRow).join('')}</ul>` : '<p class="empty">All unlocked.</p>'}</section>`,
+    (m.ach || []).length - gotN);
 
-  $('#ledger').innerHTML = (state.q ? '' : renderFocus(m)) + parts.join('');
-  $('#count').textContent = state.filter === 'missing' ? `${shown} left to do` : `${shown} shown`;
+  add('next', state.q ? '' : (renderFocus(m) || '<p class="empty">Nothing left on the main route. Check the other tabs for anything still missing.</p>'));
+
+  $('#tabs').innerHTML = TABS.map(t => `<button class="tab" type="button" role="tab" data-tab="${t.id}" aria-selected="${t.id === state.tab}">${esc(t.label)}${left[t.id] ? `<span class="tab-n">${left[t.id]}</span>` : ''}</button>`).join('');
+  $('#ledger').innerHTML = TABS.map(t => `<div class="tabpane" data-tab="${t.id}" role="tabpanel"${!state.q && t.id !== state.tab ? ' hidden' : ''}>${panes[t.id] || ''}</div>`).join('');
+  $('#tabs').classList.toggle('searching', !!state.q);
+  updateCount();
+  scrollTabIntoView();
 }
 
 /* ---------- loading saves ---------- */
@@ -812,11 +874,24 @@ function init() {
     renderLedger(state.slots[state.active].model);
     const row = document.getElementById(a.getAttribute('href').slice(1));
     if (row) {
+      const pane = row.closest('.tabpane');
+      if (pane && pane.hidden) showTab(pane.dataset.tab);
       row.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
       row.classList.add('flash');
       setTimeout(() => row.classList.remove('flash'), 1600);
     }
   });
+  // Tabs: click, in-page links into another tab (side panel, focus cards), back/forward
+  $('#tabs').addEventListener('click', e => { const b = e.target.closest('.tab'); if (b) showTab(b.dataset.tab); });
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || a.classList.contains('jump')) return;
+    const id = a.getAttribute('href').slice(1);
+    if (TABS.some(t => t.id === id)) { e.preventDefault(); showTab(id, true); return; }
+    const el = id && document.getElementById(id);
+    if (el && el.closest('.tabpane')) { e.preventDefault(); revealElement(el); }
+  });
+  window.addEventListener('hashchange', () => { const id = location.hash.slice(1); if (TABS.some(t => t.id === id) && id !== state.tab) showTab(id); });
   setupApp();
   setupReopen();
   render();
