@@ -21,12 +21,15 @@ Track everything you still need for **completion** and the **Steel Heart** achie
 
    **On a Mac**, Chrome and Edge refuse files in that folder ("contains system files"). The tracker then offers **Open live copy** (set up once with the Mac installer, updates while you play) or **Read once**. See **[Mac help](MAC.md)**.
 
-3. The page has tabs: **Next steps**, **By area**, **Shops**, Abilities & upgrades, Charms, Masks & vessels, Bosses & endings, Trials & Godhome, Grubs (grouped by area) and Achievements, each showing how many things are left. Start with **Next steps**: it reads your save and shows:
+3. The page has tabs: **Next steps**, **By area**, **Shops**, Abilities & upgrades, Charms, Masks & vessels, Bosses & endings, Trials & Godhome, Grubs (grouped by area), **Journal** and Achievements, each showing how many things are left. On a wide screen they sit in a list down the left side, grouped into Plan, Completion and More; on a narrower screen they form a row you can slide (drag it, use the mouse wheel or the ‹ › arrows), and on a phone you can also swipe left or right across the page to change tab. Start with **Next steps**: it reads your save and shows:
    - **Since last time**: what you collected since you last opened this save here, with play time and completion before and after, and a log of earlier sessions (kept in your browser only).
    - In a Steel Soul save, a **safe-first plan**: safe pickups and dream fights first (masks, vessels and nail upgrades at the top), then real fights, then the hardest fights, which you can also skip since only 100% is needed. Rows are tagged *real fight*, *dangerous* or *dream: safe to die*.
    - **By area**: pick a region and see everything left there, what you can get now first. Tap any place name on the page to open its area.
    - **Shops**: everything with a Geo price (Sly, Iselda, Salubra, the Leg Eater, the Nailsmith with his Pale Ore, Oro, the Little Fool, the Ancient Basin fountain), what you can buy now, and the Geo you carry plus relics Lemm would buy.
    - **Search**: type a name, area or merchant and press **Enter** to jump straight to it (**/** starts a search anywhere).
+   - **Journal**: all 164 Hunter’s Journal creatures in the game’s own order, each with its picture, the regions where it lives and your kills against the count its notes need, sortable by closest to complete, with the Hunter’s Mark. **Map** shows the creature on the game’s own map: a dot at every spot the game places it, rooms highlighted.
+   - **Bosses & endings** opens with a map of where every boss and warrior dream is fought: gold for defeated, orange for the ones you can fight now, grey for the ones still locked. Zoom in for their names; tap a dot to go to that boss.
+   - **The maps** move like a map: drag, pinch or scroll (after clicking) to zoom, double-click to zoom in, and buttons for zoom, back to the dots, the whole map and full screen (Esc closes).
    - the next step on a 25-step main route for a careful Steel Soul run,
    - the ability that would open the most items you're missing,
    - a **Steel Soul plan**: Steel Heart needs 100%, but the game counts up to 112%, so you can leave out 12%. It lists the risky real fights still on your list, hardest first (Trial of the Fool, Troupe Master Grimm, Traitor Lord…), so you can choose what to skip,
@@ -99,6 +102,8 @@ Steel Heart is *"Achieve 100% game completion and finish the game in Steel Soul 
 - **"You can get this now"** checks the abilities and keys your save has, plus steps that come in order (trials, pantheons, Sly's stock). Geo, Simple Keys and similar requirements are listed in each guide but not checked.
 - **Map links** point to pindrop's pin for each item. A few things with no pin of their own (Godhome pantheons, Colosseum trials, the Seer's rewards, nail upgrades) point to the entrance or the NPC.
 - **Dashed diamonds**: the save doesn't record that one on its own (for example which ending you saw). The category total above it is still exact.
+- **The journal** comes from the game’s own list (`JournalList` in `resources.assets`): names from the game’s English text, kill counts from `PlayerData.SetupNewPlayerData`, and the save’s `killed…` / `kills…` fields. A few entries added in later updates store placeholder field names, so the tracker reads each creature’s own fields. Pictures load from the [Hollow Knight Wiki](https://hollowknight.wiki) when you are online.
+- **The maps** are the game’s own pause map, rendered from its room drawings in each area’s colour (map art © Team Cherry). Every spot is placed the way the game places the Knight on it (`GameMap.PositionCompass`: room position plus the spot’s place in the room’s tilemap). Creature spots come from every room’s enemies; rooms that are not on the map (arenas, dreams, the Colosseum, the White Palace) show the way in, found from the doors that lead there. 154 of 164 creatures are placed; Godhome-only fights, Grimmkin and Lifeseeds are not.
 
 ## For developers
 
@@ -110,6 +115,8 @@ py tools/make_demo.py     # example save shown before you open yours -> src/demo
 py tools/list_items.py    # every item key in src/data.js -> tools/items.tsv
 py tools/merge_links.py   # tools/links-wiki.json + tools/links-map.json -> src/links.js
 py tools/merge_guides.py  # tools/guides-*.json (guides, needs, main route) -> src/guides.js
+py tools/make_journal_data.py <dir>  # journal list, kills, pictures, places and map spots from the game files -> tools/journal-data.json, map-rooms.json
+python tools/make_map_tiles.py <png>  # the rendered pause map -> docs/map/ tiles + tools/map-art.json (needs Pillow)
 py tools/build.py         # docs/index.html, manifest, service worker
 ```
 

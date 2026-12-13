@@ -167,10 +167,18 @@ function evaluate(save) {
     it.ready = false;
   }
   const total = cats.reduce((s, k) => s + k.pct, 0);
+  // Hunter's Journal: the game's own list (JournalList in resources.assets). An entry is recorded at the first kill
+  // (killed<Name>) and its notes open when kills<Name>, which starts at the entry's count, reaches 0.
+  const journal = (typeof JOURNAL !== 'undefined' ? JOURNAL : []).filter(r => !r.item && r.pd !== 'BindingSeal').map((r, i) => {
+    const got = c.flag(r.killedField), left = Math.max(0, c.num(r.killsField));
+    return { key: 'journal:' + r.key, cat: 'journal', n: i + 1, name: r.name, need: r.kills, kills: got ? Math.max(0, r.kills - left) : 0,
+      recorded: got, status: got && left <= 0, ghost: !!r.ghost, grimm: !!r.grimm, killedField: r.killedField, img: r.img || '',
+      places: r.places || [], more: r.more || 0, area: (r.places || []).join(', '), spots: r.spots || [], spotsMore: r.spotsMore || 0 };
+  });
   const endings = ENDINGS.map(e => ({ ...withLinks('endings', e), status: c.check(e.chk) }));
   const route = (typeof ROUTE !== 'undefined' ? ROUTE : []).map(r => ({ ...r, status: c.check(r.done) === true }));
   return {
-    c, cats, total, endings, route, finished: c.finished,
+    c, cats, total, endings, route, journal, hunterMark: c.flag('killedHunterMark'), finished: c.finished,
     stored: Number(c.pd.completionPercentage) || 0,
     perm: c.num('permadeathMode'),
     hours: c.num('playTime') / 3600,
@@ -183,9 +191,10 @@ function evaluate(save) {
 /* ---------- page ---------- */
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
-const state = { slots: [], active: -1, filter: 'missing', q: '', sample: true, timer: 0, open: new Set(),
+const state = { maps: new Set(), mapView: new Map(), mapBig: null, slots: [], active: -1, filter: 'missing', q: '', sample: true, timer: 0, open: new Set(),
   shut: new Set(),
   record: null, achPrev: {}, fresh: new Set() };
+try { state.jsort = localStorage.getItem('hkshk-jsort') || 'order'; } catch (e) { state.jsort = 'order'; }
 try { const f = localStorage.getItem('hkshk-filter'); if (f === 'all' || f === 'missing') state.filter = f; } catch (e) {}
 
 function slotLabel(s) {
@@ -522,6 +531,7 @@ function searchIndex(m) {
     for (const it of k.items) out.push({ kind: 'item', name: it.name, area: it.area || '', meta: CAT_LABEL[it.cat] || k.title,
       done: it.status === true, key: it.key, target: rowId(it), tab, extra: [it.room, it.how].join(' ') });
   }
+  (m.journal || []).forEach(e => out.push({ kind: 'item', name: e.name, area: e.places[0] || '', meta: `Journal · ${e.need ? `${e.kills} / ${e.need} kills` : 'with the journal'}`, done: e.status, key: e.key, target: rowId(e), tab: 'journal', extra: 'hunter journal' }));
   m.endings.forEach(e => out.push({ kind: 'item', name: e.name, area: '', meta: 'Ending', done: e.status === true, key: e.key, target: rowId(e), tab: 'bosses', extra: e.how || '' }));
   (m.ach || []).forEach(a => out.push({ kind: 'item', name: a.name, area: '', meta: 'Achievement', done: !!a.got,
     target: 'ach-' + a.id.toLowerCase(), tab: 'achievements', extra: a.desc }));
@@ -1044,16 +1054,17 @@ function linkRow(it) {
 
 /* ---------- tabs ---------- */
 const TABS = [
-  { id: 'next', label: 'Next steps' },
-  { id: 'areas', label: 'By area' },
-  { id: 'shops', label: 'Shops' },
-  { id: 'upgrades', label: 'Abilities & upgrades', cats: ['equipment', 'spells', 'arts', 'dream', 'nail', 'ore'] },
-  { id: 'charms', label: 'Charms', cats: ['charms'] },
-  { id: 'masks', label: 'Masks & vessels', cats: ['masks', 'vessels'] },
-  { id: 'bosses', label: 'Bosses & endings', cats: ['bosses', 'dreamers', 'warriors'] },
-  { id: 'trials', label: 'Trials & Godhome', cats: ['colosseum', 'grimm', 'godhome'] },
-  { id: 'grubs', label: 'Grubs', cats: ['grubs'] },
-  { id: 'achievements', label: 'Achievements' },
+  { id: 'next', label: 'Next steps', group: 'Plan' },
+  { id: 'areas', label: 'By area', group: 'Plan' },
+  { id: 'shops', label: 'Shops', group: 'Plan' },
+  { id: 'upgrades', label: 'Abilities & upgrades', cats: ['equipment', 'spells', 'arts', 'dream', 'nail', 'ore'], group: 'Completion' },
+  { id: 'charms', label: 'Charms', cats: ['charms'], group: 'Completion' },
+  { id: 'masks', label: 'Masks & vessels', cats: ['masks', 'vessels'], group: 'Completion' },
+  { id: 'bosses', label: 'Bosses & endings', cats: ['bosses', 'dreamers', 'warriors'], group: 'Completion' },
+  { id: 'trials', label: 'Trials & Godhome', cats: ['colosseum', 'grimm', 'godhome'], group: 'Completion' },
+  { id: 'grubs', label: 'Grubs', cats: ['grubs'], group: 'Completion' },
+  { id: 'journal', label: 'Journal', group: 'More' },
+  { id: 'achievements', label: 'Achievements', group: 'More' },
 ];
 const TAB_OF_CAT = Object.fromEntries(TABS.flatMap(t => (t.cats || []).map(c => [c, t.id])));
 try { const t = (location.hash || '').slice(1) || localStorage.getItem('hkshk-tab'); if (TABS.some(x => x.id === t)) state.tab = t; } catch (e) {}
@@ -1067,6 +1078,7 @@ function showTab(id, scroll) {
   try { localStorage.setItem('hkshk-tab', id); } catch (e) {}
   try { if (location.hash.slice(1) !== id) history.replaceState(null, '', '#' + id); } catch (e) { /* sandboxed frame */ }
   document.querySelectorAll('#tabs .tab').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === id));
+  document.querySelectorAll('#sidenav .side-tab').forEach(b => b.setAttribute('aria-current', b.dataset.tab === id ? 'page' : 'false'));
   document.querySelectorAll('#ledger .tabpane').forEach(p => { p.hidden = !state.q && p.dataset.tab !== id; });
   updateCount();
   scrollTabIntoView();
@@ -1079,10 +1091,33 @@ function revealElement(el) {
   el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
 }
 // Keep the selected tab visible in the sideways-scrolling tab bar (phones).
+// The tab row slides: arrows at its ends when it overflows, the mouse wheel and a drag scroll it sideways.
+function tabArrows() {
+  const bar = $('#tabs');
+  if (!bar) return;
+  const more = bar.scrollWidth > bar.clientWidth + 2;
+  const atStart = bar.scrollLeft <= 2, atEnd = bar.scrollLeft + bar.clientWidth >= bar.scrollWidth - 2;
+  $('#tabs-prev').hidden = !more || atStart;
+  $('#tabs-next').hidden = !more || atEnd;
+  bar.classList.toggle('fade-l', more && !atStart);
+  bar.classList.toggle('fade-r', more && !atEnd);
+}
+// Go to the tab before or after the current one (swipes on phones).
+function stepTab(d) {
+  const i = TABS.findIndex(t => t.id === state.tab), n = TABS[i + d];
+  if (!n) return;
+  showTab(n.id);
+  const bar = $('.tools-bar');
+  if (bar.getBoundingClientRect().top < 0) bar.scrollIntoView({ block: 'start' });
+}
+// Keep the selected tab visible in the sideways-scrolling tab bar (phones).
 function scrollTabIntoView() {
   const bar = $('#tabs'), b = bar && bar.querySelector('.tab[aria-selected="true"]');
-  if (b && (b.offsetLeft < bar.scrollLeft || b.offsetLeft + b.offsetWidth > bar.scrollLeft + bar.clientWidth))
-    bar.scrollLeft = Math.max(0, b.offsetLeft - 16);
+  if (b) {   // centre the open tab when it is out of view (on-screen boxes: the row sits inside the arrows' wrapper)
+    const br = bar.getBoundingClientRect(), r = b.getBoundingClientRect();
+    if (br.width && (r.left < br.left + 8 || r.right > br.right - 8)) bar.scrollTo({ left: bar.scrollLeft + (r.left + r.width / 2) - (br.left + br.width / 2), behavior: 'instant' });
+  }
+  tabArrows();
 }
 function updateCount() {
   const panes = [...document.querySelectorAll('#ledger .tabpane')].filter(p => !p.hidden);
@@ -1112,10 +1147,365 @@ function catSection(k) {
     ${k.note ? `<p class="cat-note">${esc(k.note)}</p>` : ''}${body}</section>`;
 }
 
+const WIKI_IMG = 'https://cdn.wikimg.net/en/hkwiki/images/';
+function journalPic(e) {
+  if (!e.img) return '<span class="jpic none" aria-hidden="true"></span>';
+  const file = e.img.split('/').pop();
+  return `<img class="jpic" src="${WIKI_IMG}thumb/${esc(e.img)}/60px-${esc(file)}" srcset="${WIKI_IMG}${esc(e.img)} 2x" width="52" height="52" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'jpic none'}))">`;
+}
+function journalPlaces(e) {
+  if (!e.places.length) return '';
+  return `<div class="place sm jpl">${e.places.map(r => `<a class="pl-r" href="#areas" data-area="${esc(r)}" title="Everything in ${esc(r)}">${esc(r)}</a>`).join('')}${e.more ? `<span class="pl-d">+${e.more} more</span>` : ''}</div>`;
+}
+
+/* ---------- the game's own map, drawn from its room outlines ---------- */
+// MAPROOMS.rooms: {Room: [centre x, centre y, width, height, region index]} from the pause map (Game_Map_Hornet);
+// spots are placed the way the game places Hornet on it (GameMap.GetMapPosition).
+const MAPD = typeof MAPROOMS !== 'undefined' ? MAPROOMS : null;
+let mapAll = null;
+function mapBounds() {
+  if (!mapAll) {
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const r of Object.values(MAPD.rooms)) {
+      x0 = Math.min(x0, r[0] - r[2] / 2); x1 = Math.max(x1, r[0] + r[2] / 2); y0 = Math.min(y0, r[1] - r[3] / 2); y1 = Math.max(y1, r[1] + r[3] / 2);
+    }
+    mapAll = [x0 - 0.5, y0 - 0.5, x1 + 0.5, y1 + 0.5];
+  }
+  return mapAll;
+}
+// MAPART: the pause map drawn from the game's own room sprites (tools/make_map_tiles.py): one low-detail image of the
+// whole map plus 512 px tiles at two sharper levels, placed in the same map units as the rooms and spots.
+const MAPA = typeof MAPART !== 'undefined' ? MAPART : null;
+if (MAPA) MAPA.levels.forEach(l => { l.set = new Set(l.have); });
+function mapArt(x0, y0, x1, y1, pxw) {
+  if (!MAPA) return '';
+  const [X0, Y0, X1, Y1] = MAPA.bounds;
+  let out = `<image href="${MAPA.low}" x="${X0}" y="${-Y1}" width="${(X1 - X0).toFixed(4)}" height="${(Y1 - Y0).toFixed(4)}" preserveAspectRatio="none"/>`;
+  const need = pxw / (x1 - x0) * Math.min(2, devicePixelRatio || 1);   // screen pixels per map unit
+  const li = need > 70 ? 1 : need > 30 ? 0 : -1;
+  if (li >= 0) {
+    const lv = MAPA.levels[li], t = MAPA.tile / lv.s;
+    const c0 = Math.max(0, Math.floor((x0 - X0) / t)), c1 = Math.min(lv.cols - 1, Math.floor((x1 - X0) / t));
+    const r0 = Math.max(0, Math.floor((Y1 - y1) / t)), r1 = Math.min(lv.rows - 1, Math.floor((Y1 - y0) / t));
+    if ((c1 - c0 + 1) * (r1 - r0 + 1) <= 80) {
+      for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) {
+        if (!lv.set.has(c + '_' + r)) continue;
+        const tw = Math.min(MAPA.tile, lv.w - c * MAPA.tile) / lv.s, th = Math.min(MAPA.tile, lv.h - r * MAPA.tile) / lv.s;
+        out += `<image href="${MAPA.base}${li + 1}/${c}_${r}.webp?v=${MAPA.v}" x="${(X0 + c * t).toFixed(4)}" y="${(-Y1 + r * t).toFixed(4)}" width="${tw.toFixed(4)}" height="${th.toFixed(4)}" preserveAspectRatio="none"/>`;
+      }
+    }
+  }
+  return `<g class="art">${out}</g>`;
+}
+function regionOfRoom(room) {
+  const r = MAPD && MAPD.rooms[room];
+  return r && r[4] >= 0 ? MAPD.regions[r[4]][0] : '';
+}
+// A map box is 16:9 on the page; in full screen it takes the window's shape.
+function mapAspect(key) {
+  return state.mapBig === key ? Math.max(0.5, innerWidth * 0.94 / Math.max(220, innerHeight * 0.94 - 120)) : 16 / 9;
+}
+function shapeView(cx, cy, w, h, aspect) {
+  if (w / h < aspect) w = h * aspect; else h = w / aspect;
+  return [cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2];
+}
+function wholeView(aspect) {
+  const [x0, y0, x1, y1] = mapBounds();
+  return shapeView((x0 + x1) / 2, (y0 + y1) / 2, x1 - x0, y1 - y0, aspect);
+}
+// the spots with some of the map around them
+function fitView(spots, aspect) {
+  if (!spots.length) return wholeView(aspect);
+  const xs = spots.map(s => s.x), ys = spots.map(s => s.y);
+  let x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const pad = Math.max(1.6, 0.18 * Math.max(x1 - x0, y1 - y0));
+  return shapeView((x0 + x1) / 2, (y0 + y1) / 2, Math.max(x1 - x0 + 2 * pad, 9), Math.max(y1 - y0 + 2 * pad, 9 / aspect), aspect);
+}
+// keep the view on the map and between a room or two wide and a bit more than the whole map
+function clampView(v) {
+  const [X0, Y0, X1, Y1] = mapBounds();
+  let w = v[2] - v[0], h = v[3] - v[1];
+  const aspect = w / h, maxW = Math.max(X1 - X0, (Y1 - Y0) * aspect) * 1.3, minW = 1.2;
+  const f = w > maxW ? maxW / w : w < minW ? minW / w : 1;
+  w *= f; h *= f;
+  const cx = Math.min(X1, Math.max(X0, (v[0] + v[2]) / 2)), cy = Math.min(Y1, Math.max(Y0, (v[1] + v[3]) / 2));
+  return [cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2];
+}
+// spots: [{x, y, cls, title}]. Opens on the spots; dragging and zooming change state.mapView for that map.
+function miniMap(spots, label, key) {
+  if (!MAPD) return '';
+  const [x0, y0, x1, y1] = (key && state.mapView.get(key)) || fitView(spots, mapAspect(key));
+  const prev = key && document.querySelector(`svg.minimap[data-mapkey="${CSS.escape(key)}"]`);
+  const pxw = (prev && prev.getBoundingClientRect().width) || (state.mapBig === key ? innerWidth * 0.94 : Math.min(innerWidth, 1000));
+  const w = x1 - x0, h = y1 - y0, u = Math.max(w, h);
+  const hot = new Set(spots.map(s => s.room).filter(Boolean));
+  const rects = Object.entries(MAPD.rooms).filter(([, r]) => r[0] + r[2] / 2 > x0 && r[0] - r[2] / 2 < x1 && r[1] + r[3] / 2 > y0 && r[1] - r[3] / 2 < y1)
+    .map(([n, r]) => `<rect${hot.has(n) ? ' class="hot"' : ''} x="${(r[0] - r[2] / 2).toFixed(3)}" y="${(-r[1] - r[3] / 2).toFixed(3)}" width="${r[2]}" height="${r[3]}"><title>${esc(n)}</title></rect>`).join('');
+  const ppu = Math.max(pxw / w, 1);   // screen pixels per map unit: labels and dots keep one size on screen at any zoom
+  const fs = (pxw < 500 ? 11.5 : 13.5) / ppu;
+  const labels = MAPD.regions.filter(([, x, y]) => x > x0 && x < x1 && y > y0 && y < y1)
+    .map(([n, x, y]) => `<text x="${x}" y="${-y}" font-size="${fs.toFixed(3)}">${esc(n)}</text>`).join('');
+  const r = (pxw < 500 ? 5 : 6) / ppu;
+  const named = ppu > 30;   // close enough in: write names next to the dots that have one
+  const dots = spots.map(s => `<g class="sp ${s.cls || ''}"${s.goto ? ` data-goto-row="${esc(s.goto)}"` : ''}><circle class="halo" cx="${s.x}" cy="${-s.y}" r="${(r * 2.1).toFixed(3)}"/><circle cx="${s.x}" cy="${-s.y}" r="${r.toFixed(3)}"/><title>${esc(s.title || '')}</title></g>`).join('')
+    + (named ? spots.filter(s => s.label).map(s => `<text class="splabel" x="${(s.x + r * 1.9).toFixed(3)}" y="${(-s.y).toFixed(3)}" font-size="${(12 / ppu).toFixed(4)}">${esc(s.label)}</text>`).join('') : '');
+  return `<svg class="minimap${MAPA ? ' has-art' : ''}" data-mapkey="${esc(key || '')}" data-view="${[x0, y0, x1, y1].map(v => v.toFixed(3)).join(',')}" viewBox="${x0.toFixed(3)} ${(-y1).toFixed(3)} ${w.toFixed(3)} ${h.toFixed(3)}" preserveAspectRatio="xMidYMid slice" tabindex="0" role="application" aria-label="${esc(label || 'Map')}. Drag to move, plus and minus or the mouse wheel to zoom, arrow keys to move.">
+    ${mapArt(x0, y0, x1, y1, pxw)}<g class="rooms">${rects}</g><g class="rlabels">${labels}</g><g class="spots">${dots}</g></svg>`;
+}
+const mapStore = new Map();   // what each open map shows, to redraw it in place
+function mapPanel(key, spots, opts = {}) {
+  mapStore.set(key, { spots, opts });
+  const big = state.mapBig === key;
+  const byRoom = [];
+  spots.forEach(s => { const g = byRoom.find(x => x.room === s.room); if (g) g.n++; else if (s.room) byRoom.push({ room: s.room, n: 1 }); });
+  const k = esc(key);
+  return `<div class="mapbox${big ? ' big' : ''}" data-mapfor="${k}"${big ? ' role="dialog" aria-modal="true" aria-label="Map, full screen"' : ''}>
+    <div class="map-stage">
+      ${miniMap(spots, opts.label, key)}
+      <div class="map-ctl" role="group" aria-label="Map controls">
+        <button type="button" data-mapact="in" data-key="${k}" title="Zoom in" aria-label="Zoom in">+</button>
+        <button type="button" data-mapact="out" data-key="${k}" title="Zoom out" aria-label="Zoom out">−</button>
+        <button type="button" data-mapact="fit" data-key="${k}" title="Back to the dots" aria-label="Back to the dots"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="7.5" fill="none"/></svg></button>
+        <button type="button" data-mapact="whole" data-key="${k}" title="Whole map" aria-label="Whole map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14" fill="none"/></svg></button>
+        <button type="button" data-mapact="big" data-key="${k}" title="${big ? 'Close full screen (Esc)' : 'Full screen'}" aria-label="${big ? 'Close full screen' : 'Full screen'}">${big ? '✕' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none"/></svg>'}</button>
+      </div>
+      <div class="map-hint" aria-hidden="true">Drag to move · ${matchMedia('(pointer: coarse)').matches ? 'pinch' : 'scroll'} to zoom</div>
+    </div>
+    <div class="map-foot">
+      ${opts.legend || ''}
+      ${opts.rooms === false ? '' : `<span class="map-rooms">${byRoom.slice(0, 12).map(g => `<span title="${esc(regionOfRoom(g.room))}">${esc(g.room)}${g.n > 1 ? ` ×${g.n}` : ''}</span>`).join('')}${byRoom.length > 12 ? `<span>+${byRoom.length - 12} more rooms</span>` : ''}</span>`}
+      ${opts.pd ? `<a class="lk map" href="https://pindrop.gg/hollow-knight-silksong/map?marker=${esc(opts.pd)}" target="_blank" rel="noopener">PinDrop ↗</a>` : ''}
+    </div>
+    <p class="map-note">${esc(opts.note || 'Dots are where the game places them in each room, on the game’s own map.')}</p></div>`;
+}
+
+/* moving the map: drag, pinch, wheel (once the map is clicked, or in full screen), double-click, keys, buttons */
+const mapSvg = key => document.querySelector(`svg.minimap[data-mapkey="${CSS.escape(key)}"]`);
+const viewOf = svg => svg.dataset.view.split(',').map(Number);
+function mapScale(svg, v) {   // screen pixels per map unit and the offsets of the shown area (slice)
+  const b = svg.getBoundingClientRect(), w = v[2] - v[0], h = v[3] - v[1], sc = Math.max(b.width / w, b.height / h);
+  return { b, sc, ox: (b.width - w * sc) / 2, oy: (b.height - h * sc) / 2 };
+}
+function setMapView(svg, v, redraw) {
+  v = clampView(v);
+  svg.setAttribute('viewBox', `${v[0].toFixed(4)} ${(-v[3]).toFixed(4)} ${(v[2] - v[0]).toFixed(4)} ${(v[3] - v[1]).toFixed(4)}`);
+  svg.dataset.view = v.map(n => n.toFixed(4)).join(',');
+  state.mapView.set(svg.dataset.mapkey, v);
+  if (redraw) redrawMapSoon(svg.dataset.mapkey);
+}
+let mapRedrawT = 0;
+const mapDrag = { key: '', pts: new Map(), anchor: [], view: null, moved: false, tap: null };
+function redrawMapSoon(key, now) { clearTimeout(mapRedrawT); mapRedrawT = setTimeout(() => redrawMap(key), now ? 0 : 180); }
+function redrawMap(key) {   // new tiles, dot and label sizes for the view
+  if (mapDrag.pts.size) return redrawMapSoon(key);
+  const svg = mapSvg(key), ent = mapStore.get(key);
+  if (!svg || !ent) return;
+  const focused = document.activeElement === svg;
+  svg.outerHTML = miniMap(ent.spots, ent.opts.label, key);
+  if (focused) mapSvg(key).focus({ preventScroll: true });
+}
+function zoomMap(svg, f, cx, cy) {   // f < 1 zooms in, around a screen point or the centre
+  const v = viewOf(svg);
+  let px = (v[0] + v[2]) / 2, py = (v[1] + v[3]) / 2;
+  if (cx != null) { const m = mapScale(svg, v); px = v[0] + (cx - m.b.left - m.ox) / m.sc; py = v[3] - (cy - m.b.top - m.oy) / m.sc; }
+  setMapView(svg, [px - (px - v[0]) * f, py - (py - v[1]) * f, px + (v[2] - px) * f, py + (v[3] - py) * f], true);
+}
+function flashMapHint(svg, text) {
+  const h = svg.parentElement.querySelector('.map-hint');
+  if (!h) return;
+  h.textContent = text; h.classList.add('flash');
+  clearTimeout(h._t); h._t = setTimeout(() => h.classList.remove('flash'), 1400);
+}
+function toggleBigMap(key) {
+  const opening = state.mapBig !== key;
+  if (state.mapBig && state.mapBig !== key) { const old = state.mapBig; state.mapBig = null; const e = mapStore.get(old), bx = document.querySelector(`.mapbox[data-mapfor="${CSS.escape(old)}"]`); if (e && bx) bx.outerHTML = mapPanel(old, e.spots, e.opts); }
+  state.mapBig = opening ? key : null;
+  const v = state.mapView.get(key);
+  if (v) {   // keep the middle and the width, take the new shape
+    const w = v[2] - v[0];
+    state.mapView.set(key, shapeView((v[0] + v[2]) / 2, (v[1] + v[3]) / 2, w, w / mapAspect(key), mapAspect(key)));
+  }
+  document.body.classList.toggle('map-open', opening);
+  const ent = mapStore.get(key), box = document.querySelector(`.mapbox[data-mapfor="${CSS.escape(key)}"]`);
+  if (ent && box) box.outerHTML = mapPanel(key, ent.spots, ent.opts);
+  requestAnimationFrame(() => { const s = mapSvg(key); if (s) { redrawMap(key); const n = mapSvg(key); if (n) n.focus({ preventScroll: true }); } });
+}
+function setupMaps() {
+  document.addEventListener('pointerdown', e => {
+    const svg = e.target.closest('svg.minimap[data-mapkey]');
+    if (!svg || e.button > 0) return;
+    if (mapDrag.key !== svg.dataset.mapkey) mapDrag.pts.clear();
+    svg.focus({ preventScroll: true });
+    try { svg.setPointerCapture(e.pointerId); } catch (err) {}
+    mapDrag.key = svg.dataset.mapkey;
+    mapDrag.pts.set(e.pointerId, [e.clientX, e.clientY]);
+    mapDrag.anchor = [...mapDrag.pts.values()].map(p => [...p]);
+    mapDrag.view = viewOf(svg);
+    if (mapDrag.pts.size === 1) { mapDrag.moved = false; mapDrag.tap = e.target.closest('[data-goto-row]'); }
+    svg.classList.add('grabbing');
+  });
+  document.addEventListener('pointermove', e => {
+    if (!mapDrag.pts.has(e.pointerId)) return;
+    const svg = mapSvg(mapDrag.key);
+    if (!svg) return;
+    mapDrag.pts.set(e.pointerId, [e.clientX, e.clientY]);
+    const P = [...mapDrag.pts.values()], A = mapDrag.anchor, v = mapDrag.view, m = mapScale(svg, v);
+    if (P.length === 1 && A.length === 1) {
+      const dx = P[0][0] - A[0][0], dy = P[0][1] - A[0][1];
+      if (Math.abs(dx) + Math.abs(dy) > 4) mapDrag.moved = true;
+      if (mapDrag.moved) setMapView(svg, [v[0] - dx / m.sc, v[1] + dy / m.sc, v[2] - dx / m.sc, v[3] + dy / m.sc]);
+    } else if (P.length >= 2 && A.length >= 2) {   // pinch: the map point under the fingers stays under them
+      const d0 = Math.hypot(A[0][0] - A[1][0], A[0][1] - A[1][1]) || 1, d1 = Math.hypot(P[0][0] - P[1][0], P[0][1] - P[1][1]) || 1;
+      const f = d0 / d1, w = (v[2] - v[0]) * f, h = (v[3] - v[1]) * f, nsc = m.sc / f;
+      const ax = (A[0][0] + A[1][0]) / 2, ay = (A[0][1] + A[1][1]) / 2, bx = (P[0][0] + P[1][0]) / 2, by = (P[0][1] + P[1][1]) / 2;
+      const px = v[0] + (ax - m.b.left - m.ox) / m.sc, py = v[3] - (ay - m.b.top - m.oy) / m.sc;
+      const x0 = px - (bx - m.b.left - (m.b.width - w * nsc) / 2) / nsc, y1 = py + (by - m.b.top - (m.b.height - h * nsc) / 2) / nsc;
+      mapDrag.moved = true;
+      setMapView(svg, [x0, y1 - h, x0 + w, y1]);
+    }
+  });
+  const end = e => {
+    if (!mapDrag.pts.has(e.pointerId)) return;
+    mapDrag.pts.delete(e.pointerId);
+    const svg = mapSvg(mapDrag.key);
+    if (mapDrag.pts.size) { mapDrag.anchor = [...mapDrag.pts.values()].map(p => [...p]); if (svg) mapDrag.view = viewOf(svg); return; }
+    if (svg) svg.classList.remove('grabbing');
+    if (mapDrag.moved) redrawMapSoon(mapDrag.key, true);
+    else if (mapDrag.tap) {   // a tap on a dot that has a row: go to it
+      const id = mapDrag.tap.dataset.gotoRow;
+      mapDrag.tap = null;
+      if (state.mapBig) toggleBigMap(state.mapBig);
+      // the search's jump: it switches to Everything when the row is hidden by To do, and to the right tab
+      const en = searchIndex(state.slots[state.active].model).find(x => x.target === id);
+      if (en) goTo(en);
+      else { const row = document.getElementById(id); if (row) { revealElement(row); row.classList.add('flash'); setTimeout(() => row.classList.remove('flash'), 1600); } }
+    }
+  };
+  document.addEventListener('pointerup', end);
+  document.addEventListener('pointercancel', end);
+  document.addEventListener('wheel', e => {
+    const svg = e.target.closest('svg.minimap[data-mapkey]');
+    if (!svg) return;
+    if (document.activeElement !== svg && state.mapBig !== svg.dataset.mapkey) { flashMapHint(svg, 'Click the map first, then scroll to zoom'); return; }
+    e.preventDefault();
+    zoomMap(svg, Math.exp((e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY) * 0.0016), e.clientX, e.clientY);
+  }, { passive: false });
+  document.addEventListener('dblclick', e => {
+    const svg = e.target.closest('svg.minimap[data-mapkey]');
+    if (svg) { e.preventDefault(); zoomMap(svg, e.shiftKey ? 2 : 0.5, e.clientX, e.clientY); }
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && state.mapBig) { e.preventDefault(); toggleBigMap(state.mapBig); return; }
+    const svg = e.target.closest && e.target.closest('svg.minimap[data-mapkey]');
+    if (!svg || e.ctrlKey || e.metaKey || e.altKey) return;
+    const v = viewOf(svg), w = v[2] - v[0], h = v[3] - v[1];
+    const pan = { ArrowLeft: [-0.15 * w, 0], ArrowRight: [0.15 * w, 0], ArrowUp: [0, 0.15 * h], ArrowDown: [0, -0.15 * h] }[e.key];
+    if (pan) { e.preventDefault(); setMapView(svg, [v[0] + pan[0], v[1] + pan[1], v[2] + pan[0], v[3] + pan[1]], true); }
+    else if (e.key === '+' || e.key === '=') { e.preventDefault(); zoomMap(svg, 0.7); }
+    else if (e.key === '-' || e.key === '_') { e.preventDefault(); zoomMap(svg, 1 / 0.7); }
+    else if (e.key === '0') { e.preventDefault(); state.mapView.delete(svg.dataset.mapkey); redrawMap(svg.dataset.mapkey); }
+  });
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-mapact]');
+    if (!b) return;
+    const key = b.dataset.key, svg = mapSvg(key), act = b.dataset.mapact;
+    if (!svg) return;
+    if (act === 'in') zoomMap(svg, 0.6);
+    else if (act === 'out') zoomMap(svg, 1 / 0.6);
+    else if (act === 'fit') { state.mapView.delete(key); redrawMap(key); }
+    else if (act === 'whole') setMapView(svg, wholeView(mapAspect(key)), true);
+    else if (act === 'big') toggleBigMap(key);
+  });
+  addEventListener('resize', () => { if (state.mapBig) redrawMapSoon(state.mapBig); });
+}
+function journalSpots(e) {
+  // a 4th value marks a room that is not on the game's map: the dot is its entrance (from PinDrop's pin)
+  return e.spots.map(([room, x, y, near]) => ({ room, x, y, cls: near ? 'near' : '', near: !!near,
+    title: `${e.name}: ${room}${regionOfRoom(room) ? ', ' + regionOfRoom(room) : ''}${near ? ' (room not on the game’s map: the dot is its entrance)' : ''}` }));
+}
+function mapToggle(key, label, has) {
+  if (!has || !MAPD) return '';
+  const open = state.maps.has(key);
+  return `<button type="button" class="lk map" data-maptoggle="${esc(key)}" aria-expanded="${open}">${open ? 'Hide map' : label || 'Map'}</button>`;
+}
+
+
+/* ---------- Hunter's Journal ---------- */
+function journalRow(e) {
+  const st = e.status ? 'done' : 'missing';
+  const chips = (e.ghost ? '<span class="chip">Warrior Dream</span>' : '') + (e.grimm ? '<span class="chip">Grimm Troupe</span>' : '');
+  const left = Math.max(0, e.need - e.kills);
+  const prog = e.need === 0 ? (e.recorded ? 'filled in with the journal' : 'filled in when you get the journal')
+    : `<b>${e.kills}</b> / ${e.need} ${e.need === 1 ? 'kill' : 'kills'}${e.status ? ' · notes complete' : e.recorded ? ` · ${left} to go for the notes` : ' · not recorded yet'}`;
+  return `<li class="item jrow ${st}" id="${rowId(e)}">
+    <span class="mk" aria-label="${st}"></span>
+    <div class="jbody">${journalPic(e)}<div>
+      <div class="nm">${esc(e.name)}${chips}</div>
+      ${journalPlaces(e)}
+      <div class="jprog"><span class="bar"><i style="width:${e.need ? Math.min(100, 100 * e.kills / e.need).toFixed(1) : e.recorded ? 100 : 0}%"></i></span><span>${prog}</span></div></div></div>
+    <div class="where"><span class="jn">#${e.n}</span>
+      <div class="links">${mapToggle(e.key, 'Map', e.spots.length)}</div></div>
+    ${state.maps.has(e.key) && e.spots.length ? mapPanel(e.key, journalSpots(e), { label: `Where ${e.name} lives`,
+      legend: e.spots.some(x => x[3]) ? '<span class="map-legend"><i class="lg"></i>exact spot<i class="lg near"></i>the way in (room not on the map)</span>' : '',
+      note: `Each dot is one ${e.name} where the game places it${e.spotsMore ? ` (the first ${e.spots.length} of ${e.spots.length + e.spotsMore})` : ''}.${e.spots.some(x => x[3]) ? ' Rooms that are not on the game’s map (arenas, dreams, the Colosseum) show the way in.' : ''}` }) : ''}</li>`;
+}
+function renderJournal(m) {
+  const list = m.journal || [];
+  if (!list.length) return '';
+  const rec = list.filter(e => e.recorded).length, done = list.filter(e => e.status).length;
+  const close = list.filter(e => e.recorded && !e.status && e.need > 0).sort((a, b) => (a.need - a.kills) - (b.need - b.kills));
+  const rows = list.filter(matches);
+  const sorted = state.jsort === 'left' ? [...rows].sort((a, b) => (a.status - b.status) || (b.recorded - a.recorded) || ((a.need - a.kills) - (b.need - b.kills)) || a.n - b.n) : rows;
+  return `<section class="cat" id="journal-list"><div class="cat-head"><h2>Hunter’s Journal</h2>
+      <span class="tally"><b>${done}</b> / ${list.length} entries complete</span></div>
+    <div class="fishhead jhead"><div class="fh-num"><b>${done}</b><span>/ ${list.length} complete</span></div>
+      <div class="fh-bar"><div class="bar big"><i style="width:${(100 * done / Math.max(1, list.length)).toFixed(1)}%"></i></div></div>
+      <div class="fh-stats"><span class="fstat${m.hunterMark ? ' ok' : ''}">${m.hunterMark ? '✓' : '○'} Hunter’s Mark <i>${m.hunterMark ? 'received from the Hunter' : 'complete every entry’s notes, then see the Hunter in Greenpath'}</i></span>
+        <span class="fstat"><i>${rec} recorded · ${done} with notes complete</i></span></div>
+      ${close.length ? `<p class="fwait">Closest to complete: ${close.slice(0, 4).map(e => `<a href="#${rowId(e)}" data-goto="${esc(rowId(e))}">${esc(e.name)}</a> (${e.need - e.kills} to go)`).join(', ')}.</p>` : ''}</div>
+    <div class="fishlist-head"><p class="cat-note">Every entry in the game’s own order with this save’s kills. The entry fills in at the first kill; its notes open at the kill count.</p>
+      <div class="seg" id="jsort" role="group" aria-label="Order">
+        <button type="button" data-s="order" aria-pressed="${state.jsort !== 'left'}">Journal order</button>
+        <button type="button" data-s="left" aria-pressed="${state.jsort === 'left'}">Closest first</button></div></div>
+    ${sorted.length ? `<ul class="items">${sorted.map(journalRow).join('')}</ul>` : '<p class="empty">Every entry complete. Choose Everything to see them.</p>'}</section>`;
+}
+
+/* ---------- bosses on the map ---------- */
+// A boss's spot is its journal entry's (matched by the save flag that checks it), in the boss's own region when it has several.
+// Hornet is one journal entry for two fights, each checked by its own flag and fought in its own room.
+const BOSS_ENTRY = { hornet1Defeated: ['killedHornet', 'Fungus1_04'], hornetOutskirtsDefeated: ['killedHornet', 'Deepnest_East_Hornet'] };
+function bossSpot(b, m) {
+  const flag = b.chk && b.chk[0] === 'flag' ? b.chk[1] : '';
+  const [field, room] = BOSS_ENTRY[flag] || [flag, ''];
+  const je = field && (m.journal || []).find(e => e.killedField === field);
+  if (!je || !je.spots.length) return null;
+  const reg = regionsOf(b.area || '')[0];
+  const s = (room && je.spots.find(x => x[0] === room)) || je.spots.find(x => regionOfRoom(x[0]) === reg && !x[3]) || je.spots.find(x => !x[3]) || je.spots[0];
+  return { room: s[0], x: s[1], y: s[2], near: !!s[3] };
+}
+function bossMap(m) {
+  if (!MAPD) return '';
+  const all = m.cats.filter(k => k.id === 'bosses' || k.id === 'warriors').flatMap(k => k.items);
+  const spots = all.map(b => {
+    const p = bossSpot(b, m);
+    if (!p) return null;
+    const st = b.status === true ? 'defeated' : b.ready ? 'you can fight it now' : `locked for now${b.missingNeeds && b.missingNeeds.length ? ': needs ' + b.missingNeeds.map(n => NEEDS[n] ? NEEDS[n].label : n).join(', ') : ''}`;
+    return { ...p, cls: b.status === true ? 'done' : b.ready ? '' : 'dim', label: b.name, goto: rowId(b),
+      title: `${b.name}, ${p.room}${regionOfRoom(p.room) ? ' (' + regionOfRoom(p.room) + ')' : ''}: ${st}${p.near ? '. Its arena is not on the game’s map, so the dot is the way in.' : ''}` };
+  }).filter(Boolean);
+  const done = all.filter(b => b.status === true).length;
+  return `<section class="cat" id="boss-map"><div class="cat-head"><h2>Where the bosses are</h2><span class="tally"><b>${done}</b> / ${all.length} defeated</span></div>
+    ${mapPanel('bosses:all', spots, { label: 'Where every boss is fought', rooms: false,
+    legend: `<span class="map-legend"><i class="lg done"></i>defeated (${done})<i class="lg"></i>can fight now (${all.filter(b => b.status !== true && b.ready).length})<i class="lg dim"></i>locked for now (${all.filter(b => b.status !== true && !b.ready).length})</span>`,
+    note: `Every boss and warrior dream where you fight it (${spots.length} of ${all.length} placed). Zoom in to see their names; tap a dot to go to that boss. Dreams and arenas that are not on the game’s map show the way in.` })}</section>`;
+}
+
 function renderLedger(m) {
   const panes = {}, left = {};
   const add = (tab, html, todo) => { panes[tab] = (panes[tab] || '') + html; left[tab] = (left[tab] || 0) + (todo || 0); };
+  add('bosses', bossMap(m));
   for (const k of m.cats) if (TAB_OF_CAT[k.id]) add(TAB_OF_CAT[k.id], catSection(k), k.items.filter(i => i.status !== true).length);
+  add('journal', renderJournal(m), (m.journal || []).filter(e => !e.status).length);
 
   const endRows = m.endings.filter(e => (state.filter !== 'missing' || e.status !== true) && (!state.q || matches(e)));
   add('bosses', `<section class="cat" id="endings"><div class="cat-head"><h2>Endings</h2>
@@ -1168,6 +1558,16 @@ function renderLedger(m) {
   $('#ledger').innerHTML = TABS.map(t => `<div class="tabpane" data-tab="${t.id}" role="tabpanel"${!state.q && t.id !== state.tab ? ' hidden' : ''}>${panes[t.id] || ''}</div>`).join('');
   if (refocus) { const el = document.querySelector(refocus); if (el) el.focus({ preventScroll: true }); }
   $('#tabs').classList.toggle('searching', !!state.q);
+  // The same tabs as a list down the left on wide screens, in groups
+  let lastGroup = '';
+  $('#sidenav').innerHTML = TABS.map(t => {
+    const head = t.group && t.group !== lastGroup ? `<span class="side-h">${esc(t.group)}</span>` : '';
+    lastGroup = t.group || lastGroup;
+    return `${head}<button class="side-tab" type="button" data-tab="${t.id}" aria-current="${t.id === state.tab ? 'page' : 'false'}">
+      <span>${esc(t.label)}</span>${left[t.id] ? `<span class="tab-n">${left[t.id]}</span>` : ''}</button>`;
+  }).join('');
+  $('#sidenav').classList.toggle('searching', !!state.q);
+  tabArrows();
   updateCount();
   scrollTabIntoView();
 }
@@ -1535,7 +1935,47 @@ function init() {
     }
   });
   // Tabs: click, in-page links into another tab (side panel, focus cards), back/forward
-  $('#tabs').addEventListener('click', e => { const b = e.target.closest('.tab'); if (b) showTab(b.dataset.tab); });
+  let dragMoved = false;
+  $('#tabs').addEventListener('click', e => { if (dragMoved) { dragMoved = false; return; } const b = e.target.closest('.tab'); if (b) showTab(b.dataset.tab); });
+  $('#sidenav').addEventListener('click', e => {
+    const b = e.target.closest('.side-tab');
+    if (!b) return;
+    showTab(b.dataset.tab);
+    const main = $('.board-main');
+    if (main.getBoundingClientRect().top < 0) main.scrollIntoView({ block: 'start' });
+  });
+  // Slide the tab row: arrows, mouse wheel, and drag with the mouse (touch screens scroll it natively)
+  const tabsEl = $('#tabs');
+  $('#tabs-prev').addEventListener('click', () => tabsEl.scrollBy({ left: -tabsEl.clientWidth * 0.7, behavior: 'smooth' }));
+  $('#tabs-next').addEventListener('click', () => tabsEl.scrollBy({ left: tabsEl.clientWidth * 0.7, behavior: 'smooth' }));
+  tabsEl.addEventListener('scroll', tabArrows, { passive: true });
+  window.addEventListener('resize', tabArrows);
+  tabsEl.addEventListener('wheel', e => {
+    if (tabsEl.scrollWidth <= tabsEl.clientWidth || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    e.preventDefault();
+    tabsEl.scrollBy({ left: e.deltaY, behavior: 'instant' });
+  }, { passive: false });
+  let drag = null;
+  tabsEl.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && e.button === 0) drag = { x: e.clientX, left: tabsEl.scrollLeft }; });
+  window.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x;
+    if (Math.abs(dx) > 5) { dragMoved = true; tabsEl.classList.add('dragging'); }
+    if (dragMoved) tabsEl.scrollLeft = drag.left - dx;
+  });
+  window.addEventListener('pointerup', () => { if (drag) { drag = null; tabsEl.classList.remove('dragging'); setTimeout(() => { dragMoved = false; }, 0); } });
+  // Swipe left or right on the page (touch screens) for the next or previous tab
+  let touch = null;
+  $('#ledger').addEventListener('touchstart', e => {
+    const t = e.touches[0];
+    touch = e.touches.length === 1 && !e.target.closest('input, textarea, select, .tabs, .track, pre, .scroll, .minimap') ? { x: t.clientX, y: t.clientY, at: Date.now() } : null;
+  }, { passive: true });
+  $('#ledger').addEventListener('touchend', e => {
+    if (!touch) return;
+    const t = e.changedTouches[0], dx = t.clientX - touch.x, dy = t.clientY - touch.y;
+    if (Math.abs(dx) > 80 && Math.abs(dx) > 2 * Math.abs(dy) && Date.now() - touch.at < 700) stepTab(dx < 0 ? 1 : -1);
+    touch = null;
+  }, { passive: true });
   document.addEventListener('click', e => {
     const gt = e.target.closest('[data-goto]');
     if (gt) {
@@ -1555,7 +1995,24 @@ function init() {
     if (el && el.closest('.tabpane')) { e.preventDefault(); revealElement(el); }
   });
   window.addEventListener('hashchange', () => { const id = location.hash.slice(1); if (TABS.some(t => t.id === id) && id !== state.tab) showTab(id); });
+  $('#ledger').addEventListener('click', e => {
+    const mt = e.target.closest('[data-maptoggle]');
+    if (mt) {
+      const key = mt.dataset.maptoggle;
+      if (state.maps.has(key)) { state.maps.delete(key); if (state.mapBig === key) { state.mapBig = null; document.body.classList.remove('map-open'); } }
+      else state.maps.add(key);
+      state.mapView.delete(key);
+      const y = mt.getBoundingClientRect().top;
+      renderLedger(state.slots[state.active].model);
+      const again = document.querySelector(`[data-maptoggle="${CSS.escape(key)}"]`);
+      if (again) { window.scrollBy(0, again.getBoundingClientRect().top - y); again.focus({ preventScroll: true }); }
+      return;
+    }
+    const j = e.target.closest('#jsort button');
+    if (j) { state.jsort = j.dataset.s; try { localStorage.setItem('hkshk-jsort', state.jsort); } catch (err) {} renderLedger(state.slots[state.active].model); }
+  });
   setupApp();
   setupReopen();
+  setupMaps();
   render();
 }

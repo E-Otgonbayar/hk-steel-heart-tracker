@@ -12,6 +12,24 @@ shell, css, engine, data, app = (read(n) for n in ('shell.html', 'ui.css', 'engi
 links = read('links.js')
 guides = read('guides.js')
 demo = json.loads(read('demo-save.json'))
+# The Hunter's Journal (tools/make_journal_data.py) and the pause map's rooms, both from the game's own files.
+gamedata = ''
+for _n, _f in (('JOURNAL', 'journal-data.json'), ('MAPROOMS', 'map-rooms.json')):
+    gamedata += f'const {_n} = ' + json.dumps(json.load(open(os.path.join(ROOT, 'tools', _f), encoding='utf-8')), ensure_ascii=False, separators=(',', ':')) + ';\n'
+# The pause map drawn from the game's room sprites (tools/make_map_tiles.py): tiles live on the site under map/.
+SITE = 'https://e-otgonbayar.github.io/hk-steel-heart-tracker/'
+_art = os.path.join(ROOT, 'tools', 'map-art.json')
+mapart = json.load(open(_art, encoding='utf-8')) if os.path.exists(_art) else None
+def mapart_js(standalone):
+    if not mapart: return ''
+    a = dict(mapart)
+    if standalone:   # the artifact and offline copy carry the low-detail map; sharper tiles come from the site when online
+        import base64
+        a['low'] = 'data:image/webp;base64,' + base64.b64encode(open(os.path.join(DOCS, 'map', '0.webp'), 'rb').read()).decode()
+        a['base'] = SITE + 'map/'
+    else:
+        a['low'] = 'map/0.webp?v=' + a['v']; a['base'] = 'map/'
+    return 'const MAPART = ' + json.dumps(a, separators=(',', ':')) + ';\n'
 
 
 logo_svg = open(os.path.join(DOCS, 'icons', 'icon.svg'), encoding='utf-8').read().strip()
@@ -21,7 +39,7 @@ logo = logo_svg.replace('<svg ', '<svg class="logo" aria-hidden="true" focusable
 def page(pwa):
     extra = ('const SAMPLE = ' + json.dumps(demo, separators=(',', ':')) + ';\n'
              'const SAMPLE_LABEL = "a made-up Steel Soul run, about halfway";\n'
-             f'const PWA = {"true" if pwa else "false"};\n')
+             f'const PWA = {"true" if pwa else "false"};\n' + mapart_js(not pwa))
     head = ('<link rel="icon" href="icons/favicon.ico" sizes="32x32">\n'
             '<link rel="icon" href="icons/icon.svg" type="image/svg+xml">\n'
             '<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">\n'
@@ -31,7 +49,7 @@ def page(pwa):
                  .replace('<!--LINK-->', f'<a href="{REPO}">Source and install guide on GitHub</a>.')
                  .replace('/*CSS*/', css)
                  .replace('/*ENGINE*/', engine)
-                 .replace('/*DATA*/', data + links + guides + extra)
+                 .replace('/*DATA*/', gamedata + data + links + guides + extra)
                  .replace('/*APP*/', app))
 
 
